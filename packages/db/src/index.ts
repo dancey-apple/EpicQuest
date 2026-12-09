@@ -57,9 +57,10 @@ export function createDb({ url, authToken }: DbConfig, baseDir: string = findWor
 }
 
 export function dbConfigFromEnv(env: NodeJS.ProcessEnv = process.env): DbConfig {
+  // TURSO_* are the names the original prototype (and its Vercel project) used.
   return {
-    url: env.DATABASE_URL || "file:./data/epicquest.db",
-    authToken: env.DATABASE_AUTH_TOKEN || undefined,
+    url: env.DATABASE_URL || env.TURSO_DATABASE_URL || "file:./data/epicquest.db",
+    authToken: env.DATABASE_AUTH_TOKEN || env.TURSO_AUTH_TOKEN || undefined,
   };
 }
 

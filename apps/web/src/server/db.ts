@@ -7,7 +7,7 @@ const globalForDb = globalThis as { __epicquestDb?: Db };
 export function getDb(): Db {
   if (!globalForDb.__epicquestDb) {
     const root = findWorkspaceRoot();
-    if (!process.env.DATABASE_URL) {
+    if (!process.env.DATABASE_URL && !process.env.TURSO_DATABASE_URL) {
       try {
         // The repository-root .env is shared by the web app and the scripts.
         process.loadEnvFile(resolve(/*turbopackIgnore: true*/ root, ".env"));
