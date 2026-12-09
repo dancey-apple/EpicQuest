@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+/*
+ * EpicQuest design tokens. A deep "arcane" purple from the cover art, with
+ * gold for currency, sky blue for XP and the original pink glow as an accent.
+ */
+@theme {
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-50: #f6f3ff;
+  --color-ink-100: #ebe5fb;
+  --color-ink-200: #d6ccf2;
+  --color-ink-300: #b8acdc;
+  --color-ink-400: #9789c2;
+  --color-ink-500: #6f629d;
+  --color-ink-600: #4d4180;
+  --color-ink-700: #362b62;
+  --color-ink-800: #261d4a;
+  --color-ink-900: #1b1338;
+  --color-ink-950: #110b26;
+
+  --color-arcane-200: #ecd5ff;
+  --color-arcane-300: #ddb4ff;
+  --color-arcane-400: #c88bff;
+  --color-arcane-500: #a855f7;
+  --color-arcane-600: #9036e8;
+  --color-arcane-700: #7424c4;
+
+  --color-glow: #ff5fa2;
+  --color-gold-300: #fde68a;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-xp-300: #7dd3fc;
+  --color-xp-400: #38bdf8;
+  --color-success-400: #4ade80;
+  --color-success-500: #22c55e;
+  --color-danger-400: #fb7185;
+  --color-danger-500: #f43f5e;
+  --color-parchment: #dfa878;
+  --color-wood: #6c3428;
+
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes pop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-norse), "Nunito Variable", serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background:
+      radial-gradient(1100px 520px at 50% -180px, rgb(116 36 196 / 0.45), transparent 70%),
+      var(--color-ink-950);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-arcane-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input, select, textarea {
+    font: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

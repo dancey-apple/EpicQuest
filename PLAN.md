@@ -118,11 +118,19 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 
 | Phase | Scope | Status |
 |---|---|---|
-| **0. Foundation** | Remove the prototype and committed DB; pnpm monorepo; TypeScript, ESLint, Vitest; Drizzle + libSQL; `.env.example`; carry the theme over | ✅ in progress |
-| **1. Core loop (web)** | Accounts and sessions; guilds (family/group/solo), invites, young members with PINs, shared-device profile switching; quest templates with schedules and assignment modes; Today view; complete → approve → ledger; levels; reward shop with custom items and cash-out IOUs; responsive UI | 🚧 in progress |
+| **0. Foundation** | Remove the prototype and committed DB; pnpm monorepo; TypeScript, ESLint, Vitest; Drizzle + libSQL; `.env.example`; carry the theme over | ✅ done |
+| **1. Core loop (web)** | Accounts and sessions; guilds (family/group/solo), invites, young members with PINs, shared-device profile switching; quest templates with schedules and assignment modes; Today view; complete → approve → ledger; levels; reward shop with custom items and cash-out IOUs; responsive UI | ✅ first pass done (see below) |
 | **2. Mobile** | Expo app, picture-first kid mode, push reminders, offline completion | |
 | **3. Integrations** | API tokens, `/api/v1` + OpenAPI, kiosk page, webhooks/SSE, HA integration, MagicMirror module, Docker image | |
 | **4. Polish and launch** | Layered avatars and the first cosmetics catalog, achievements, streaks, boss battles, hosted billing, push relay, privacy policy, app store submission | |
+
+### Phase 1 follow-ups
+- Installable PWA (manifest, icons, offline shell).
+- Read-aloud for quest names (Little age band).
+- Per-quest photo proof.
+- Email-based password reset (needs an email provider; self-hosters may not have one).
+- Leaving a guild, transferring ownership, deleting an account and its data.
+- CI workflow running tests, typecheck, lint and build.
 
 ### Open items
 - License choice (open-core split).

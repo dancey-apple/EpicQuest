@@ -22,11 +22,11 @@ export interface DbConfig {
  * `start`. Falls back to `start`, e.g. in a standalone deployment.
  */
 export function findWorkspaceRoot(start: string = process.cwd()): string {
-  let dir = resolve(start);
+  let dir = resolve(/*turbopackIgnore: true*/ start);
   for (;;) {
-    if (existsSync(resolve(dir, "pnpm-workspace.yaml"))) return dir;
+    if (existsSync(resolve(/*turbopackIgnore: true*/ dir, "pnpm-workspace.yaml"))) return dir;
     const parent = dirname(dir);
-    if (parent === dir) return resolve(start);
+    if (parent === dir) return resolve(/*turbopackIgnore: true*/ start);
     dir = parent;
   }
 }
@@ -39,7 +39,7 @@ export function createDb({ url, authToken }: DbConfig, baseDir: string = findWor
   if (url.startsWith("file:")) {
     const path = url.slice("file:".length);
     if (path && path !== ":memory:") {
-      const absolute = isAbsolute(path) ? path : resolve(baseDir, path);
+      const absolute = isAbsolute(path) ? path : resolve(/*turbopackIgnore: true*/ baseDir, path);
       mkdirSync(dirname(absolute), { recursive: true });
       url = `file:${absolute}`;
     }
@@ -63,8 +63,11 @@ export function dbConfigFromEnv(env: NodeJS.ProcessEnv = process.env): DbConfig 
   };
 }
 
-export const migrationsFolder = resolve(dirname(fileURLToPath(import.meta.url)), "../migrations");
+/** Where the SQL migrations live, next to this package's source. */
+export function migrationsFolder(): string {
+  return resolve(/*turbopackIgnore: true*/ dirname(fileURLToPath(import.meta.url)), "../migrations");
+}
 
-export async function migrate(db: Db): Promise<void> {
-  await runMigrations(db, { migrationsFolder });
+export async function migrate(db: Db, folder: string = migrationsFolder()): Promise<void> {
+  await runMigrations(db, { migrationsFolder: folder });
 }
