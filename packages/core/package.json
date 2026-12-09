@@ -1,0 +1,20 @@
+{
+  "name": "@epicquest/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@epicquest/db": "workspace:*",
+    "@epicquest/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  }
+}
