@@ -124,13 +124,13 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 | **3. Integrations** | API tokens, `/api/v1` + OpenAPI, kiosk page, webhooks/SSE, HA integration, MagicMirror module, Docker image | |
 | **4. Polish and launch** | Layered avatars and the first cosmetics catalog, achievements, streaks, boss battles, hosted billing, push relay, privacy policy, app store submission | |
 
-### Phase 1 follow-ups
-- Installable PWA (manifest, icons, offline shell).
-- Read-aloud for quest names (Little age band).
-- Per-quest photo proof.
-- Email-based password reset (needs an email provider; self-hosters may not have one).
-- Leaving a guild, transferring ownership, deleting an account and its data.
-- CI workflow running tests, typecheck, lint and build.
+### Phase 1 follow-ups ✅ done
+- Installable PWA: manifest, icons, offline page, service worker (pages always come from the network).
+- Read-aloud for quest names in the Little age band (the device's built-in voice), plus a spoken cheer on completion.
+- Per-quest photo proof: resized in the browser, stored in the database, private to the guild, purged after 30 days.
+- Password reset by email (any SMTP server), with `pnpm reset-link` for servers without email.
+- Leaving a guild, handing it to another grown-up, deleting a guild, and deleting an account with its data.
+- CI on GitHub Actions: tests, typecheck, lint and build.
 
 ### Open items
 - License choice (open-core split).

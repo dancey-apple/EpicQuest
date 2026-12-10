@@ -35,6 +35,7 @@ The database schema is applied automatically when the server starts. To run migr
 | `pnpm db:generate` | Create a migration after changing `packages/db/src/schema.ts` |
 | `pnpm db:migrate` | Apply migrations |
 | `pnpm db:seed` | Add the demo family |
+| `pnpm reset-link <email>` | Make a one-hour password reset link (for servers without email) |
 
 ## Project layout
 
@@ -59,3 +60,17 @@ Relative `file:` paths resolve from the repository root.
 ## Self-hosting on your network
 
 Session cookies are marked `Secure` in production. If you serve EpicQuest over plain HTTP on your LAN (e.g. `http://192.168.1.20:3000`), set `SECURE_COOKIES=false`, or put it behind HTTPS.
+
+## Email and password resets
+
+Email is optional. To send password reset links, set `SMTP_URL` (any SMTP server, e.g. `smtps://user:pass@smtp.example.com:465`), `EMAIL_FROM`, and `APP_URL` (the address people use to reach the site).
+
+Without email, the "Forgot your password?" page tells people to ask whoever runs the server, who runs `pnpm reset-link someone@example.com` and passes on the link. Links work once, for an hour. Using one logs the account out everywhere.
+
+## Installing on a phone
+
+EpicQuest is an installable web app. On iPhone, open it in Safari and choose **Share → Add to Home Screen**. On Android, Chrome offers **Install app**. It then opens full screen like a native app. Installing needs HTTPS, except on `localhost`.
+
+## Photo proof
+
+A quest can ask for a photo when it's turned in for approval. Photos are shrunk to a small JPEG on the phone before upload, which also strips location data. They're stored in the database, so there's no file storage to set up, are visible only to the kid and the guild's grown-ups, and are deleted after 30 days.
