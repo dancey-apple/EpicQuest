@@ -54,7 +54,7 @@ const bo = await addYoungMember(db, parent, { displayName: "Bo", avatar: "🦖",
 
 const today = guildToday(settled);
 const start = addDays(today, -6);
-const base = { description: "", endDate: null, requireApproval: null, weekdays: [] as number[] };
+const base = { description: "", endDate: null, requireApproval: null, requirePhoto: false, weekdays: [] as number[] };
 
 await createTemplate(db, parent, { ...base, title: "Make your bed", icon: "🛏️", xp: 10, gold: 2, scheduleType: "daily", startDate: start, timeOfDay: "morning", assignmentMode: "assigned", assigneeIds: [ada.id, bo.id] });
 await createTemplate(db, parent, { ...base, title: "Brush your teeth", icon: "🪥", xp: 5, gold: 1, scheduleType: "daily", startDate: start, timeOfDay: "evening", assignmentMode: "assigned", assigneeIds: [ada.id, bo.id], requireApproval: false });
@@ -87,6 +87,9 @@ for (let d = 6; d >= 1; d--) {
   }
 }
 await adjustBalance(db, parent, { memberId: ada.id, xp: 0, gold: 40, note: "Birthday bonus 🎂" });
+
+// Added after the history so the past days don't need photos.
+await createTemplate(db, parent, { ...base, title: "Tidy your room", description: "Snap a photo when it's done!", icon: "🧹", xp: 15, gold: 4, scheduleType: "daily", startDate: today, timeOfDay: "afternoon", assignmentMode: "assigned", assigneeIds: [ada.id], requireApproval: true, requirePhoto: true });
 
 console.log(`Seeded "${settled.name}" (${timeZone}).`);
 console.log(`Log in as ${EMAIL} / adventure123. Ada's PIN is 1234; Bo has no PIN.`);

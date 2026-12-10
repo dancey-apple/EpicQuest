@@ -45,6 +45,8 @@ export const signupSchema = z.object({
 });
 export type SignupInput = z.infer<typeof signupSchema>;
 
+export const passwordSchema = signupSchema.shape.password;
+
 export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, "Password is required").max(200),
@@ -109,6 +111,8 @@ export const questTemplateSchema = z
     assigneeIds: z.array(z.string().min(1)).max(50),
     /** null follows the guild's setting. */
     requireApproval: z.boolean().nullable(),
+    /** Ask for a photo when the quest is turned in for approval. */
+    requirePhoto: z.boolean(),
   })
   .superRefine((q, ctx) => {
     if (q.scheduleType === "weekly" && q.weekdays.length === 0) {

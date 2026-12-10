@@ -68,6 +68,7 @@ export const daily = (overrides: Record<string, unknown> = {}) => ({
   assignmentMode: "assigned" as const,
   assigneeIds: [] as string[],
   requireApproval: null,
+  requirePhoto: false,
   ...overrides,
 });
 
