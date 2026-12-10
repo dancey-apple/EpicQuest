@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+onlyBuiltDependencies:
+  - esbuild
+
+# typescript-eslint (used by eslint-config-next) doesn't support TypeScript 7 yet.
+overrides:
+  typescript: ^6.0.3
