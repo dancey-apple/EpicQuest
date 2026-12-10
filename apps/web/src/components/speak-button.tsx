@@ -14,7 +14,7 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
  * Reads text out loud with the device's built-in voice, for players who
  * can't read yet. Renders nothing on devices without speech.
  */
-export function SpeakButton({ text, className, size = "md" }: { text: string; className?: string; size?: "md" | "lg" }) {
+export function SpeakButton({ text, className, size = "md" }: { text: string; className?: string; size?: "sm" | "md" | "lg" }) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
 
@@ -45,7 +45,7 @@ export function SpeakButton({ text, className, size = "md" }: { text: string; cl
       aria-label={`Read out loud: ${text}`}
       className={cx(
         "grid shrink-0 place-items-center rounded-full bg-ink-900 text-arcane-100 shadow-lg ring-2 ring-arcane-400/70 transition hover:bg-arcane-700 active:scale-95",
-        size === "lg" ? "size-12 text-2xl" : "size-9 text-lg",
+        size === "lg" ? "size-12 text-2xl" : size === "sm" ? "size-7 text-sm" : "size-9 text-lg",
         speaking && "animate-pulse ring-2 ring-arcane-300",
         className,
       )}

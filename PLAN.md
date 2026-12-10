@@ -134,4 +134,5 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 
 ### Open items
 - License choice (open-core split).
+- Replace emoji avatars with illustrated ones (owner feedback: emoji avatars feel cheap). Ties into the layered avatar and cosmetics work.
 - Original art for the avatar layers; verify commercial rights to the Norse font and the existing images before shipping them in anything sold.

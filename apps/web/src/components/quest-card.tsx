@@ -22,6 +22,8 @@ export interface QuestCardProps {
   viewerIsAdmin: boolean;
   /** Bigger, simpler card for the youngest players. */
   big?: boolean;
+  /** Show a button that reads the quest out loud. */
+  readAloud?: boolean;
   showAssignee?: boolean;
 }
 
@@ -30,7 +32,7 @@ function feedback(result: ActionResult<unknown>) {
   else if (result.message) toast.success(result.message);
 }
 
-export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, showAssignee = false }: QuestCardProps) {
+export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAloud = big, showAssignee = false }: QuestCardProps) {
   const [pending, start] = useTransition();
   const mine = quest.assignee?.id === viewerId;
   const unclaimed = quest.assignmentMode === "open" && !quest.assignee;
@@ -103,10 +105,11 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, showAss
         >
           {done ? "✅" : quest.icon}
         </span>
-        {big && (
+        {readAloud && (
           <SpeakButton
             text={quest.description ? `${quest.title}. ${quest.description}` : quest.title}
-            className="absolute -bottom-2 -right-2"
+            size={big ? "md" : "sm"}
+            className={big ? "absolute -bottom-2 -right-2" : "absolute -bottom-1.5 -right-1.5"}
           />
         )}
       </div>
