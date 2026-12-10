@@ -35,9 +35,26 @@ export default async function ApprovalsPage() {
               <ul className="flex flex-col gap-3">
                 {queue.map((q) => (
                   <li key={q.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-ink-900/85 p-4 ring-1 ring-gold-400/40">
-                    <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-ink-800 text-3xl">{q.icon}</span>
+                    {q.hasProof ? (
+                      <a
+                        href={`/api/proofs/${q.id}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group relative block size-20 shrink-0 overflow-hidden rounded-2xl ring-1 ring-ink-600 transition hover:ring-2 hover:ring-arcane-400"
+                        aria-label={`Open the photo ${q.assignee?.displayName ?? "they"} sent for ${q.title}`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- private, per-user image */}
+                        <img src={`/api/proofs/${q.id}`} alt="" className="size-full object-cover" loading="lazy" />
+                        <span aria-hidden className="absolute bottom-1 right-1 rounded-md bg-ink-950/80 px-1 text-xs">📷</span>
+                      </a>
+                    ) : (
+                      <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-ink-800 text-3xl">{q.icon}</span>
+                    )}
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-extrabold">{q.title}</h3>
+                      <h3 className="text-lg font-extrabold">
+                        {q.hasProof && <span aria-hidden>{q.icon} </span>}
+                        {q.title}
+                      </h3>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-300">
                         {q.assignee && (
                           <span className="inline-flex items-center gap-1.5 font-bold text-ink-100">

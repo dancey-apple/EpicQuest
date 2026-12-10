@@ -10,11 +10,13 @@ import {
   archiveTemplate,
   createReward,
   createTemplate,
+  deleteGuild,
   regenerateInviteCode,
   resolveRedemption,
   reviewQuest,
   setMemberPin,
   setMemberRole,
+  transferOwnership,
   updateGuildSettings,
   updateMemberProfile,
   updateReward,
@@ -69,6 +71,7 @@ function questInput(form: FormData) {
     assignmentMode: str(form, "assignmentMode") as QuestTemplateInput["assignmentMode"],
     assigneeIds: list(form, "assigneeIds"),
     requireApproval: triState(form, "requireApproval"),
+    requirePhoto: bool(form, "requirePhoto"),
   };
 }
 
@@ -213,6 +216,13 @@ export async function removeMemberAction(id: string): Promise<void> {
   redirect("/guild/members?removed=1");
 }
 
+export async function transferOwnershipAction(id: string): Promise<void> {
+  const actor = await requireActor();
+  await transferOwnership(getDb(), actor, id);
+  refresh();
+  redirect(`/guild/members/${id}?master=1`);
+}
+
 // ─── Settings ───────────────────────────────────────────────────────────────
 
 export async function updateSettingsAction(_: FormState, form: FormData): Promise<FormState> {
@@ -230,4 +240,12 @@ export async function updateSettingsAction(_: FormState, form: FormData): Promis
   );
   refresh();
   return result;
+}
+
+export async function deleteGuildAction(_: FormState, form: FormData): Promise<FormState> {
+  const actor = await requireActor();
+  const result = await attemptForm(() => deleteGuild(getDb(), actor, str(form, "confirm")));
+  if (!result.ok) return result;
+  refresh();
+  redirect("/guilds?deleted=1");
 }

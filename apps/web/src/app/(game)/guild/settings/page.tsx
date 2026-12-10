@@ -3,7 +3,7 @@ import { CURRENCIES } from "@epicquest/shared";
 import { ActionForm, Field, FormError, Input, Select, SubmitButton } from "@/components/forms";
 import { Card, PageHeader, SectionTitle } from "@/components/ui";
 import { requireAdminActor } from "@/server/session";
-import { updateSettingsAction } from "../actions";
+import { deleteGuildAction, updateSettingsAction } from "../actions";
 
 export const metadata: Metadata = { title: "Guild settings" };
 
@@ -73,6 +73,28 @@ export default async function SettingsPage() {
           Save settings
         </SubmitButton>
       </ActionForm>
+
+      {actor.member.role === "owner" && (
+        <Card className="mt-10 flex flex-col gap-4 ring-danger-500/40">
+          <div>
+            <SectionTitle>Delete this guild</SectionTitle>
+            <p className="-mt-2 text-sm text-ink-300">
+              Deletes the guild and everything in it: quests, history, the shop, and kids&rsquo; profiles. Grown-ups keep
+              their own accounts. This can&rsquo;t be undone. To keep the guild going without you, make another grown-up
+              the guild master from their page under Members.
+            </p>
+          </div>
+          <ActionForm action={deleteGuildAction} className="flex flex-col gap-3">
+            <Field name="confirm" label={<>Type <strong className="text-ink-50">{g.name}</strong> to confirm</>}>
+              <Input name="confirm" autoComplete="off" required />
+            </Field>
+            <FormError />
+            <SubmitButton variant="danger" className="self-start" pendingText="Deleting…">
+              Delete guild forever
+            </SubmitButton>
+          </ActionForm>
+        </Card>
+      )}
     </>
   );
 }

@@ -2,11 +2,11 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createGuild, findOwnMembership, joinGuild, listProfiles, setActiveMember, switchProfile } from "@epicquest/core";
+import { createGuild, deleteAccount, findOwnMembership, joinGuild, listProfiles, setActiveMember, switchProfile } from "@epicquest/core";
 import type { GuildType } from "@epicquest/shared";
 import { attempt, attemptForm, type FormState } from "@/server/actions";
 import { getDb } from "@/server/db";
-import { requireSession } from "@/server/session";
+import { clearSessionCookie, requireSession } from "@/server/session";
 import { str } from "@/lib/form";
 
 export async function createGuildAction(_: FormState, form: FormData): Promise<FormState> {
@@ -61,4 +61,12 @@ export async function switchProfileAction(_: FormState, form: FormData): Promise
   if (!result.ok) return result;
   revalidatePath("/", "layout");
   redirect("/today");
+}
+
+export async function deleteAccountAction(_: FormState, form: FormData): Promise<FormState> {
+  const session = await requireSession();
+  const result = await attemptForm(() => deleteAccount(getDb(), session.user, str(form, "password")));
+  if (!result.ok) return result;
+  await clearSessionCookie();
+  redirect("/?goodbye=1");
 }

@@ -20,6 +20,9 @@ export default async function LoginPage() {
         <Field name="password" label="Password">
           <Input name="password" type="password" autoComplete="current-password" required />
         </Field>
+        <Link href="/forgot-password" className="-mt-2 self-end text-sm font-bold text-arcane-300 underline-offset-4 hover:underline">
+          Forgot your password?
+        </Link>
         <FormError />
         <SubmitButton size="lg" pendingText="Logging in…">
           Log in
