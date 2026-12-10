@@ -114,6 +114,16 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 
 ---
 
+### Avatars
+
+Generated, not emoji, in two stages that share one data model.
+
+- **Store a recipe, not a picture.** Each member's avatar is a small JSON recipe (style, plus choices like hair, skin, eyes, outfit and accessory). The app draws it as SVG wherever it's shown. Changing art styles later means new drawing code, not migrating everyone's pictures. Shop cosmetics are recipe parts a member owns.
+- **Stage 1: a generator library.** [DiceBear](https://www.dicebear.com) (MIT) draws consistent cartoon characters from options, in the browser or on the server, with nothing to host. Kids build theirs on the Hero page by tapping through big option buttons, with a "surprise me" button. Each DiceBear style has its own art license (some CC0, some CC BY with credit, some with other terms), so pick one that allows commercial use and add the credit if needed.
+- **Stage 2: EpicQuest's own art.** A library of layered parts (bodies, hair, outfits, hats, pets) in one consistent style. These become the earnable and buyable cosmetics.
+  - **Blender as the asset factory:** model a modular character once, then render every part from the same angle and lighting into 2D layers. Blender also makes simple animations (idle bob, level-up dance) as sprite sheets. 2D layers stay light enough for old tablets. Shipping live 3D (glTF with three.js) is possible later but heavy for kids' devices.
+  - **AI as an artist's assistant, offline:** use image models to explore styles and draft parts, then clean them up and lock them into the part library. Kids never type prompts and nothing about them goes to an AI service. That avoids moderation, per-image costs, inconsistent results and the privacy rules for kids' apps. Note that purely AI-generated images may not be protected by copyright in the US, so human-edited final art is safer for anything sold.
+
 ## 6. Roadmap
 
 | Phase | Scope | Status |
@@ -134,5 +144,5 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 
 ### Open items
 - License choice (open-core split).
-- Replace emoji avatars with illustrated ones (owner feedback: emoji avatars feel cheap). Ties into the layered avatar and cosmetics work.
+- Replace emoji avatars with generated ones (see "Avatars" under UI direction).
 - Original art for the avatar layers; verify commercial rights to the Norse font and the existing images before shipping them in anything sold.
