@@ -4,6 +4,7 @@ import {
   ledgerEntries,
   members,
   questInstances,
+  questProofs,
   questTemplates,
   type Db,
   type Guild,
@@ -72,6 +73,7 @@ function templateValues(input: QuestTemplateInput, assigneeIds: string[]) {
     assignmentMode: input.assignmentMode,
     assigneeIds: input.assignmentMode === "open" ? [] : assigneeIds,
     requireApproval: input.requireApproval,
+    requirePhoto: input.requirePhoto,
   };
 }
 
@@ -224,6 +226,10 @@ export interface QuestView {
   gold: number;
   status: QuestStatus;
   requireApproval: boolean;
+  /** Turning it in for approval needs a photo. */
+  requirePhoto: boolean;
+  /** A photo was sent with it. */
+  hasProof: boolean;
   assignee: MemberSummary | null;
   completedById: string | null;
   completedAt: Date | null;
@@ -240,13 +246,14 @@ function summarize(m: Member | null): MemberSummary | null {
 
 async function queryViews(db: Executor, where: ReturnType<typeof and>, today: DateString): Promise<QuestView[]> {
   const rows = await db
-    .select({ instance: questInstances, template: questTemplates, assignee })
+    .select({ instance: questInstances, template: questTemplates, assignee, proofId: questProofs.id })
     .from(questInstances)
     .innerJoin(questTemplates, eq(questInstances.templateId, questTemplates.id))
     .leftJoin(assignee, eq(questInstances.assigneeId, assignee.id))
+    .leftJoin(questProofs, eq(questProofs.instanceId, questInstances.id))
     .where(where)
     .orderBy(asc(questInstances.date), asc(questTemplates.title));
-  return rows.map(({ instance: i, template: t, assignee: a }) => ({
+  return rows.map(({ instance: i, template: t, assignee: a, proofId }) => ({
     id: i.id,
     templateId: t.id,
     date: i.date,
@@ -259,6 +266,8 @@ async function queryViews(db: Executor, where: ReturnType<typeof and>, today: Da
     gold: i.gold,
     status: i.status,
     requireApproval: i.requireApproval,
+    requirePhoto: t.requirePhoto,
+    hasProof: proofId !== null,
     assignee: summarize(a),
     completedById: i.completedById,
     completedAt: i.completedAt,
@@ -372,7 +381,14 @@ async function templateTitle(db: Executor, instance: QuestInstance): Promise<str
  * Officers' own work never waits for approval, and an officer can mark a
  * quest done for someone else, which also pays out straight away.
  */
-export async function completeQuest(db: Db, actor: Actor, instanceId: string, now = new Date()): Promise<CompletionResult> {
+export async function completeQuest(
+  db: Db,
+  actor: Actor,
+  instanceId: string,
+  now = new Date(),
+  photo?: ProofPhoto,
+): Promise<CompletionResult> {
+  const checkedPhoto = photo ? validatePhoto(photo) : undefined;
   return db.transaction(async (tx) => {
     const instance = await getInstance(tx, actor, instanceId);
     if (instance.status !== "todo") throw conflict("That quest was already turned in.");
@@ -388,6 +404,10 @@ export async function completeQuest(db: Db, actor: Actor, instanceId: string, no
     }
 
     const approveNow = !instance.requireApproval || isAdmin(actor);
+    if (!approveNow) {
+      const template = await tx.query.questTemplates.findFirst({ where: eq(questTemplates.id, instance.templateId) });
+      if (template?.requirePhoto && !checkedPhoto) throw invalid("This quest needs a photo. Snap one to show it's done!", "photo");
+    }
     const updated = await tx
       .update(questInstances)
       .set({
@@ -403,6 +423,12 @@ export async function completeQuest(db: Db, actor: Actor, instanceId: string, no
       .returning();
     if (updated.length === 0) throw conflict("That quest was already turned in.");
 
+    // A photo only matters when someone is going to look at it.
+    if (checkedPhoto && !approveNow) {
+      await tx.delete(questProofs).where(eq(questProofs.instanceId, instance.id));
+      await tx.insert(questProofs).values({ guildId: instance.guildId, instanceId: instance.id, ...checkedPhoto, createdAt: now });
+    }
+
     const levelUp = approveNow ? await award(tx, actor, instance, assigneeId, await templateTitle(tx, instance)) : null;
     return { status: approveNow ? "approved" : "submitted", xp: instance.xp, gold: instance.gold, levelUp };
   });
@@ -413,10 +439,13 @@ export async function withdrawQuest(db: Db, actor: Actor, instanceId: string): P
   const instance = await getInstance(db, actor, instanceId);
   if (instance.status !== "submitted") throw conflict("That quest isn't waiting for approval.");
   if (instance.assigneeId !== actor.member.id && !isAdmin(actor)) throw forbidden();
-  await db
-    .update(questInstances)
-    .set({ status: "todo", completedById: null, completedAt: null })
-    .where(and(eq(questInstances.id, instance.id), eq(questInstances.status, "submitted")));
+  await db.transaction(async (tx) => {
+    await tx
+      .update(questInstances)
+      .set({ status: "todo", completedById: null, completedAt: null })
+      .where(and(eq(questInstances.id, instance.id), eq(questInstances.status, "submitted")));
+    await tx.delete(questProofs).where(eq(questProofs.instanceId, instance.id));
+  });
 }
 
 /**
@@ -457,6 +486,8 @@ export async function reviewQuest(
           reviewNote: note?.trim().slice(0, 200) || "Not quite done yet. Give it another go!",
         })
         .where(eq(questInstances.id, instance.id));
+      // They'll send a new photo with the next try.
+      await tx.delete(questProofs).where(eq(questProofs.instanceId, instance.id));
       return { levelUp: null };
     }
 
@@ -466,6 +497,7 @@ export async function reviewQuest(
       .where(and(eq(questInstances.id, instance.id), eq(questInstances.status, "submitted")))
       .returning();
     if (updated.length === 0) throw conflict("That quest was already reviewed.");
+    await purgeOldProofs(tx, actor.guild.id, now);
     return { levelUp: await award(tx, actor, instance, instance.assigneeId, await templateTitle(tx, instance)) };
   });
 }
@@ -499,4 +531,55 @@ export async function listCompleted(db: Executor, actor: Actor, memberId: string
   return views
     .sort((a, b) => (b.completedAt?.getTime() ?? 0) - (a.completedAt?.getTime() ?? 0))
     .slice(0, limit);
+}
+
+// ─── Photo proof ────────────────────────────────────────────────────────────
+
+/** Photos are resized in the browser first, so this is generous. */
+export const PROOF_MAX_BYTES = 1_500_000;
+/** How long photos are kept after they're sent. */
+export const PROOF_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+export interface ProofPhoto {
+  mimeType: string;
+  data: Buffer;
+}
+
+const SIGNATURES: Array<{ mimeType: string; matches: (b: Buffer) => boolean }> = [
+  { mimeType: "image/jpeg", matches: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
+  { mimeType: "image/png", matches: (b) => b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) },
+  { mimeType: "image/webp", matches: (b) => b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP" },
+];
+
+/** Checks the bytes really are a JPEG, PNG or WebP, whatever the upload claimed. */
+function validatePhoto(photo: ProofPhoto): ProofPhoto {
+  if (photo.data.length === 0) throw invalid("That photo is empty. Try taking it again.", "photo");
+  if (photo.data.length > PROOF_MAX_BYTES) throw invalid("That photo is too big. Try a smaller one.", "photo");
+  const kind = SIGNATURES.find((s) => s.matches(photo.data));
+  if (!kind) throw invalid("Photos must be JPEG, PNG or WebP images.", "photo");
+  return { mimeType: kind.mimeType, data: photo.data };
+}
+
+/** Deletes a guild's photos older than the retention window. */
+export async function purgeOldProofs(db: Executor, guildId: string, now = new Date()): Promise<void> {
+  await db
+    .delete(questProofs)
+    .where(and(eq(questProofs.guildId, guildId), lt(questProofs.createdAt, new Date(now.getTime() - PROOF_RETENTION_MS))));
+}
+
+/**
+ * The photo sent with a quest. Visible to the person who did it and to
+ * anyone who could review it; never outside the guild.
+ */
+export async function getProof(db: Executor, actor: Actor, instanceId: string): Promise<ProofPhoto> {
+  const instance = await getInstance(db, actor, instanceId);
+  const allowed =
+    isAdmin(actor) ||
+    instance.assigneeId === actor.member.id ||
+    instance.completedById === actor.member.id ||
+    canReview(actor, instance);
+  if (!allowed) throw forbidden();
+  const proof = await db.query.questProofs.findFirst({ where: eq(questProofs.instanceId, instance.id) });
+  if (!proof) throw notFound("That photo");
+  return { mimeType: proof.mimeType, data: proof.data };
 }

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import {
   cashOut,
   changePassword,
@@ -8,6 +9,7 @@ import {
   completeQuest,
   deleteOtherSessions,
   DomainError,
+  leaveGuild,
   purchaseReward,
   resolveRedemption,
   setMemberPin,
@@ -26,9 +28,17 @@ function refresh() {
   revalidatePath("/", "layout");
 }
 
-export async function completeQuestAction(id: string): Promise<ActionResult<CompletionResult>> {
+/** Marks a quest done. `form` carries the proof photo, when the quest asks for one. */
+export async function completeQuestAction(id: string, form?: FormData): Promise<ActionResult<CompletionResult>> {
   const actor = await requireActor();
-  const result = await attempt(() => completeQuest(getDb(), actor, id));
+  const result = await attempt(async () => {
+    const file = form?.get("photo");
+    const photo =
+      file instanceof File && file.size > 0
+        ? { mimeType: file.type, data: Buffer.from(await file.arrayBuffer()) }
+        : undefined;
+    return completeQuest(getDb(), actor, id, new Date(), photo);
+  });
   refresh();
   return result;
 }
@@ -117,4 +127,14 @@ export async function changePasswordAction(_: FormState, form: FormData): Promis
     await changePassword(getDb(), actor.session.user, str(form, "current"), str(form, "password"));
     await deleteOtherSessions(getDb(), actor.session.user.id, actor.session.session.id);
   }, "Password changed. Other devices have been logged out.");
+}
+
+export async function leaveGuildAction(): Promise<void> {
+  const actor = await requireActor();
+  if (actor.member.userId !== actor.session.user.id) {
+    throw new DomainError("forbidden", "Switch to your own profile to leave the guild.");
+  }
+  await leaveGuild(getDb(), actor);
+  refresh();
+  redirect("/guilds?left=1");
 }

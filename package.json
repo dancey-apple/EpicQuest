@@ -14,7 +14,8 @@
     "lint": "pnpm -r --if-present lint",
     "db:generate": "pnpm --filter @epicquest/db generate",
     "db:migrate": "pnpm --filter @epicquest/db migrate",
-    "db:seed": "pnpm --filter @epicquest/core seed"
+    "db:seed": "pnpm --filter @epicquest/core seed",
+    "reset-link": "pnpm --filter @epicquest/core reset-link"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

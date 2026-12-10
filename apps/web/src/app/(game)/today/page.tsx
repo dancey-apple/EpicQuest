@@ -22,7 +22,9 @@ export default async function TodayPage() {
   const finished = mine.filter((q) => q.status !== "todo").length;
   const allDone = mine.length > 0 && finished === mine.length;
   const big = actor.member.ageBand === "little";
-  const card = { viewerId: actor.member.id, viewerIsAdmin: admin, big };
+  // Early readers get the read-aloud button too; teens and grown-ups don't need it.
+  const readAloud = big || actor.member.ageBand === "kid";
+  const card = { viewerId: actor.member.id, viewerIsAdmin: admin, big, readAloud };
 
   return (
     <div className="flex flex-col gap-8">

@@ -17,6 +17,7 @@
     "@fontsource-variable/nunito": "^5.3.1",
     "canvas-confetti": "^1.9.4",
     "next": "^16.5.1",
+    "nodemailer": "^10.6.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sonner": "^2.0.8"
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/canvas-confetti": "^1.9.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",

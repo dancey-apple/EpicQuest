@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import { Flash } from "@/components/flash";
 import { ButtonLink, Card } from "@/components/ui";
 import { getSession } from "@/server/session";
 
@@ -28,12 +29,14 @@ const STEPS = [
   { icon: "🎁", text: "Trade gold for treats, screen time, privileges or real pocket money." },
 ];
 
-export default async function LandingPage() {
+export default async function LandingPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const session = await getSession();
   if (session) redirect(session.member ? "/today" : "/guilds");
+  const params = await searchParams;
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-16">
+      <Flash params={params} messages={{ goodbye: "Your account was deleted. Farewell, adventurer!" }} />
       <nav className="flex items-center justify-between py-5">
         <span className="font-display text-3xl text-arcane-200">EpicQuest</span>
         <div className="flex gap-2">

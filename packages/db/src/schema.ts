@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { blob, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type {
   AgeBand,
   AssignmentMode,
@@ -45,6 +45,21 @@ export const sessions = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+/** One-time password reset links. Only the SHA-256 of the token is stored. */
+export const passwordResets = sqliteTable(
+  "password_resets",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    usedAt: integer("used_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("password_resets_user_idx").on(t.userId)],
 );
 
 export const guilds = sqliteTable("guilds", {
@@ -108,6 +123,8 @@ export const questTemplates = sqliteTable(
     assigneeIds: text("assignee_ids", { mode: "json" }).$type<string[]>().notNull().default([]),
     /** Null follows the guild's setting. */
     requireApproval: integer("require_approval", { mode: "boolean" }),
+    /** Asks for a photo when the quest is turned in. */
+    requirePhoto: integer("require_photo", { mode: "boolean" }).notNull().default(false),
     active: integer("active", { mode: "boolean" }).notNull().default(true),
     createdById: text("created_by_id").references(() => members.id, { onDelete: "set null" }),
     createdAt: createdAt(),
@@ -151,6 +168,28 @@ export const questInstances = sqliteTable(
     index("quest_instances_guild_date_idx").on(t.guildId, t.date),
     index("quest_instances_guild_status_idx").on(t.guildId, t.status),
   ],
+);
+
+/**
+ * A photo sent with a finished quest. Kept in the database (small, resized
+ * JPEGs) so self-hosted and hosted installs need no file storage, and
+ * deleted a while after the quest is reviewed.
+ */
+export const questProofs = sqliteTable(
+  "quest_proofs",
+  {
+    id: id(),
+    guildId: text("guild_id")
+      .notNull()
+      .references(() => guilds.id, { onDelete: "cascade" }),
+    instanceId: text("instance_id")
+      .notNull()
+      .references(() => questInstances.id, { onDelete: "cascade" }),
+    mimeType: text("mime_type").notNull(),
+    data: blob("data", { mode: "buffer" }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("quest_proofs_instance_idx").on(t.instanceId), index("quest_proofs_guild_idx").on(t.guildId)],
 );
 
 /** Append-only. Balances and levels are sums over this table. */
@@ -243,3 +282,5 @@ export type QuestInstance = typeof questInstances.$inferSelect;
 export type LedgerEntry = typeof ledgerEntries.$inferSelect;
 export type Reward = typeof rewards.$inferSelect;
 export type Redemption = typeof redemptions.$inferSelect;
+export type QuestProof = typeof questProofs.$inferSelect;
+export type PasswordReset = typeof passwordResets.$inferSelect;

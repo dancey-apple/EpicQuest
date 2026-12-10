@@ -146,6 +146,16 @@ export function QuestForm({
             <option value="no">No, pay out right away</option>
           </Select>
         </Field>
+        <label className="flex items-start gap-3">
+          <input type="checkbox" name="requirePhoto" defaultChecked={t?.requirePhoto ?? false} className="mt-1 size-5 accent-arcane-500" />
+          <span>
+            <span className="block font-bold">📷 Ask for a photo</span>
+            <span className="text-sm text-ink-300">
+              When the quest is checked before paying out, the adventurer snaps a photo to show it&rsquo;s done. Photos stay in
+              the guild and are deleted after 30 days.
+            </span>
+          </span>
+        </label>
       </Card>
 
       <FormError />
