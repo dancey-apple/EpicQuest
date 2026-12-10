@@ -8,6 +8,12 @@ const config: NextConfig = {
   serverExternalPackages: ["@libsql/client", "libsql"],
   poweredByHeader: false,
   turbopack: { root: resolve(process.cwd(), "../..") },
+  // Migrations run on startup (src/instrumentation.ts) and are read from disk,
+  // so serverless bundles must ship them. The workspace file lets the server
+  // find the repo root at runtime.
+  outputFileTracingIncludes: {
+    "/**": ["../../packages/db/migrations/**/*", "../../pnpm-workspace.yaml"],
+  },
 };
 
 export default config;
