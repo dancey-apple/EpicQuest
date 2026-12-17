@@ -31,7 +31,8 @@ The characters are heroes kids aged 4 and up will play as:
   - headwear and tall hair between y = 40 and y = 250
   - companions (pets) in the bottom-right box
 - **Nothing but the part itself:** no background, no shadow on the ground, no glow spilling past the edges. Glow belongs on the effects layer.
-- **The same head shape for every face:** start each face from the same base, so hair and hats fit everyone.
+- **Head shapes share a skull:** every head shape keeps exactly the same outline from the top of the head down to the ears (where hair and hats sit), and the same eye line and feature boxes. Shapes differ only below the ears: jaw, cheeks and chin, such as round, square and heart. That way every hairstyle and hat fits every head. Long hair that hugs the jaw has to clear the widest jaw.
+- **Naming head shapes:** `base/<shape>-tone<n>.png`, for example `base/round-tone3.png`. Each shape comes in all six tones, drawn from the same master so their outlines match exactly.
 
 ## Layers, bottom to top
 
@@ -70,7 +71,7 @@ companion/neon-cat-01.png
 
 ## A good first set
 
-- 6 skin tones of `base`
+- 6 skin tones of `base` (add head shapes later, about 3 to start: 3 × 6 = 18 files)
 - 6 eyes, 4 brows, 4 mouths
 - 8 hairstyles, each in 3–4 colours, front and back
 - 6 outfits: rune mage, techno-druid, sky pirate, spirit ranger, street inventor, knight of the neon citadel
