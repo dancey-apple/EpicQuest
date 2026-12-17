@@ -109,6 +109,26 @@ So you only ask for each style once.
 
 > Same again: **side-swept short hair with a little cowlick at the crown**. Same periwinkle colour and rules.
 
+> Same again: **faux hawk: a short spiky ridge down the middle, shorter sides**. Same periwinkle colour and rules.
+
+> Same again: **spiky front: short hair with the front pushed up into spikes**. Same periwinkle colour and rules.
+
+> Same again: **high and tight: a short flat top with very short shaved sides**. Draw the shaved parts as periwinkle stubble (fine periwinkle halftone dots), NOT as skin. Same periwinkle colour and rules.
+
+> Same again: **buzz cut: very short all over**. Draw it as periwinkle stubble (fine periwinkle halftone dots) covering the whole top of the head, NOT as skin. Same periwinkle colour and rules.
+
+> Same again: **curly top with faded sides: a chunky curly top, sides fading short**. Draw the faded sides as periwinkle stubble, NOT as skin. Same periwinkle colour and rules.
+
+> Same again: **mop top: a rounded bowl-shaped cut with a fringe above the eyebrows**. Same periwinkle colour and rules.
+
+> Same again: **cornrows: neat rows braided straight back**. Same periwinkle colour and rules.
+
+> Same again: **shaggy surfer cut: medium length, messy, over the ears**. Same periwinkle colour and rules.
+
+Other cuts to consider later: crew cut, side part with short sides, mullet, top knot. Styles aren't labelled by gender in the app; any kid can pick any style.
+
+**Short cuts and fades:** shaved or faded areas must be drawn as periwinkle stubble, not skin. Anything skin-coloured is treated as head and won't recolour.
+
 Send Claude each image as it comes.
 
 ## Prompt 5: outfits (attach the base and style-refs 01, 02, 07 and 08)
