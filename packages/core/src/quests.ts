@@ -403,6 +403,7 @@ export async function completeQuest(db: Db, actor: Actor, instanceId: string, no
       .returning();
     if (updated.length === 0) throw conflict("That quest was already turned in.");
 
+
     const levelUp = approveNow ? await award(tx, actor, instance, assigneeId, await templateTitle(tx, instance)) : null;
     return { status: approveNow ? "approved" : "submitted", xp: instance.xp, gold: instance.gold, levelUp };
   });
@@ -500,3 +501,4 @@ export async function listCompleted(db: Executor, actor: Actor, memberId: string
     .sort((a, b) => (b.completedAt?.getTime() ?? 0) - (a.completedAt?.getTime() ?? 0))
     .slice(0, limit);
 }
+

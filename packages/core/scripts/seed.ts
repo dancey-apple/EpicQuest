@@ -88,6 +88,7 @@ for (let d = 6; d >= 1; d--) {
 }
 await adjustBalance(db, parent, { memberId: ada.id, xp: 0, gold: 40, note: "Birthday bonus 🎂" });
 
+
 console.log(`Seeded "${settled.name}" (${timeZone}).`);
 console.log(`Log in as ${EMAIL} / adventure123. Ada's PIN is 1234; Bo has no PIN.`);
 db.$client.close();

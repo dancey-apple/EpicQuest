@@ -9,7 +9,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p .",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "reset-link": "tsx scripts/reset-link.ts"
   },
   "dependencies": {
     "@epicquest/db": "workspace:*",

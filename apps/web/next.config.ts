@@ -14,6 +14,16 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["../../packages/db/migrations/**/*", "../../pnpm-workspace.yaml"],
   },
+  // The service worker must never be cached by the browser, or updates stall.
+  headers: async () => [
+    {
+      source: "/sw.js",
+      headers: [
+        { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+        { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+      ],
+    },
+  ],
 };
 
 export default config;

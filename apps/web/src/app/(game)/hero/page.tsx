@@ -4,12 +4,13 @@ import { getHeroStats, listLedger } from "@epicquest/core";
 import { AVATARS, MEMBER_COLORS, ROLE_LABELS, xpForLevel } from "@epicquest/shared";
 import { ActionForm, Field, FormError, Input, SubmitButton } from "@/components/forms";
 import { ColorPicker, EmojiPicker } from "@/components/pickers";
-import { Avatar, buttonClass, Card, GoldChip, ProgressBar, SectionTitle, XpChip } from "@/components/ui";
+import { ConfirmButton } from "@/components/confirm-button";
+import { Avatar, ButtonLink, buttonClass, Card, GoldChip, ProgressBar, SectionTitle, XpChip } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
 import { shortDateTime } from "@/lib/time";
 import { logoutAction } from "../../(auth)/actions";
-import { changePasswordAction, setMyPinAction, updateMyProfileAction } from "../actions";
+import { changePasswordAction, leaveGuildAction, setMyPinAction, updateMyProfileAction } from "../actions";
 
 export const metadata: Metadata = { title: "Hero" };
 
@@ -145,10 +146,33 @@ export default async function HeroPage() {
               </div>
             </ActionForm>
             <form action={logoutAction} className="mt-6 border-t border-ink-800 pt-4">
-              <button type="submit" className={buttonClass("danger")}>
+              <button type="submit" className={buttonClass("secondary")}>
                 Log out of this device
               </button>
             </form>
+          </Card>
+
+          <Card className="flex flex-col gap-4">
+            <SectionTitle>Leave or delete</SectionTitle>
+            {member.role === "owner" ? (
+              <p className="-mt-2 text-sm text-ink-300">
+                You&rsquo;re the guild master of {actor.guild.name}. To leave it, first make another grown-up the guild
+                master from their page under Guild → Members, or delete the guild in Guild → Settings.
+              </p>
+            ) : (
+              <form action={leaveGuildAction} className="flex flex-wrap items-center gap-3">
+                <p className="flex-1 text-sm text-ink-300">Leave {actor.guild.name}. Your quest history stays with the guild.</p>
+                <ConfirmButton message={`Leave ${actor.guild.name}? You'll need a guild master to add you back.`}>
+                  Leave guild
+                </ConfirmButton>
+              </form>
+            )}
+            <div className="flex flex-wrap items-center gap-3 border-t border-ink-800 pt-4">
+              <p className="flex-1 text-sm text-ink-300">Delete your account and everything only you can see.</p>
+              <ButtonLink href="/account/delete" variant="danger" size="sm">
+                Delete account…
+              </ButtonLink>
+            </div>
           </Card>
         </>
       )}

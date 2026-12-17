@@ -8,13 +8,28 @@ import { ColorPicker, EmojiPicker } from "@/components/pickers";
 import { Avatar, buttonClass, Card, GoldChip, PageHeader, SectionTitle, XpChip } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireAdminActor } from "@/server/session";
-import { adjustBalanceAction, removeMemberAction, setMemberPinAction, setRoleAction, updateMemberAction } from "../../actions";
+import { Flash } from "@/components/flash";
+import {
+  adjustBalanceAction,
+  removeMemberAction,
+  setMemberPinAction,
+  setRoleAction,
+  transferOwnershipAction,
+  updateMemberAction,
+} from "../../actions";
 
 export const metadata: Metadata = { title: "Member" };
 
-export default async function MemberPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function MemberPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
   const actor = await requireAdminActor();
   const { id } = await params;
+  const flags = await searchParams;
   const stats = await getHeroStats(getDb(), actor, id).catch((e) => {
     if (e instanceof DomainError) notFound();
     throw e;
@@ -25,9 +40,11 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
   const self = member.id === actor.member.id;
   const owner = actor.member.role === "owner";
   const canRemove = !self && member.role !== "owner" && (member.role !== "admin" || owner);
+  const canHandOver = owner && !self && !young && !!member.userId;
 
   return (
     <div className="flex flex-col gap-6">
+      <Flash params={flags} messages={{ master: `${member.displayName} is now the guild master.` }} />
       <PageHeader
         title={
           <span className="flex items-center gap-4">
@@ -132,6 +149,19 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
               <button type="submit" className={buttonClass("secondary", "sm")}>
                 {member.role === "admin" ? "Make adventurer" : "Make officer"}
               </button>
+            </form>
+          )}
+          {canHandOver && (
+            <form action={transferOwnershipAction.bind(null, member.id)} className="flex flex-wrap items-center gap-3">
+              <p className="flex-1 text-ink-300">
+                Make {member.displayName} the guild master. You&rsquo;ll become an officer.
+              </p>
+              <ConfirmButton
+                variant="secondary"
+                message={`Make ${member.displayName} the guild master? Only they will be able to undo this.`}
+              >
+                Hand over guild
+              </ConfirmButton>
             </form>
           )}
           {canRemove && (

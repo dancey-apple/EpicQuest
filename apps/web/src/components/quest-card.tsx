@@ -11,6 +11,7 @@ import {
   withdrawQuestAction,
 } from "@/app/(game)/actions";
 import { celebrate } from "./celebrate";
+import { sayOutLoud, SpeakButton } from "./speak-button";
 import { Avatar, Badge, Button, cx, GoldChip, XpChip } from "./ui";
 
 export interface QuestCardProps {
@@ -20,6 +21,8 @@ export interface QuestCardProps {
   viewerIsAdmin: boolean;
   /** Bigger, simpler card for the youngest players. */
   big?: boolean;
+  /** Show a button that reads the quest out loud. */
+  readAloud?: boolean;
   showAssignee?: boolean;
 }
 
@@ -28,7 +31,7 @@ function feedback(result: ActionResult<unknown>) {
   else if (result.message) toast.success(result.message);
 }
 
-export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, showAssignee = false }: QuestCardProps) {
+export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAloud = big, showAssignee = false }: QuestCardProps) {
   const [pending, start] = useTransition();
   const mine = quest.assignee?.id === viewerId;
   const unclaimed = quest.assignmentMode === "open" && !quest.assignee;
@@ -40,6 +43,7 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, showAss
       const result = await completeQuestAction(quest.id);
       if (!result.ok) return void toast.error(result.error);
       const { status, xp, gold, levelUp } = result.data;
+      if (readAloud) sayOutLoud(levelUp ? `Level up! You are now level ${levelUp.to}!` : "Great job!");
       if (levelUp) {
         celebrate("big");
         toast.success(`LEVEL UP! You reached level ${levelUp.to}!`, { icon: "🎉", duration: 6000 });
@@ -67,16 +71,25 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, showAss
       )}
       style={quest.assignee ? { boxShadow: `inset 4px 0 0 ${quest.assignee.color}` } : undefined}
     >
-      <span
-        aria-hidden
-        className={cx(
-          "grid shrink-0 place-items-center rounded-2xl bg-ink-800 ring-1 ring-ink-700",
-          big ? "size-20 text-5xl" : "size-14 text-3xl",
-          done && "grayscale-[40%]",
+      <div className="relative shrink-0">
+        <span
+          aria-hidden
+          className={cx(
+            "grid shrink-0 place-items-center rounded-2xl bg-ink-800 ring-1 ring-ink-700",
+            big ? "size-20 text-5xl" : "size-14 text-3xl",
+            done && "grayscale-[40%]",
+          )}
+        >
+          {done ? "✅" : quest.icon}
+        </span>
+        {readAloud && (
+          <SpeakButton
+            text={quest.description ? `${quest.title}. ${quest.description}` : quest.title}
+            size={big ? "md" : "sm"}
+            className={big ? "absolute -bottom-2 -right-2" : "absolute -bottom-1.5 -right-1.5"}
+          />
         )}
-      >
-        {done ? "✅" : quest.icon}
-      </span>
+      </div>
 
       <div className="min-w-0 flex-1">
         <h3 className={cx("font-extrabold leading-tight", big ? "text-2xl" : "text-lg", done && "line-through decoration-2")}>
@@ -103,7 +116,13 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, showAss
 
       <div className="flex shrink-0 flex-col items-end gap-2">
         {canComplete && (
-          <Button variant="success" size={big ? "xl" : "lg"} onClick={complete} disabled={pending} className={cx(!mine && !unclaimed && "h-auto py-2 text-sm")}>
+          <Button
+            variant="success"
+            size={big ? "xl" : "lg"}
+            onClick={complete}
+            disabled={pending}
+            className={cx(!mine && !unclaimed && "h-auto py-2 text-sm")}
+          >
             {pending ? "…" : completeLabel}
           </Button>
         )}

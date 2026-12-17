@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import {
   cashOut,
   changePassword,
@@ -8,6 +9,7 @@ import {
   completeQuest,
   deleteOtherSessions,
   DomainError,
+  leaveGuild,
   purchaseReward,
   resolveRedemption,
   setMemberPin,
@@ -117,4 +119,14 @@ export async function changePasswordAction(_: FormState, form: FormData): Promis
     await changePassword(getDb(), actor.session.user, str(form, "current"), str(form, "password"));
     await deleteOtherSessions(getDb(), actor.session.user.id, actor.session.session.id);
   }, "Password changed. Other devices have been logged out.");
+}
+
+export async function leaveGuildAction(): Promise<void> {
+  const actor = await requireActor();
+  if (actor.member.userId !== actor.session.user.id) {
+    throw new DomainError("forbidden", "Switch to your own profile to leave the guild.");
+  }
+  await leaveGuild(getDb(), actor);
+  refresh();
+  redirect("/guilds?left=1");
 }

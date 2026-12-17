@@ -45,6 +45,8 @@ export const signupSchema = z.object({
 });
 export type SignupInput = z.infer<typeof signupSchema>;
 
+export const passwordSchema = signupSchema.shape.password;
+
 export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, "Password is required").max(200),

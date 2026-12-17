@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { listMemberships } from "@epicquest/core";
 import { GUILD_TYPE_LABELS, ROLE_LABELS } from "@epicquest/shared";
+import { Flash } from "@/components/flash";
 import { Avatar, ButtonLink, buttonClass, PageHeader } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireSession } from "@/server/session";
@@ -12,15 +13,21 @@ export const metadata: Metadata = { title: "Your guilds" };
 
 const TYPE_ICONS = { family: "🏰", group: "⚔️", solo: "🧙" } as const;
 
-export default async function GuildsPage({ searchParams }: { searchParams: Promise<{ pick?: string }> }) {
+export default async function GuildsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ pick?: string; left?: string; deleted?: string; reset?: string }>;
+}) {
   const session = await requireSession();
-  const { pick } = await searchParams;
+  const params = await searchParams;
+  const { pick } = params;
   if (session.member && !pick) redirect("/today");
   const memberships = await listMemberships(getDb(), session.user.id);
   if (memberships.length === 0) redirect("/onboarding");
 
   return (
     <>
+      <Flash params={params} messages={{ left: "You left the guild.", deleted: "The guild was deleted.", reset: "Password changed. Welcome back!" }} />
       <PageHeader title="Your guilds" subtitle="Pick where you're questing today." />
       <ul className="grid gap-3 sm:grid-cols-2">
         {memberships.map(({ guild, member }) => (

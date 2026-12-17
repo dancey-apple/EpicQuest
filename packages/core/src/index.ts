@@ -6,3 +6,4 @@ export * from "./guilds";
 export * from "./ledger";
 export * from "./quests";
 export * from "./rewards";
+export * from "./account";
