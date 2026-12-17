@@ -46,7 +46,7 @@ Style references are in [`style-refs/`](style-refs).
 
 Send Claude the PNG. Claude makes the six tones and the template fit, then tells you to go on.
 
-✅ **Done.** The approved base is [`art/avatar/little/base/round-tone3.png`](../../art/avatar/little/base/round-tone3.png). Attach it wherever a prompt below says "the approved base".
+✅ **Done.** The approved base is [`art/avatar/little/base/round-tone3.webp`](../../art/avatar/little/base/round-tone3.webp). Attach it wherever a prompt below says "the approved base".
 
 ---
 

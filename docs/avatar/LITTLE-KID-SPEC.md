@@ -13,7 +13,7 @@ The avatar frame for EpicQuest's youngest players. Everything in [ART-SPEC.md](A
 
 ## Measurements (1024 × 1024 canvas, centre x = 512)
 
-Measured from the approved master, [`art/avatar/little/base/round-tone3.png`](../../art/avatar/little/base/round-tone3.png). The template is traced from it.
+Measured from the approved master, [`art/avatar/little/base/round-tone3.webp`](../../art/avatar/little/base/round-tone3.webp). The template is traced from it.
 
 | Part | Where |
 |---|---|

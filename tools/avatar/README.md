@@ -12,7 +12,9 @@ Scripts that turn drawings from an image model into parts that stack in the buil
 | `hair_colours.py front.png back.png outdir/ style` | Recolours periwinkle hair into ten colours (black, dark brown, brown, blonde, ginger, pink, teal, violet, orange, periwinkle), keeping ink, shading and rim lights. |
 | `make_skin_tones.py base.png outdir/` | Makes `round-tone1.png` … `round-tone6.png`. It recolours only the skin and keeps the ink, the rim lights and the halftone. |
 
-Approved art lives in `art/avatar/<frame>/<layer>/`. Image-model originals are kept in `art/avatar/source/` as lossless WebP.
+Approved art lives in `art/avatar/<frame>/<layer>/` as lossless WebP (the tools write PNG; convert when copying in). Image-model originals are kept in `art/avatar/source/` as high-quality WebP, for reference only.
+
+Layer order in the builder, bottom to top: `back-hair`, `base` (with the hairstyle's `scalp-cut` mask erased from it), `outfit`, `markings`, `eyes`, `brows`, `mouth`, `front-hair`, `headwear`, `face-gear`, `effects`, `companion`.
 
 ## Making face parts
 
@@ -24,7 +26,7 @@ python place_base.py cut.png placed.png
 python lift_features.py placed.png out/
 ```
 
-Then copy `out/eyes.png`, `out/brows.png` and `out/mouth.png` into `art/avatar/little/<layer>/<name>.png`.
+Then convert `out/eyes.png`, `out/brows.png` and `out/mouth.png` to lossless WebP in `art/avatar/little/<layer>/<name>.webp`.
 
 ## Making hair
 
@@ -33,8 +35,8 @@ For each hairstyle ChatGPT draws on a face (in periwinkle):
 ```
 python remove_painted_background.py hair.png cut.png      # only if it has a painted checkerboard
 python place_like.py <that face's cut.png> cut.png placed.png
-python lift_hair.py placed.png ../../art/avatar/little/base/round-tone3.png out/
+python lift_hair.py placed.png ../../art/avatar/little/base/round-tone3.webp out/
 python hair_colours.py out/front-hair.png out/back-hair.png colours/ <style>
 ```
 
-Then copy `colours/<style>-<colour>-front.png` to `art/avatar/little/front-hair/<style>-<colour>.png`, and the `-back` files to `back-hair/`. In the builder, back hair goes behind the base and front hair goes over the face.
+Then convert `colours/<style>-<colour>-front.png` to `art/avatar/little/front-hair/<style>-<colour>.webp`, the `-back` files to `back-hair/`, and `out/scalp-cut.png` to `scalp-cut/<style>.webp`.

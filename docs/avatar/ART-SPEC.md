@@ -44,7 +44,7 @@ The characters are heroes kids aged 4 and up will play as:
   - companions (pets) in the bottom-right box
 - **Nothing but the part itself:** no background, no shadow on the ground, no glow spilling past the edges. Glow belongs on the effects layer.
 - **Head shapes share a skull:** every head shape keeps exactly the same outline from the top of the head down to the ears (where hair and hats sit), and the same eye line and feature boxes. Shapes differ only below the ears: jaw, cheeks and chin, such as round, square and heart. That way every hairstyle and hat fits every head. Long hair that hugs the jaw has to clear the widest jaw.
-- **Naming head shapes:** `base/<shape>-tone<n>.png`, for example `base/round-tone3.png`. Each shape comes in all six tones, drawn from the same master so their outlines match exactly.
+- **Naming head shapes:** `base/<shape>-tone<n>.webp`, for example `base/round-tone3.webp`. Each shape comes in all six tones, drawn from the same master so their outlines match exactly.
 
 ## Layers, bottom to top
 
