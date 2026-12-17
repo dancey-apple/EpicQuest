@@ -5,7 +5,7 @@ The avatar frame for EpicQuest's youngest players. Everything in [ART-SPEC.md](A
 ## What makes it read as a little kid
 
 - **A big, round head** compared with the body: the face is 380 px wide, against narrow shoulders.
-- **Eyes below the middle of the head,** with a big forehead above them. The eye line is at y = 466, a little more than halfway down the face.
+- **Eyes below the middle of the head,** with a big forehead above them. The eye line is at y = 445, a little more than halfway down the head.
 - **Full, round cheeks** and a small, soft chin. No cheekbones, no jawline, no defined collarbones.
 - **A short, slim neck** and narrow, rounded shoulders.
 - **Big eyes, a tiny button nose, a small mouth.**
@@ -58,5 +58,5 @@ little/companion/neon-kitten-01.png
 ## First batch for this frame
 
 1. ✅ `little/base/round-tone1.png` … `round-tone6.png`, done: drawn by ChatGPT, fitted and recoloured with `tools/avatar/`
-3. 6 eyes, 4 brows and 4 mouths, sized for this frame's boxes
-4. Then hair, outfits, headwear and companions, in that order
+2. 6 eyes, 4 brows and 4 mouths, sized for this frame's boxes
+3. Then hair, outfits, headwear and companions, in that order
