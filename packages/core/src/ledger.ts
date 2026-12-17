@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { ledgerEntries, questInstances, type Db, type LedgerEntry, type Member } from "@epicquest/db";
 import {
   addDays,
@@ -6,6 +6,8 @@ import {
   levelProgress,
   titleForLevel,
   todayIn,
+  weekdayOf,
+  type DateString,
   type LevelProgress,
 } from "@epicquest/shared";
 import type { z } from "zod";
@@ -81,6 +83,23 @@ export interface HeroStats {
   title: string;
   questsCompleted: number;
   streak: number;
+  /** XP from quests dated this week (Monday to Sunday, in the guild's time zone). */
+  weekXp: number;
+}
+
+/** The Monday on or before a date. */
+export function weekStart(date: DateString): DateString {
+  return addDays(date, -((weekdayOf(date) + 6) % 7));
+}
+
+/** XP a member earned from quests dated on or after a day. */
+export async function getQuestXpSince(db: Executor, memberId: string, since: DateString): Promise<number> {
+  const [row] = await db
+    .select({ xp: sql<number>`coalesce(sum(${ledgerEntries.xp}), 0)` })
+    .from(ledgerEntries)
+    .innerJoin(questInstances, eq(ledgerEntries.questInstanceId, questInstances.id))
+    .where(and(eq(ledgerEntries.memberId, memberId), eq(ledgerEntries.kind, "quest"), gte(questInstances.date, since)));
+  return Number(row?.xp ?? 0);
 }
 
 export async function getHeroStats(db: Executor, actor: Actor, memberId: string, now = new Date()): Promise<HeroStats> {
@@ -98,6 +117,7 @@ export async function getHeroStats(db: Executor, actor: Actor, memberId: string,
     title: titleForLevel(progress.level),
     questsCompleted: Number(done?.count ?? 0),
     streak: await getStreak(db, member, actor.guild.timeZone, now),
+    weekXp: await getQuestXpSince(db, member.id, weekStart(todayIn(actor.guild.timeZone, now))),
   };
 }
 

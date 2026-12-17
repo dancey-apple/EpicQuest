@@ -1,17 +1,8 @@
 "use client";
 
-import { useTransition } from "react";
-import { toast } from "sonner";
 import type { QuestView } from "@epicquest/core";
-import type { ActionResult } from "@/server/actions";
-import {
-  claimQuestAction,
-  completeQuestAction,
-  unclaimQuestAction,
-  withdrawQuestAction,
-} from "@/app/(game)/actions";
-import { celebrate } from "./celebrate";
-import { sayOutLoud, SpeakButton } from "./speak-button";
+import { SpeakButton } from "./speak-button";
+import { useQuestActions } from "./use-quest-actions";
 import { Avatar, Badge, Button, cx, GoldChip, XpChip } from "./ui";
 
 export interface QuestCardProps {
@@ -26,39 +17,9 @@ export interface QuestCardProps {
   showAssignee?: boolean;
 }
 
-function feedback(result: ActionResult<unknown>) {
-  if (!result.ok) toast.error(result.error);
-  else if (result.message) toast.success(result.message);
-}
-
 export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAloud = big, showAssignee = false }: QuestCardProps) {
-  const [pending, start] = useTransition();
-  const mine = quest.assignee?.id === viewerId;
-  const unclaimed = quest.assignmentMode === "open" && !quest.assignee;
-  const done = quest.status === "approved";
-  const waiting = quest.status === "submitted";
-
-  const complete = () =>
-    start(async () => {
-      const result = await completeQuestAction(quest.id);
-      if (!result.ok) return void toast.error(result.error);
-      const { status, xp, gold, levelUp } = result.data;
-      if (readAloud) sayOutLoud(levelUp ? `Level up! You are now level ${levelUp.to}!` : "Great job!");
-      if (levelUp) {
-        celebrate("big");
-        toast.success(`LEVEL UP! You reached level ${levelUp.to}!`, { icon: "🎉", duration: 6000 });
-      } else if (status === "approved") {
-        celebrate();
-        toast.success(`Quest complete! +${xp} XP, +${gold} gold`, { icon: "⭐" });
-      } else {
-        toast.success("Sent for approval! Nice work.", { icon: "✨" });
-      }
-    });
-
-  const act = (fn: (id: string) => Promise<ActionResult<unknown>>) => () =>
-    start(async () => feedback(await fn(quest.id)));
-
-  const canComplete = quest.status === "todo" && (mine || unclaimed || viewerIsAdmin);
+  const { pending, mine, unclaimed, done, waiting, canComplete, canClaim, canDrop, canUndo, complete, claim, drop, undo } =
+    useQuestActions(quest, viewerId, viewerIsAdmin, { cheer: readAloud });
   const completeLabel = mine || unclaimed ? "Done!" : `Mark done for ${quest.assignee?.displayName ?? "them"}`;
 
   return (
@@ -66,6 +27,8 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAlo
       aria-busy={pending}
       className={cx(
         "relative flex items-center gap-4 overflow-hidden rounded-2xl bg-ink-900/85 ring-1 transition",
+        // On phones the big Done button gets its own full-width row, so names don't squeeze.
+        big && "flex-wrap sm:flex-nowrap",
         big ? "p-5" : "p-3.5 sm:p-4",
         done ? "opacity-70 ring-success-500/40" : waiting ? "ring-gold-400/50" : quest.overdue ? "ring-danger-400/50" : "ring-ink-700",
       )}
@@ -114,30 +77,30 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAlo
         )}
       </div>
 
-      <div className="flex shrink-0 flex-col items-end gap-2">
+      <div className={cx("flex shrink-0 flex-col items-end gap-2", big && "w-full sm:w-auto")}>
         {canComplete && (
           <Button
             variant="success"
             size={big ? "xl" : "lg"}
             onClick={complete}
             disabled={pending}
-            className={cx(!mine && !unclaimed && "h-auto py-2 text-sm")}
+            className={cx(!mine && !unclaimed && "h-auto py-2 text-sm", big && "w-full sm:w-auto")}
           >
             {pending ? "…" : completeLabel}
           </Button>
         )}
-        {unclaimed && quest.status === "todo" && !big && (
-          <Button variant="secondary" size="sm" onClick={act(claimQuestAction)} disabled={pending}>
+        {canClaim && !big && (
+          <Button variant="secondary" size="sm" onClick={claim} disabled={pending}>
             Claim
           </Button>
         )}
-        {mine && quest.assignmentMode === "open" && quest.status === "todo" && (
-          <Button variant="ghost" size="sm" onClick={act(unclaimQuestAction)} disabled={pending}>
+        {canDrop && (
+          <Button variant="ghost" size="sm" onClick={drop} disabled={pending}>
             Drop
           </Button>
         )}
-        {waiting && (mine || viewerIsAdmin) && (
-          <Button variant="ghost" size="sm" onClick={act(withdrawQuestAction)} disabled={pending}>
+        {canUndo && (
+          <Button variant="ghost" size="sm" onClick={undo} disabled={pending}>
             Undo
           </Button>
         )}

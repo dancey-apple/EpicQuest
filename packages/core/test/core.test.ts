@@ -344,3 +344,22 @@ describe("shop and ledger", () => {
     expect(await code(adjustBalance(db, fam.parent, { memberId: fam.kidA.id, xp: 0, gold: -1, note: "Oops" }))).toBe("invalid");
   });
 });
+
+describe("weekly XP", () => {
+  it("counts quest XP from Monday onwards", async () => {
+    const { weekStart } = await import("../src");
+    expect(weekStart("2026-12-10")).toBe("2026-12-07"); // Thursday → Monday
+    expect(weekStart("2026-12-07")).toBe("2026-12-07");
+    expect(weekStart("2026-12-13")).toBe("2026-12-07"); // Sunday belongs to the week before
+    const fam = await makeGuild(db);
+    await createTemplate(db, fam.parent, daily({ assigneeIds: [fam.kidA.id], requireApproval: false, startDate: "2026-12-01" }));
+    const kid = fam.actorFor(fam.kidA);
+    for (const date of ["2026-12-06", "2026-12-07", "2026-12-10"]) {
+      const [q] = await getDayBoard(db, kid, date, at(date));
+      await completeQuest(db, kid, q!.id, at(date));
+    }
+    const stats = await getHeroStats(db, fam.parent, fam.kidA.id, at("2026-12-10"));
+    expect(stats.weekXp).toBe(20); // Monday and Thursday, not last Sunday
+    expect(stats.balance.xp).toBe(30);
+  });
+});
