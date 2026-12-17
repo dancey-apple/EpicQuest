@@ -14,17 +14,18 @@ Style references are in [`style-refs/`](style-refs).
 
 ---
 
-## Prompt 1: the style (send first, with all six style-refs attached)
+## Prompt 1: the style (send first, with style-refs 01, 02, 04, 05, 07, 08 and 09 attached)
 
 > I'm making avatar art for EpicQuest, a chore app for kids aged 4 and up. Kids build their own little hero from stacked parts. You'll draw the parts; I'll handle placement, layering and recolouring, so you never need to draw templates, guides, previews or labels.
 >
-> Attached are six style references. Every part you draw must match their look:
+> Attached are style references. Every part you draw must match their look:
 > - screen-print / risograph comic style: bold black ink outlines, flat colour shapes, halftone dot shading, no soft airbrushed gradients
 > - a limited neon palette: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents, used as flat spot colours
 > - light comes from the upper left; shadows are flat halftone shapes, not blurred
-> - a fantasy-adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots, glowing hand magic, neon spirit cats
+> - a fantasy-adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots
+> - the magic is CHILDREN'S DRAWINGS COME TO LIFE: glowing neon line doodles that look drawn by a kid with crayon or marker (wobbly lines, simple shapes, big eyes), like the glowing cats in the references, but every kind of animal: cats, dinosaurs, puppies, bunnies, owls, dragons, fish, monkeys. Never runes or symbols.
 >
-> The heroes are LITTLE KIDS, about 5 years old: a big round head, full cheeks, a small soft chin, big friendly eyes, a tiny button nose, short neck, narrow round shoulders. Brave, curious and a bit mischievous, never scary. No skulls, no weapons, no rude gestures, nothing revealing, no menacing faceless figures.
+> The heroes are LITTLE KIDS, about 5 years old, like references 07 and 08: a big round head, full cheeks, a small soft chin, big friendly eyes, a tiny button nose, short neck, narrow round shoulders. Brave, curious and a bit mischievous, never scary. No skulls, no weapons, no rude gestures, nothing revealing, no menacing faceless figures.
 >
 > Technical rules for everything you make:
 > - transparent background (PNG), nothing behind the art: no paper, no floor, no shadow on the ground, no glow spilling outside the parts
@@ -35,7 +36,7 @@ Style references are in [`style-refs/`](style-refs).
 
 ---
 
-## Prompt 2: the base (attach style-refs 05 and 06)
+## Prompt 2: the base (attach style-refs 07, 08 and 05)
 
 > Draw the BASE for a little-kid hero: head, ears, button nose, neck and shoulders as one piece, in medium-tan skin. Front view, centred, head-and-shoulders crop: the shoulders run off the bottom of the image.
 >
@@ -47,7 +48,7 @@ Send Claude the PNG. Claude makes the six tones and the template fit, then tells
 
 ---
 
-## Prompt 3: eyes (attach the approved base and style-refs 05 and 06)
+## Prompt 3: eyes (attach the approved base and style-refs 07 and 08)
 
 > Using the attached base as the face these eyes will sit on, draw a SHEET of 6 different pairs of eyes for the little-kid hero, arranged in a 3 × 2 grid with lots of empty space between them. Each pair: both eyes together, front view, the same size and spacing in every pair, big and friendly, in the same screen-print style (bold black ink, flat colour, halftone). Variety: bright and wide, happy squint, determined, sleepy, sparkly, a wink. Iris colours: teal, violet, amber, green, pink, brown. Only the eyes and lashes: no eyebrows, no skin, no face. Transparent background.
 
@@ -63,21 +64,21 @@ Send Claude all three sheets. Claude cuts them out and checks a few full faces.
 
 ---
 
-## Prompt 6: hair (attach the approved base with a face on it, plus style-refs 01, 02 and 03)
+## Prompt 6: hair (attach the approved base with a face on it, plus style-refs 07, 08 and 09)
 
 > Draw a SHEET of 4 different hairstyles for the attached little-kid hero, each shown on its own, as if worn by this exact head but with the head removed, in a 2 × 2 grid with space between them: messy spiky crop, curly puff, two pigtail buns, short bob with bangs. Same head size as the base in every one. Neon colours: pink, teal, violet, orange. Same screen-print style. Only the hair. Transparent background.
 
 Claude splits each hairstyle into front and back layers. If a style needs it, Claude will ask for a version with the back half only.
 
-## Prompt 7: outfits (attach the base and style-refs 01, 02 and 04)
+## Prompt 7: outfits (attach the base and style-refs 01, 02, 07 and 08)
 
 > Draw a SHEET of 4 outfits for the attached little-kid hero, each shown as if worn on these exact shoulders, without the head, in a 2 × 2 grid with space between them: patchwork adventurer hoodie, rune-mage cloak with a high collar, techno-druid vest with glowing leaf patches, sky-pirate coat with goggles hanging at the neck. Shoulders and upper chest only, running off the bottom. Same screen-print style. Only the clothes. Transparent background.
 
-## Prompt 8: headwear and companions (attach the base and style-refs 01 and 04)
+## Prompt 8: headwear and companions (attach the base and style-refs 01, 04 and 09)
 
 > Draw a SHEET of 6 items in a 3 × 2 grid with space between them, matching the attached little-kid hero's head size: a pointy wizard hat with goggles, a hood with cat ears, a sprout-leaf cap, aviator goggles worn on the forehead, a small glowing circlet, a beanie with a pom-pom. Same screen-print style. Only the items. Transparent background.
 
-> Draw a SHEET of 4 small spirit companions in a 2 × 2 grid: a neon kitten, a tiny dragon, a glowing fox, a robot owl. Cute and friendly, drawn as glowing neon line art like the cats in the style references, sitting and facing the viewer. Transparent background.
+> Draw a SHEET of 8 doodle companions in a 4 × 2 grid with space between them: a kitten, a T-rex, a stegosaurus, a puppy, a bunny, an owl, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet), facing the viewer. Line art only, with a soft glow along the lines. Transparent background.
 
 ---
 

@@ -119,7 +119,8 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 Chosen by the owner from Midjourney tests: an adventure-film fantasy world (lush, overgrown, hidden-civilisation wonder) crossed with cyberpunk tech and magic.
 
 - **Look:** hand-inked comic linework, halftone dot texture, deep shadows lit by saturated neon magic (magenta, cyan, violet, with warm orange and acid green accents).
-- **Worlds:** overgrown workshops, arcane libraries, neon streets where plants and machines grow together, glowing spirit-creatures.
+- **Worlds:** overgrown workshops, arcane libraries, neon streets where plants and machines grow together.
+- **Magic is children's drawings come to life:** glowing neon doodles of animals and dinosaurs, as if drawn by a kid in crayon. They also become companions kids can earn.
 - **Banners** (`apps/web/public/banners`, listed in `apps/web/src/lib/banners.ts`):
   - about 5:2, at least 1600×640
   - darker and calmer on the left third, where the greeting sits

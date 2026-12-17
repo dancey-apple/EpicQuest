@@ -19,7 +19,8 @@ Screen-print (risograph) comics, as in [`style-refs/`](style-refs) and the Today
 - bold black ink outlines and flat colour shapes
 - halftone dot shading, with no soft airbrushed gradients
 - a limited neon palette used as flat spot colours: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents
-- a fantasy adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots, glowing hand magic, neon spirit cats
+- a fantasy adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots
+- the magic is **children's drawings come to life**: glowing neon doodles that look drawn by a kid in crayon or marker (cats, dinosaurs, puppies, bunnies, owls, dragons and more), never runes or symbols
 
 **Lighting is the same on every part:** a soft key light from the upper left, and a neon rim light from the right.
 
@@ -59,8 +60,8 @@ The characters are heroes kids aged 4 and up will play as:
 | 8 | `front-hair` | Hair in front of the face | Must leave the eyes visible |
 | 9 | `headwear` | Hats, hoods, helmets, horns, circlets | Should look right over short hair |
 | 10 | `face-gear` | Glasses, visors, masks | |
-| 11 | `effects` | Auras, sparks, floating runes | Glow is allowed here |
-| 12 | `companion` | A pet or spirit creature | Bottom-right box only |
+| 11 | `effects` | Auras, sparks, floating doodles | Glow is allowed here |
+| 12 | `companion` | A doodle come to life: a kid-drawn animal or dinosaur in glowing neon line | Bottom-right box only |
 
 **Skin tones:** make `base` in six tones, from very light to very dark, named `tone1` … `tone6`. Make one tone first and get it right; the others are the same drawing with the skin recoloured, so every outline matches exactly.
 
