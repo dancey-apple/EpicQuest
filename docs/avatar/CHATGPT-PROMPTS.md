@@ -167,13 +167,15 @@ For the themed outfits, use real colours instead of periwinkle:
 
 > Same again, finished colours, same colour rules: **a space-explorer suit: white and pink with a chunky round collar and little patches**.
 
+> Same again, finished colours, same colour rules: **a unicorn hoodie: white with a rainbow mane of pink, violet, teal and yellow running down the hood, hood down behind the neck with a little gold-yellow horn on it, and a few small glowing stars**.
+
 Send Claude each image as it comes.
 
 ## Prompt 6: headwear and companions (attach the base and style-refs 01, 04 and 09)
 
-> Draw a SHEET of 6 items in a 3 × 2 grid with space between them, matching the attached little-kid hero's head size: a pointy wizard hat with goggles, a hood with cat ears, a sprout-leaf cap, aviator goggles worn on the forehead, a small glowing circlet, a beanie with a pom-pom. Same screen-print style. Only the items. Transparent background.
+> Draw a SHEET of 6 items in a 3 × 2 grid with space between them, matching the attached little-kid hero's head size: a unicorn horn headband with little ears, a pointy wizard hat with goggles, a hood with cat ears, a sprout-leaf cap, aviator goggles worn on the forehead, a small glowing circlet, a beanie with a pom-pom. Same screen-print style. Only the items. Transparent background.
 
-> Draw a SHEET of 8 doodle companions in a 4 × 2 grid with space between them: a kitten, a T-rex, a stegosaurus, a puppy, a bunny, an owl, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet), facing the viewer. Line art only, with a soft glow along the lines. Transparent background.
+> Draw a SHEET of 8 doodle companions in a 4 × 2 grid with space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet), facing the viewer. Line art only, with a soft glow along the lines. Transparent background.
 
 ---
 
