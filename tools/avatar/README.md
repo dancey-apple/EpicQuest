@@ -7,10 +7,10 @@ Scripts that turn drawings from an image model into parts that stack in the buil
 | `remove_painted_background.py in.png out.png` | Removes a painted white or checkerboard "transparent" background that touches the image edges, stopping at the art's black outline. |
 | `place_base.py cutout.png out.png` | Scales a little-kid base so the face is 380 px wide and places it on the 1024 frame with the top of the head at y = 200. |
 | `lift_features.py placed-face.png outdir/` | Lifts the eyes, brows and mouth off a face drawn on the base (already placed with `place_base.py`). It removes skin, blush and halftone; keeps ink, eye whites, irises, teeth and tongues; sorts each shape into brows, eyes or mouth (eyelid creases stay with the eyes, brows that touch the lids are split off); and drops the drawn face's own outline and chin. Writes `eyes.png`, `brows.png` and `mouth.png`. |
-| `place_like.py reference-cutout.png cutout.png out.png` | Places an image using a reference face's alignment, for images drawn on top of an earlier face (like hair), where the head can't be measured. It checks the framing matches first. |
+| `place_like.py reference-cutout.png cutout.png out.png` | Places an image using a reference face's alignment, for images drawn on top of an earlier face (hair, outfits), where the head can't be measured. It checks the face matches first. |
 | `lift_hair.py placed.png master-base.png outdir/` | Lifts periwinkle hair (with its ink and rim lights) off a face and splits it into `front-hair.png` (over the head) and `back-hair.png` (around and behind it). |
 | `hair_colours.py front.png back.png outdir/ style` | Recolours periwinkle hair into ten colours (black, dark brown, brown, blonde, ginger, pink, teal, violet, orange, periwinkle), keeping ink, shading and rim lights. |
-| `lift_outfit.py placed.png outdir/` | Lifts the clothes off a face (everything below the chin that isn't skin) into `outfit.png`, extended a few rows so no skin shows under them. |
+| `lift_outfit.py placed.png master-base.png outdir/` | Lifts the clothes off a face (everything that isn't skin or the head, so collars and manes beside the head are kept) into `outfit.png`, extended a few rows so no skin shows under them. |
 | `recolour.py part.png outdir/ name [hair\|clothes]` | Recolours the periwinkle in one layer into a colour set (12 clothing colours, or the 10 hair colours). |
 | `make_skin_tones.py base.png outdir/` | Makes `round-tone1.png` … `round-tone6.png`. It recolours only the skin and keeps the ink, the rim lights and the halftone. |
 
@@ -48,7 +48,7 @@ Then convert `colours/<style>-<colour>-front.png` to `art/avatar/little/front-ha
 ```
 python remove_painted_background.py outfit.png cut.png     # if needed
 python place_like.py <wink face cut.png> cut.png placed.png
-python lift_outfit.py placed.png out/
+python lift_outfit.py placed.png ../../art/avatar/little/base/round-tone3.webp out/
 python recolour.py out/outfit.png colours/ <name> clothes   # periwinkle starters only
 ```
 

@@ -5,23 +5,29 @@ everything below the chin that isn't skin (the clothes, their ink and rim
 lights), and writes <outdir>/outfit.png. Outfits must not use skin-like
 colours (orange, tan, beige, peach, brown) or they'll be cut away.
 
-Usage: python lift_outfit.py placed.png outdir/
+Collars, manes and spikes that rise beside the head are kept: only the
+head itself (the master base above the chin) is excluded.
+
+Usage: python lift_outfit.py placed.png master-base.png outdir/
 """
 import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-CHIN_Y = 628  # just below the chin line: nothing above this is clothing
+CHIN_Y = 628  # just below the chin line: the head above it is never clothing
 
-src, outdir = sys.argv[1], sys.argv[2]
+src, base_src, outdir = sys.argv[1], sys.argv[2], sys.argv[3]
+base = np.array(Image.open(base_src).convert("RGBA"))[..., 3] > 128
 im = np.array(Image.open(src).convert("RGBA")).astype(float)
 rgb, a = im[..., :3], im[..., 3]
 hsv = np.array(Image.fromarray(rgb.astype(np.uint8)).convert("HSV")).astype(float)
 h, s, v = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
 yy = np.mgrid[0:a.shape[0], 0:a.shape[1]][0]
 skin = (h >= 6) & (h < 45) & (s > 0.22) & (v >= 0.30) & (s < 0.75)
-cloth = (a > 0) & ~skin & (yy >= CHIN_Y)
+head = base & (yy < CHIN_Y)
+head = ndimage.binary_dilation(head, iterations=3) & (yy < CHIN_Y)  # its outline too
+cloth = (a > 0) & ~skin & ~head
 # The clothes: big connected areas, with holes (buttons, patches) filled in,
 # but never the skin of the neck.
 lab, n = ndimage.label(ndimage.binary_closing(cloth, iterations=2))

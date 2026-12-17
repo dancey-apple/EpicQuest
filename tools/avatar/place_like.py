@@ -20,16 +20,16 @@ a = np.array(im)[..., 3] > 128
 if ref.shape != a.shape:
     sys.exit("The images aren't the same size, so their framing can't match.")
 
-# Check the framing really matches below the hairline, ignoring the hair
-# itself (long styles hang down past the chin).
+# Check the framing really matches on the face band (eyes to chin), which
+# neither hair nor clothes change; ignore any periwinkle hair hanging into it.
 from scipy import ndimage
 hsv = np.array(im.convert("RGB").convert("HSV")).astype(float)
 hue, sat = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255
 hair = ndimage.binary_dilation((hue > 215) & (hue < 265) & (sat > 0.25), iterations=25)
-low = np.zeros_like(a)
-low[ref.shape[0] * 55 // 100:] = True
-low &= ~hair
-iou = (ref & a & low).sum() / max(1, ((ref | a) & low).sum())
+band = np.zeros_like(a)
+band[ref.shape[0] * 40 // 100: ref.shape[0] * 65 // 100] = True
+band &= ~hair
+iou = (ref & a & band).sum() / max(1, ((ref | a) & band).sum())
 if iou < 0.97:
     sys.exit(f"Framing differs from the reference (overlap {iou:.3f}); place it by hand.")
 
