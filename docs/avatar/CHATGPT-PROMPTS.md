@@ -56,7 +56,7 @@ Eyes, brows and mouths are drawn **on the approved base as a whole face**, one e
 
 > Take the attached base and keep it exactly as it is: same head, skin, nose, ears, lighting, framing, and a transparent background. Draw ONE face on it: eyes, eyebrows and a mouth, for this expression: **happy and curious, with a small smile**.
 >
-> Draw the features the way the faces in references 07 and 08 are drawn: part of the face, in bold black ink, not stickers. Eyes about the size of the base's nose-to-chin distance, slightly almond-shaped, with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Short, simple eyebrows as bold ink strokes. A small, simple mouth. No white outline around the eyes, no glow, no glossy anime shine or sparkles, no eyelash flicks. Keep the head bald. Transparent background, square image.
+> Draw the features the way the faces in references 07 and 08 are drawn: part of the face, in bold black ink, not stickers. Eyes medium-sized for a little kid (big and friendly, but not huge cartoon eyes), slightly almond-shaped, with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Short, simple eyebrows as bold ink strokes. A small, simple mouth. No white outline around the eyes, no glow, no glossy anime shine or sparkles, no eyelash flicks. Keep the head bald. Transparent background, square image.
 
 Then, in the same chat, one at a time (attach the base again each time):
 
