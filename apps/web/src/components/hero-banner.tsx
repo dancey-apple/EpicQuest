@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { cx } from "./ui";
 
@@ -9,8 +10,8 @@ const STARS = [
 ] as const;
 
 /**
- * The placeholder backdrop: a night sky over a citadel, with a glowing
- * portal behind the hero. Season art will replace it.
+ * The fallback backdrop, drawn in SVG: a night sky over a citadel, with a
+ * glowing portal behind the hero. Used when there's no banner image.
  */
 function Backdrop() {
   return (
@@ -89,6 +90,7 @@ export function HeroBanner({
   chip,
   avatar,
   color,
+  image,
   className,
 }: {
   eyebrow: ReactNode;
@@ -96,6 +98,8 @@ export function HeroBanner({
   chip?: ReactNode;
   avatar: string;
   color: string;
+  /** Banner art; the SVG backdrop is used without it. */
+  image?: string;
   className?: string;
 }) {
   return (
@@ -105,7 +109,16 @@ export function HeroBanner({
         className,
       )}
     >
-      <Backdrop />
+      {image ? (
+        <>
+          <Image src={image} alt="" fill priority sizes="(min-width: 768px) 900px, 100vw" className="object-cover object-center" />
+          {/* Keep the title readable over busy art: darken the left and the bottom edge. */}
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/45 to-transparent" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/60 to-transparent" />
+        </>
+      ) : (
+        <Backdrop />
+      )}
       <div className="relative flex min-h-44 items-center gap-3 p-5 sm:min-h-52 sm:p-7">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-extrabold text-arcane-200 drop-shadow">{eyebrow}</p>

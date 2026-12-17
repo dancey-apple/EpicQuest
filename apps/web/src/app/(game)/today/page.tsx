@@ -8,6 +8,7 @@ import { QuestRow } from "@/components/quest-row";
 import { ButtonLink, cx, EmptyState, ProgressBar } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
+import { bannerForDay } from "@/lib/banners";
 import { greeting, longDate } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Today" };
@@ -33,11 +34,13 @@ export default async function TodayPage() {
   const readAloud = big || actor.member.ageBand === "kid";
   const viewer = { viewerId: actor.member.id, viewerIsAdmin: admin, readAloud };
   const { progress } = stats;
+  const today = guildToday(actor.guild);
 
   return (
     <div className="flex flex-col gap-5">
       <HeroBanner
-        eyebrow={longDate(guildToday(actor.guild))}
+        eyebrow={longDate(today)}
+        image={bannerForDay(today)}
         title={
           <>
             <span className="block text-2xl sm:text-3xl">{greeting(actor.guild.timeZone)},</span>

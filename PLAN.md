@@ -114,6 +114,20 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 
 ---
 
+### Art direction
+
+Chosen by the owner from Midjourney tests: an adventure-film fantasy world (lush, overgrown, hidden-civilisation wonder) crossed with cyberpunk tech and magic.
+
+- **Look:** hand-inked comic linework, halftone dot texture, deep shadows lit by saturated neon magic (magenta, cyan, violet, with warm orange and acid green accents).
+- **Worlds:** overgrown workshops, arcane libraries, neon streets where plants and machines grow together, glowing spirit-creatures.
+- **Banners** (`apps/web/public/banners`, listed in `apps/web/src/lib/banners.ts`):
+  - about 5:2, at least 1600×640
+  - darker and calmer on the left third, where the greeting sits
+  - the focal point on the right, behind the hero's avatar
+  - environments only, no people
+- **Prompts:** describe the style; don't name films, studios or games.
+- **Avatars and icons** should follow the same look. The portrait packs found so far don't match it, so avatars likely need commissioned or AI-assisted art in this style.
+
 ### Avatars
 
 Generated, not emoji, in two stages that share one data model.
