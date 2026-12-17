@@ -59,4 +59,5 @@ little/companion/neon-kitten-01.png
 
 1. ✅ `little/base/round-tone1.png` … `round-tone6.png`, done: drawn by ChatGPT, fitted and recoloured with `tools/avatar/`
 2. ✅ 6 eyes, 6 brows and 6 mouths, done: six expressions drawn on the base by ChatGPT and lifted off with `tools/avatar/lift_features.py`
-3. Then hair, outfits, headwear and companions, in that order
+3. Hair: drawn on the curious face in one periwinkle colour (see Prompt 4 in [CHATGPT-PROMPTS.md](CHATGPT-PROMPTS.md)). Each style is split into `front-hair` (over the forehead and face) and `back-hair` (behind the head and neck), then recoloured into natural and neon colours.
+4. Then outfits, headwear and companions, in that order

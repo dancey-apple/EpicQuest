@@ -72,11 +72,44 @@ Then, in the same chat, one at a time (attach the base again each time):
 
 Send Claude each image as it comes. Each face gives one set of eyes, brows and a mouth, which kids can mix freely.
 
-## Prompt 4: hair (attach the approved base with a face on it, plus style-refs 07, 08 and 09)
+## Prompt 4: hair (attach the curious face and style-refs 07, 08 and 09)
 
-> Draw a SHEET of 4 different hairstyles for the attached little-kid hero, each shown on its own, as if worn by this exact head but with the head removed, in a 2 × 2 grid with space between them: messy spiky crop, curly puff, two pigtail buns, short bob with bangs. Same head size as the base in every one. Neon colours: pink, teal, violet, orange. Same screen-print style. Only the hair. Transparent background.
+Hair is drawn **on the curious face** (`art/avatar/source/little-face-curious-chatgpt.webp`, or the PNG you got from ChatGPT), one hairstyle per image, **always in the same periwinkle colour**. Claude then:
+- cuts the hair out and splits it into a front layer (over the forehead and face) and a back layer (behind the head and neck)
+- recolours every style into natural colours (black, dark brown, brown, blonde, ginger) and neon ones (pink, teal, violet, orange)
 
-Claude splits each hairstyle into front and back layers. If a style needs it, Claude will ask for a version with the back half only.
+So you only ask for each style once.
+
+**First message:**
+
+> Take the attached little-kid face and keep it EXACTLY as it is: same head, skin, ears, eyes, eyebrows, nose, mouth, neck, shoulders, lighting and framing, and a transparent background. Only add HAIR to it, in this style: **short, messy, spiky crop**.
+>
+> Rules for the hair:
+> - Colour: draw ALL of the hair in one flat colour, medium periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and strands, and the same thin magenta rim on the left and thin cyan rim on the right as the head. No other hair colours, no highlights in other colours.
+> - It must cover the whole top of the bald head: no skin showing through at the crown or the hairline.
+> - Keep the eyes and eyebrows fully visible: any bangs or fringe stop above the eyebrows.
+> - Ears can be partly covered by the hair, but don't move them.
+> - Hair only: no hats, headbands, clips, bows, beads or other accessories.
+> - Little-kid hair: soft, chunky shapes, in the screen-print style of the references (bold ink, flat colour, halftone), not realistic and not anime.
+> - Leave the space around the head transparent, and keep the whole hairstyle inside the image.
+
+**Then, one at a time** (attach the same curious face again each time, not the last result):
+
+> Same again on a fresh copy of the face, with this hairstyle: **short, round, curly puff (an afro)**. Same periwinkle colour and rules.
+
+> Same again: **two round space buns on top of the head, the rest pulled back neatly**. Same periwinkle colour and rules.
+
+> Same again: **chin-length bob with straight bangs above the eyebrows**. Same periwinkle colour and rules.
+
+> Same again: **short twists (mini locs), chunky and bouncy**. Same periwinkle colour and rules.
+
+> Same again: **two pigtails sticking out at the sides**. Same periwinkle colour and rules.
+
+> Same again: **long wavy hair falling over the shoulders, parted in the middle**. Same periwinkle colour and rules.
+
+> Same again: **side-swept short hair with a little cowlick at the crown**. Same periwinkle colour and rules.
+
+Send Claude each image as it comes.
 
 ## Prompt 5: outfits (attach the base and style-refs 01, 02, 07 and 08)
 
@@ -98,4 +131,6 @@ Claude splits each hairstyle into front and back layers. If a style needs it, Cl
 - **The style has drifted** (soft painting, gradients, 3D look): "Start over from scratch in the screen-print style from my first message: bold ink, flat colours, halftone dots, no gradients."
 - **It drew a template, labels or a preview:** "Start over from scratch. Never draw guides, labels or previews; I only need the art."
 - **The eyes look like cartoon stickers** (glossy, outlined, glowing): "Start over from scratch. Draw the eyes into the face in bold ink like references 07 and 08: heavy upper lid line, flat colour, halftone, one small highlight, no outline, no glow, no lashes."
+- **The hair isn't periwinkle, or has streaks of other colours:** "Start over from scratch. All of the hair must be one flat periwinkle blue-violet (#7B7FE0) with darker periwinkle shading; I'll recolour it myself."
+- **The face changed** (different eyes, mouth or head): "Start over from scratch on the attached face. Keep the face exactly as it is and only add hair."
 - **It looks too old or too edgy:** "Start over from scratch. This is a little kid of about 5: rounder face, bigger eyes, friendlier."
