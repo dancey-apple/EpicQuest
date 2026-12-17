@@ -45,7 +45,7 @@ Roles: **Owner**, **Admin** (co-parent or co-organizer), **Member**, and **Young
 ### Guardrails for kids (ages 4+)
 - No loot boxes or random rewards bought with currency. Kids earn gold only through quests and can never buy it.
 - Real-money purchases sit behind a parent gate. No ads, no third-party tracking (Apple Kids category).
-- COPPA: parents create child profiles; children have no email or personal data; photo proof is optional and stays inside the guild.
+- COPPA: parents create child profiles; children have no email or personal data.
 
 ### Age bands (the parent can change them)
 - **Little (4–6):** pictures, audio, very few choices, one big "Done!" button.
@@ -137,12 +137,12 @@ Generated, not emoji, in two stages that share one data model.
 ### Phase 1 follow-ups ✅ done
 - Installable PWA: manifest, icons, offline page, service worker (pages always come from the network).
 - Read-aloud for quest names in the Little age band (the device's built-in voice), plus a spoken cheer on completion.
-- Per-quest photo proof: resized in the browser, stored in the database, private to the guild, purged after 30 days.
 - Password reset by email (any SMTP server), with `pnpm reset-link` for servers without email.
 - Leaving a guild, handing it to another grown-up, deleting a guild, and deleting an account with its data.
 - CI on GitHub Actions: tests, typecheck, lint and build.
 
 ### Open items
+- Drop the unused `quest_proofs` table and `quest_templates.require_photo` column (photo proof was removed) in a later migration, once no deployed version uses them.
 - License choice (open-core split).
 - Replace emoji avatars with generated ones (see "Avatars" under UI direction).
 - Original art for the avatar layers; verify commercial rights to the Norse font and the existing images before shipping them in anything sold.

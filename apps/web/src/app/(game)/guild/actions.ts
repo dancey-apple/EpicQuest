@@ -71,7 +71,6 @@ function questInput(form: FormData) {
     assignmentMode: str(form, "assignmentMode") as QuestTemplateInput["assignmentMode"],
     assigneeIds: list(form, "assigneeIds"),
     requireApproval: triState(form, "requireApproval"),
-    requirePhoto: bool(form, "requirePhoto"),
   };
 }
 

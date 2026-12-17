@@ -123,7 +123,7 @@ export const questTemplates = sqliteTable(
     assigneeIds: text("assignee_ids", { mode: "json" }).$type<string[]>().notNull().default([]),
     /** Null follows the guild's setting. */
     requireApproval: integer("require_approval", { mode: "boolean" }),
-    /** Asks for a photo when the quest is turned in. */
+    /** Unused: left from the removed photo-proof feature, to be dropped. */
     requirePhoto: integer("require_photo", { mode: "boolean" }).notNull().default(false),
     active: integer("active", { mode: "boolean" }).notNull().default(true),
     createdById: text("created_by_id").references(() => members.id, { onDelete: "set null" }),
@@ -171,9 +171,9 @@ export const questInstances = sqliteTable(
 );
 
 /**
- * A photo sent with a finished quest. Kept in the database (small, resized
- * JPEGs) so self-hosted and hosted installs need no file storage, and
- * deleted a while after the quest is reviewed.
+ * Unused: left from the removed photo-proof feature. Kept until a later
+ * migration drops it, so the version being replaced keeps working during a
+ * deploy.
  */
 export const questProofs = sqliteTable(
   "quest_proofs",

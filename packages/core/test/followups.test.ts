@@ -1,102 +1,31 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { guilds, members, questProofs, sessions, users, type Db } from "@epicquest/db";
+import { guilds, members, sessions, users, type Db } from "@epicquest/db";
 import {
   authenticate,
-  completeQuest,
   createGuild,
   createSession,
   createTemplate,
   deleteAccount,
   deleteGuild,
-  getDayBoard,
-  getProof,
   getSessionContext,
   isPasswordResetValid,
   joinGuild,
   leaveGuild,
   listMemberships,
   planAccountDeletion,
-  PROOF_RETENTION_MS,
   requestPasswordReset,
   resetPassword,
-  reviewQuest,
   setActiveMember,
   transferOwnership,
-  withdrawQuest,
   type Actor,
 } from "../src";
-import { at, daily, makeGuild, makeUser, setupDb } from "./helpers";
+import { daily, makeGuild, makeUser, setupDb } from "./helpers";
 
 let db: Db;
 let cleanup: () => void;
 beforeEach(async () => ({ db, cleanup } = await setupDb()));
 afterEach(() => cleanup());
-
-const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
-const today = "2026-12-05";
-
-async function photoQuest() {
-  const fam = await makeGuild(db);
-  await createTemplate(db, fam.parent, daily({ assigneeIds: [fam.kidA.id], requirePhoto: true, requireApproval: true }));
-  const [quest] = await getDayBoard(db, fam.parent, today, at(today));
-  return { fam, quest: quest!, kid: fam.actorFor(fam.kidA) };
-}
-
-describe("photo proof", () => {
-  it("requires a photo when the quest goes to review", async () => {
-    const { quest, kid } = await photoQuest();
-    await expect(completeQuest(db, kid, quest.id, at(today))).rejects.toThrow(/needs a photo/);
-    const result = await completeQuest(db, kid, quest.id, at(today), { mimeType: "image/jpeg", data: JPEG });
-    expect(result.status).toBe("submitted");
-    const [view] = await getDayBoard(db, kid, today, at(today));
-    expect(view!.hasProof).toBe(true);
-    expect(view!.requirePhoto).toBe(true);
-  });
-
-  it("rejects files that aren't images, whatever they claim to be", async () => {
-    const { quest, kid } = await photoQuest();
-    await expect(
-      completeQuest(db, kid, quest.id, at(today), { mimeType: "image/jpeg", data: Buffer.from("<svg onload=alert(1)>") }),
-    ).rejects.toThrow(/JPEG, PNG or WebP/);
-  });
-
-  it("lets officers skip the photo, since their work pays out straight away", async () => {
-    const { fam, quest } = await photoQuest();
-    const result = await completeQuest(db, fam.parent, quest.id, at(today));
-    expect(result.status).toBe("approved");
-  });
-
-  it("shows the photo to the guild's reviewers and the kid, but not to siblings", async () => {
-    const { fam, quest, kid } = await photoQuest();
-    await completeQuest(db, kid, quest.id, at(today), { mimeType: "image/jpeg", data: JPEG });
-    expect((await getProof(db, fam.parent, quest.id)).data.equals(JPEG)).toBe(true);
-    expect((await getProof(db, kid, quest.id)).mimeType).toBe("image/jpeg");
-    await expect(getProof(db, fam.actorFor(fam.kidB), quest.id)).rejects.toThrow(/permission/);
-
-    const other = await makeGuild(db);
-    await expect(getProof(db, other.parent, quest.id)).rejects.toThrow(/wasn't found/);
-  });
-
-  it("drops the photo when the quest is sent back or taken back", async () => {
-    const { fam, quest, kid } = await photoQuest();
-    await completeQuest(db, kid, quest.id, at(today), { mimeType: "image/jpeg", data: JPEG });
-    await reviewQuest(db, fam.parent, quest.id, "reject", "Try again", at(today));
-    expect(await db.query.questProofs.findFirst({ where: eq(questProofs.instanceId, quest.id) })).toBeUndefined();
-
-    await completeQuest(db, kid, quest.id, at(today), { mimeType: "image/jpeg", data: JPEG });
-    await withdrawQuest(db, kid, quest.id);
-    expect(await db.query.questProofs.findFirst({ where: eq(questProofs.instanceId, quest.id) })).toBeUndefined();
-  });
-
-  it("purges old photos when quests are reviewed", async () => {
-    const { fam, quest, kid } = await photoQuest();
-    await completeQuest(db, kid, quest.id, at(today), { mimeType: "image/jpeg", data: JPEG });
-    const later = new Date(at(today).getTime() + PROOF_RETENTION_MS + 60_000);
-    await reviewQuest(db, fam.parent, quest.id, "approve", undefined, later);
-    expect(await db.query.questProofs.findFirst({ where: eq(questProofs.instanceId, quest.id) })).toBeUndefined();
-  });
-});
 
 async function groupWithTwoAdults() {
   const owner = await makeUser(db, "Owner");

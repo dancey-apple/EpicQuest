@@ -28,17 +28,9 @@ function refresh() {
   revalidatePath("/", "layout");
 }
 
-/** Marks a quest done. `form` carries the proof photo, when the quest asks for one. */
-export async function completeQuestAction(id: string, form?: FormData): Promise<ActionResult<CompletionResult>> {
+export async function completeQuestAction(id: string): Promise<ActionResult<CompletionResult>> {
   const actor = await requireActor();
-  const result = await attempt(async () => {
-    const file = form?.get("photo");
-    const photo =
-      file instanceof File && file.size > 0
-        ? { mimeType: file.type, data: Buffer.from(await file.arrayBuffer()) }
-        : undefined;
-    return completeQuest(getDb(), actor, id, new Date(), photo);
-  });
+  const result = await attempt(() => completeQuest(getDb(), actor, id));
   refresh();
   return result;
 }

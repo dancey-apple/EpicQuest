@@ -70,7 +70,3 @@ Without email, the "Forgot your password?" page tells people to ask whoever runs
 ## Installing on a phone
 
 EpicQuest is an installable web app. On iPhone, open it in Safari and choose **Share → Add to Home Screen**. On Android, Chrome offers **Install app**. It then opens full screen like a native app. Installing needs HTTPS, except on `localhost`.
-
-## Photo proof
-
-A quest can ask for a photo when it's turned in for approval. Photos are shrunk to a small JPEG on the phone before upload, which also strips location data. They're stored in the database, so there's no file storage to set up, are visible only to the kid and the guild's grown-ups, and are deleted after 30 days.

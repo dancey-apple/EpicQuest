@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useTransition } from "react";
+import { useTransition } from "react";
 import { toast } from "sonner";
 import type { QuestView } from "@epicquest/core";
 import type { ActionResult } from "@/server/actions";
@@ -10,7 +10,6 @@ import {
   unclaimQuestAction,
   withdrawQuestAction,
 } from "@/app/(game)/actions";
-import { shrinkPhoto } from "@/lib/photo";
 import { celebrate } from "./celebrate";
 import { sayOutLoud, SpeakButton } from "./speak-button";
 import { Avatar, Badge, Button, cx, GoldChip, XpChip } from "./ui";
@@ -39,44 +38,22 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAlo
   const done = quest.status === "approved";
   const waiting = quest.status === "submitted";
 
-  const photoInput = useRef<HTMLInputElement>(null);
-  // Officers' own work pays out straight away, so nobody needs to see a photo.
-  const needsPhoto = quest.requirePhoto && quest.requireApproval && !viewerIsAdmin;
-
-  const submit = async (photo?: Blob) => {
-    let form: FormData | undefined;
-    if (photo) {
-      form = new FormData();
-      form.set("photo", photo, "proof.jpg");
-    }
-    const result = await completeQuestAction(quest.id, form);
-    if (!result.ok) return void toast.error(result.error);
-    const { status, xp, gold, levelUp } = result.data;
-    if (big) sayOutLoud(levelUp ? `Level up! You are now level ${levelUp.to}!` : "Great job!");
-    if (levelUp) {
-      celebrate("big");
-      toast.success(`LEVEL UP! You reached level ${levelUp.to}!`, { icon: "🎉", duration: 6000 });
-    } else if (status === "approved") {
-      celebrate();
-      toast.success(`Quest complete! +${xp} XP, +${gold} gold`, { icon: "⭐" });
-    } else {
-      toast.success("Sent for approval! Nice work.", { icon: "✨" });
-    }
-  };
-  const complete = () => start(() => submit());
-
-  const onPhoto = (file: File | undefined) => {
-    if (!file) return;
+  const complete = () =>
     start(async () => {
-      let photo: Blob;
-      try {
-        photo = await shrinkPhoto(file);
-      } catch {
-        return void toast.error("That photo didn't work. Try taking it again.");
+      const result = await completeQuestAction(quest.id);
+      if (!result.ok) return void toast.error(result.error);
+      const { status, xp, gold, levelUp } = result.data;
+      if (readAloud) sayOutLoud(levelUp ? `Level up! You are now level ${levelUp.to}!` : "Great job!");
+      if (levelUp) {
+        celebrate("big");
+        toast.success(`LEVEL UP! You reached level ${levelUp.to}!`, { icon: "🎉", duration: 6000 });
+      } else if (status === "approved") {
+        celebrate();
+        toast.success(`Quest complete! +${xp} XP, +${gold} gold`, { icon: "⭐" });
+      } else {
+        toast.success("Sent for approval! Nice work.", { icon: "✨" });
       }
-      await submit(photo);
     });
-  };
 
   const act = (fn: (id: string) => Promise<ActionResult<unknown>>) => () =>
     start(async () => feedback(await fn(quest.id)));
@@ -125,8 +102,6 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAlo
           {quest.overdue && <Badge tone="danger">Overdue</Badge>}
           {unclaimed && <Badge tone="arcane">Up for grabs</Badge>}
           {waiting && <Badge tone="warning">⏳ Waiting for approval</Badge>}
-          {needsPhoto && quest.status === "todo" && !big && <Badge>📷 Photo needed</Badge>}
-          {waiting && quest.hasProof && <Badge>📷 Photo sent</Badge>}
           {showAssignee && quest.assignee && !mine && (
             <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-300">
               <Avatar avatar={quest.assignee.avatar} color={quest.assignee.color} size="sm" className="size-5 text-xs" />
@@ -144,27 +119,12 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAlo
           <Button
             variant="success"
             size={big ? "xl" : "lg"}
-            onClick={() => (needsPhoto ? photoInput.current?.click() : complete())}
+            onClick={complete}
             disabled={pending}
             className={cx(!mine && !unclaimed && "h-auto py-2 text-sm")}
           >
-            {pending ? "…" : needsPhoto ? <><span aria-hidden>📷</span> {completeLabel}</> : completeLabel}
+            {pending ? "…" : completeLabel}
           </Button>
-        )}
-        {canComplete && needsPhoto && (
-          <input
-            ref={photoInput}
-            type="file"
-            accept="image/*"
-            capture="environment"
-            className="sr-only"
-            tabIndex={-1}
-            aria-label={`Photo for ${quest.title}`}
-            onChange={(e) => {
-              onPhoto(e.target.files?.[0]);
-              e.target.value = "";
-            }}
-          />
         )}
         {unclaimed && quest.status === "todo" && !big && (
           <Button variant="secondary" size="sm" onClick={act(claimQuestAction)} disabled={pending}>
