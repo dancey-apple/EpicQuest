@@ -38,9 +38,9 @@ Style references are in [`style-refs/`](style-refs).
 
 ## Prompt 2: the base (attach style-refs 07, 08 and 05)
 
-> Draw the BASE for a little-kid hero: head, ears, button nose, neck and shoulders as one piece, in medium-tan skin. Front view, centred, head-and-shoulders crop: the shoulders run off the bottom of the image.
+> Draw the BASE for a little-kid hero: head, ears, button nose, neck and shoulders as one piece, in medium-tan skin. Front view, centred. Framing: the head takes up only the top 55–60% of the image, with a little space above it; below the chin show a short neck, then the shoulders and upper chest, running off the bottom edge.
 >
-> Bald (no hair), and NO eyes, NO eyebrows, NO mouth: the face is smooth skin with just the small nose, because eyes, brows and mouths are separate parts. Big round head, full cheeks, small soft chin, small ears, short slim neck, narrow rounded shoulders, no collarbones, no jawline.
+> Bald (no hair), and NO eyes, NO eyebrows, NO mouth: the face is smooth skin with just the small nose, because eyes, brows and mouths are separate parts. Leave room for them: the eyes will go just below the halfway line of the head, so put the nose about two-thirds of the way down from the top of the head, with space for a mouth between the nose and the chin. Big round head, full cheeks, small soft chin, small ears, short slim neck, narrow rounded shoulders, no collarbones, no jawline.
 >
 > Shade it in the screen-print style: bold black outline, skin in two or three flat tones with halftone dots in the shadows, light from the upper left, and a thin flat cyan rim on the right edge and a thin flat magenta rim on the left edge (both thin and equal, no glow). Transparent background. Square image.
 
