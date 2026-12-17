@@ -171,13 +171,60 @@ For the themed outfits, use real colours instead of periwinkle:
 
 Send Claude each image as it comes.
 
-## Prompt 6: headwear and companions (attach the base and style-refs 01, 04 and 09)
+## Prompt 6: hats, headbands and face gear (attach the bald wink face and style-refs 01, 04, 07 and 08)
 
-> Draw a SHEET of 6 items in a 3 × 2 grid with space between them, matching the attached little-kid hero's head size: a unicorn horn headband with little ears, a pointy wizard hat with goggles, a hood with cat ears, a sprout-leaf cap, aviator goggles worn on the forehead, a small glowing circlet, a beanie with a pom-pom. Same screen-print style. Only the items. Transparent background.
+Drawn **on the bald wink face**, one item per image, like hair and outfits. Claude finds each item by comparing with the bald face, lines it up and, for hats, works out which hair to hide underneath (hair above the brim is hidden, hair below it shows). Headbands, circlets and forehead goggles don't hide any hair.
 
-> Draw a SHEET of 8 doodle companions in a 4 × 2 grid with space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet), facing the viewer. Line art only, with a soft glow along the lines. Transparent background.
+- **Headwear** sits on the head: hats, headbands, goggles pushed up on the forehead.
+- **Face gear** sits over the eyes: glasses, goggles worn over the eyes, visors.
 
----
+**First message:**
+
+> Take the attached little-kid face and keep it EXACTLY as it is: same head, face, eyes, ears, neck, shoulders, lighting, framing and a transparent background, still bald and with no clothes. Only add ONE item on the head: **a knitted beanie with a pom-pom**.
+>
+> Rules for the item:
+> - Colour: draw the whole beanie, pom-pom included, in one flat periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and knit lines, and the same thin magenta rim on the left and thin cyan rim on the right as the head.
+> - Size it as if it's worn over medium-thick hair: slightly roomy and sitting a little above the bald scalp, not skin-tight.
+> - Keep the eyes and eyebrows fully visible: the brim stays above the eyebrows.
+> - Don't add hair, clothes or anything else.
+> - Little-kid style, in the screen-print look of the references: bold ink, flat colour, halftone, soft chunky shapes.
+> - Leave the space around the head transparent and keep the whole item inside the image.
+
+**Then, one at a time** (attach the same bald wink face each time, not the last result), in finished colours. Don't use orange, tan, beige, peach, brown or any skin-like colour on the item:
+
+> Same again on a fresh copy of the face, with this item: **a pointy wizard hat, violet with a band of little stars and goggles around it**. Use finished colours instead of periwinkle. Same other rules.
+
+> Same again, finished colours: **a unicorn-horn headband: a gold-yellow spiral horn with two little white ears and a few flowers**. It sits on top of the head like a headband.
+
+> Same again, finished colours: **aviator goggles pushed up on the forehead, with a dark grey strap and blue lenses**. They sit above the eyebrows, not over the eyes.
+
+> Same again, finished colours: **a glowing circlet: a thin gold-yellow band around the forehead with a small glowing teal gem**.
+
+> Same again, finished colours: **a baseball cap worn backwards, teal with a pink button on top**.
+
+> Same again, finished colours: **a pirate hat: navy tricorn with a gold-yellow trim and a small white star emblem**.
+
+> Same again, finished colours: **a flower crown of pink, violet, yellow and white flowers with green leaves**.
+
+> Same again, finished colours: **a dinosaur-spike headband: soft green spikes standing up along a green band**.
+
+> Same again, finished colours: **a sprout cap: a round green cap with a little leaf sprout growing out of the top**.
+
+**Face gear** (same rules, same bald wink face, these go OVER the eyes, and the eyes should still show through clear lenses):
+
+> Same again, finished colours, but this item is worn over the eyes: **round glasses with thick violet frames and clear lenses**. Draw the eyes underneath exactly as they are, visible through the lenses.
+
+> Same again, worn over the eyes: **star-shaped sunglasses with pink frames and tinted blue lenses** (the eyes faintly visible through them).
+
+> Same again, worn over the eyes: **adventure goggles with a dark grey strap and clear cyan-tinted lenses** (the eyes visible through them).
+
+Send Claude each image as it comes.
+
+## Prompt 7: doodle companions (attach style-refs 01, 04 and 09)
+
+Companions stand on their own, so a sheet works here.
+
+> Draw a SHEET of 8 doodle companions in a 4 × 2 grid with plenty of space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet, yellow), facing the viewer. Line art only, with a soft glow along the lines. No text or labels. Transparent background.
 
 ## If something goes wrong
 
