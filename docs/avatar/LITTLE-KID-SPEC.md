@@ -19,7 +19,7 @@ Measured from the approved master, [`art/avatar/little/base/round-tone3.webp`](.
 |---|---|
 | Face, not counting the ears | x 317–696 (380 wide), top of head y = 200, chin y = 612 |
 | Ears | just outside the face, around y 438–532 |
-| Neck and shoulders | the base ends in a straight line at y = 770; outfits always cover from the neck (about y = 640) to the bottom edge |
+| Neck and shoulders | the base ends in a straight line at y = 770 (where ChatGPT's images end); outfits cover from the neck (about y = 640) down to it. The builder shows the avatar cropped at y = 768, like a bust. |
 | Headwear and tall hair | y 30–190, sitting on the head at y = 200 |
 | Brows | x 384–640, y 372–404 |
 | Eyes | x 372–652, y 408–482 (eye line y = 445) |
@@ -27,7 +27,7 @@ Measured from the approved master, [`art/avatar/little/base/round-tone3.webp`](.
 | Mouth | x 462–562, y 538–590 |
 | Companion | bottom-right box, x 800–1010, y 780–980 |
 
-Every outfit must cover the neckline and run off the bottom edge, because the bare base stops at y = 770.
+Every outfit must cover the neckline and the shoulders down to y = 770, where the base stops.
 
 ## Head shapes
 

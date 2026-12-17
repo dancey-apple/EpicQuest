@@ -131,9 +131,43 @@ Other cuts to consider later: crew cut, side part with short sides, mullet, top 
 
 Send Claude each image as it comes.
 
-## Prompt 5: outfits (attach the base and style-refs 01, 02, 07 and 08)
+## Prompt 5: outfits (attach the bald wink face and style-refs 01, 02, 07 and 08)
 
-> Draw a SHEET of 4 outfits for the attached little-kid hero, each shown as if worn on these exact shoulders, without the head, in a 2 × 2 grid with space between them: patchwork adventurer hoodie, rune-mage cloak with a high collar, techno-druid vest with glowing leaf patches, sky-pirate coat with goggles hanging at the neck. Shoulders and upper chest only, running off the bottom. Same screen-print style. Only the clothes. Transparent background.
+Outfits are drawn **on the bald wink face** (the same face the hairstyles were drawn on), one outfit per image, so they line up exactly. Draw them on the bald face, not a hairstyle, so nothing is hidden under hair; long hair is layered over the outfit later. Claude lifts the clothes off.
+
+Two **starter** outfits are drawn in periwinkle so Claude can recolour them into lots of colours; the **themed** outfits are drawn in their finished colours.
+
+**First message:**
+
+> Take the attached little-kid face and keep it EXACTLY as it is: same head, face, ears, neck, lighting, framing and a transparent background, still bald. Only add CLOTHES to the shoulders and upper chest: **a plain crew-neck T-shirt**.
+>
+> Rules for the clothes:
+> - Colour: draw the whole T-shirt in one flat periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and folds, and the same thin magenta rim on the left and thin cyan rim on the right as the body.
+> - The collar sits at the base of the neck: the neck and face stay uncovered.
+> - Cover the shoulders and chest all the way to the bottom edge of the image and out to the sides of the shoulders. No bare skin below the collar.
+> - Shoulders and chest only: don't add arms, hands, a hood pulled up, hats, scarves over the mouth, or anything on the face or head.
+> - Little-kid clothes in the screen-print style of the references: bold ink, flat colour, halftone, soft chunky shapes.
+> - Leave the space around the figure transparent.
+
+**Then, one at a time** (attach the same bald wink face again each time, not the last result):
+
+> Same again on a fresh copy of the face, with this outfit: **a cosy zip-up hoodie, hood down behind the neck**. Same periwinkle colour and rules.
+
+For the themed outfits, use real colours instead of periwinkle:
+
+> Same again on a fresh copy of the face, with this outfit: **a patchwork adventurer coat, teal-green with colourful patches and a big collar**. Use finished colours instead of periwinkle: teal, green, violet, pink, blue, yellow, black and grey. Don't use orange, tan, beige, peach, brown or any skin-like colour on the clothes. Same other rules.
+
+> Same again, finished colours, same colour rules: **a doodle-mage cloak: deep violet with a high collar, covered in small glowing neon doodles of animals drawn like a child's drawing**.
+
+> Same again, finished colours, same colour rules: **a sky-pirate coat: navy blue with gold-yellow buttons and aviator goggles hanging around the neck**.
+
+> Same again, finished colours, same colour rules: **a techno-druid vest: green with glowing leaf patches, over a long-sleeved teal shirt**.
+
+> Same again, finished colours, same colour rules: **a dinosaur hoodie: bright green, hood down behind the neck with soft spikes along it**.
+
+> Same again, finished colours, same colour rules: **a space-explorer suit: white and pink with a chunky round collar and little patches**.
+
+Send Claude each image as it comes.
 
 ## Prompt 6: headwear and companions (attach the base and style-refs 01, 04 and 09)
 
@@ -152,5 +186,6 @@ Send Claude each image as it comes.
 - **It drew a template, labels or a preview:** "Start over from scratch. Never draw guides, labels or previews; I only need the art."
 - **The eyes look like cartoon stickers** (glossy, outlined, glowing): "Start over from scratch. Draw the eyes into the face in bold ink like references 07 and 08: heavy upper lid line, flat colour, halftone, one small highlight, no outline, no glow, no lashes."
 - **The hair isn't periwinkle, or has streaks of other colours:** "Start over from scratch. All of the hair must be one flat periwinkle blue-violet (#7B7FE0) with darker periwinkle shading; I'll recolour it myself."
+- **The clothes are orange, tan or brown:** "Start over from scratch. No orange, tan, beige, peach, brown or skin-like colours on the clothes; I need to tell clothes from skin."
 - **The face changed** (different eyes, mouth or head): "Start over from scratch on the attached face. Keep the face exactly as it is and only add hair."
 - **It looks too old or too edgy:** "Start over from scratch. This is a little kid of about 5: rounder face, bigger eyes, friendlier."
