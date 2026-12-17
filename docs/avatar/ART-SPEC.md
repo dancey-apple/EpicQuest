@@ -15,11 +15,11 @@ Everything else on this page (style, layers, transparency, naming, checks) appli
 
 ## The style
 
-Match the Today banners (`apps/web/public/banners`):
-- hand-inked comic linework, consistent line weight
-- halftone dot texture in the shadows
-- deep shadows lit by neon magic: magenta, cyan and violet, with warm orange and acid-green accents
-- a fantasy adventure world crossed with cyberpunk tech, where plants, magic and machines grow together
+Screen-print (risograph) comics, as in [`style-refs/`](style-refs) and the Today banners:
+- bold black ink outlines and flat colour shapes
+- halftone dot shading, with no soft airbrushed gradients
+- a limited neon palette used as flat spot colours: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents
+- a fantasy adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots, glowing hand magic, neon spirit cats
 
 **Lighting is the same on every part:** a soft key light from the upper left, and a neon rim light from the right.
 

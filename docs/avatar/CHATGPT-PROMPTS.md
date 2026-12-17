@@ -1,0 +1,89 @@
+# ChatGPT prompt playbook: little-kid avatar parts
+
+How this works: ChatGPT only draws. Claude cuts the parts out, scales and lines them up with the template, makes the six skin tones, cleans the edges and checks everything. Don't ask ChatGPT for previews, templates, exact pixel positions or recolours.
+
+## Ground rules
+
+- **Start a fresh ChatGPT chat** and paste **Prompt 1** first.
+- **Attach only what each prompt lists.** No spec files or templates.
+- **Download every result as PNG** and send it to Claude as it is, including ones that look wrong.
+- **If a result is bad, say "Start over from scratch"** and paste the same prompt again. Don't ask ChatGPT to fix or edit an image: edits of edits drift and get muddy.
+- **If the chat drifts** (the style changes, it starts drawing templates, or the quality drops), start a fresh chat and paste Prompt 1 again.
+
+Style references are in [`style-refs/`](style-refs).
+
+---
+
+## Prompt 1: the style (send first, with all six style-refs attached)
+
+> I'm making avatar art for EpicQuest, a chore app for kids aged 4 and up. Kids build their own little hero from stacked parts. You'll draw the parts; I'll handle placement, layering and recolouring, so you never need to draw templates, guides, previews or labels.
+>
+> Attached are six style references. Every part you draw must match their look:
+> - screen-print / risograph comic style: bold black ink outlines, flat colour shapes, halftone dot shading, no soft airbrushed gradients
+> - a limited neon palette: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents, used as flat spot colours
+> - light comes from the upper left; shadows are flat halftone shapes, not blurred
+> - a fantasy-adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots, glowing hand magic, neon spirit cats
+>
+> The heroes are LITTLE KIDS, about 5 years old: a big round head, full cheeks, a small soft chin, big friendly eyes, a tiny button nose, short neck, narrow round shoulders. Brave, curious and a bit mischievous, never scary. No skulls, no weapons, no rude gestures, nothing revealing, no menacing faceless figures.
+>
+> Technical rules for everything you make:
+> - transparent background (PNG), nothing behind the art: no paper, no floor, no shadow on the ground, no glow spilling outside the parts
+> - front view, facing the viewer, unless I say otherwise
+> - never add text, labels, guide lines or frames
+>
+> Reply with a short summary of the style in your own words. Don't draw anything yet.
+
+---
+
+## Prompt 2: the base (attach style-refs 05 and 06)
+
+> Draw the BASE for a little-kid hero: head, ears, button nose, neck and shoulders as one piece, in medium-tan skin. Front view, centred, head-and-shoulders crop: the shoulders run off the bottom of the image.
+>
+> Bald (no hair), and NO eyes, NO eyebrows, NO mouth: the face is smooth skin with just the small nose, because eyes, brows and mouths are separate parts. Big round head, full cheeks, small soft chin, small ears, short slim neck, narrow rounded shoulders, no collarbones, no jawline.
+>
+> Shade it in the screen-print style: bold black outline, skin in two or three flat tones with halftone dots in the shadows, light from the upper left, and a thin flat cyan rim on the right edge and a thin flat magenta rim on the left edge (both thin and equal, no glow). Transparent background. Square image.
+
+Send Claude the PNG. Claude makes the six tones and the template fit, then tells you to go on.
+
+---
+
+## Prompt 3: eyes (attach the approved base and style-refs 05 and 06)
+
+> Using the attached base as the face these eyes will sit on, draw a SHEET of 6 different pairs of eyes for the little-kid hero, arranged in a 3 × 2 grid with lots of empty space between them. Each pair: both eyes together, front view, the same size and spacing in every pair, big and friendly, in the same screen-print style (bold black ink, flat colour, halftone). Variety: bright and wide, happy squint, determined, sleepy, sparkly, a wink. Iris colours: teal, violet, amber, green, pink, brown. Only the eyes and lashes: no eyebrows, no skin, no face. Transparent background.
+
+## Prompt 4: eyebrows (same attachments)
+
+> Draw a SHEET of 4 pairs of eyebrows in a 2 × 2 grid with lots of empty space between them, matching the attached base and the eye sheet: calm, curious (one raised), brave (angled in), playful (arched). Thick, soft brush-ink strokes in dark brown, front view, every pair the same width. Only the brows. Transparent background.
+
+## Prompt 5: mouths (same attachments)
+
+> Draw a SHEET of 6 mouths in a 3 × 2 grid with lots of empty space between them, matching the attached base: big happy smile, toothy grin, little smile, surprised "o", tongue-out silly, determined. Small (this is a little kid), front view, every mouth about the same width, same ink and flat-colour style. Only the mouths. Transparent background.
+
+Send Claude all three sheets. Claude cuts them out and checks a few full faces.
+
+---
+
+## Prompt 6: hair (attach the approved base with a face on it, plus style-refs 01, 02 and 03)
+
+> Draw a SHEET of 4 different hairstyles for the attached little-kid hero, each shown on its own, as if worn by this exact head but with the head removed, in a 2 × 2 grid with space between them: messy spiky crop, curly puff, two pigtail buns, short bob with bangs. Same head size as the base in every one. Neon colours: pink, teal, violet, orange. Same screen-print style. Only the hair. Transparent background.
+
+Claude splits each hairstyle into front and back layers. If a style needs it, Claude will ask for a version with the back half only.
+
+## Prompt 7: outfits (attach the base and style-refs 01, 02 and 04)
+
+> Draw a SHEET of 4 outfits for the attached little-kid hero, each shown as if worn on these exact shoulders, without the head, in a 2 × 2 grid with space between them: patchwork adventurer hoodie, rune-mage cloak with a high collar, techno-druid vest with glowing leaf patches, sky-pirate coat with goggles hanging at the neck. Shoulders and upper chest only, running off the bottom. Same screen-print style. Only the clothes. Transparent background.
+
+## Prompt 8: headwear and companions (attach the base and style-refs 01 and 04)
+
+> Draw a SHEET of 6 items in a 3 × 2 grid with space between them, matching the attached little-kid hero's head size: a pointy wizard hat with goggles, a hood with cat ears, a sprout-leaf cap, aviator goggles worn on the forehead, a small glowing circlet, a beanie with a pom-pom. Same screen-print style. Only the items. Transparent background.
+
+> Draw a SHEET of 4 small spirit companions in a 2 × 2 grid: a neon kitten, a tiny dragon, a glowing fox, a robot owl. Cute and friendly, drawn as glowing neon line art like the cats in the style references, sitting and facing the viewer. Transparent background.
+
+---
+
+## If something goes wrong
+
+- **Background isn't transparent:** "Start over from scratch. The background must be transparent: no paper, no floor, no colour behind the art."
+- **The style has drifted** (soft painting, gradients, 3D look): "Start over from scratch in the screen-print style from my first message: bold ink, flat colours, halftone dots, no gradients."
+- **It drew a template, labels or a preview:** "Start over from scratch. Never draw guides, labels or previews; I only need the art."
+- **It looks too old or too edgy:** "Start over from scratch. This is a little kid of about 5: rounder face, bigger eyes, friendlier."
