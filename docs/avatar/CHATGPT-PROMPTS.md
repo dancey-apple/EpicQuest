@@ -46,6 +46,8 @@ Style references are in [`style-refs/`](style-refs).
 
 Send Claude the PNG. Claude makes the six tones and the template fit, then tells you to go on.
 
+✅ **Done.** The approved base is [`art/avatar/little/base/round-tone3.png`](../../art/avatar/little/base/round-tone3.png). Attach it wherever a prompt below says "the approved base".
+
 ---
 
 ## Prompt 3: eyes (attach the approved base and style-refs 07 and 08)
@@ -83,6 +85,8 @@ Claude splits each hairstyle into front and back layers. If a style needs it, Cl
 ---
 
 ## If something goes wrong
+
+- **A grey-and-white checkerboard behind the art:** that's fine. ChatGPT often paints a fake "transparent" checkerboard into the image. As long as the art has a solid black outline, Claude removes it.
 
 - **Background isn't transparent:** "Start over from scratch. The background must be transparent: no paper, no floor, no colour behind the art."
 - **The style has drifted** (soft painting, gradients, 3D look): "Start over from scratch in the screen-print style from my first message: bold ink, flat colours, halftone dots, no gradients."

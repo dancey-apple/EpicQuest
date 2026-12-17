@@ -13,18 +13,21 @@ The avatar frame for EpicQuest's youngest players. Everything in [ART-SPEC.md](A
 
 ## Measurements (1024 × 1024 canvas, centre x = 512)
 
+Measured from the approved master, [`art/avatar/little/base/round-tone3.png`](../../art/avatar/little/base/round-tone3.png). The template is traced from it.
+
 | Part | Where |
 |---|---|
-| Face, not counting the ears | x 322–702 (380 wide), top of head y = 200, chin y = 650 |
-| Ears | small, just outside the face, around y 438–532 |
-| Neck | short and slim, about x 466–558, from under the chin down to about y = 712 |
-| Shoulders | narrow and rounded, about x 250–774 at y = 800, running off the bottom edge |
-| Headwear and tall hair | y 30–250 |
-| Brows | x 392–632, y 392–424 |
-| Eyes | x 380–644, y 428–504 (eye line y = 466) |
-| Nose | x 494–530, y 530–566 |
-| Mouth | x 464–560, y 574–618 |
-| Companion | bottom-right box, x 800–1010, y 800–1010 |
+| Face, not counting the ears | x 317–696 (380 wide), top of head y = 200, chin y = 612 |
+| Ears | just outside the face, around y 438–532 |
+| Neck and shoulders | the base ends in a straight line at y = 770; outfits always cover from the neck (about y = 640) to the bottom edge |
+| Headwear and tall hair | y 30–190, sitting on the head at y = 200 |
+| Brows | x 384–640, y 372–404 |
+| Eyes | x 372–652, y 408–482 (eye line y = 445) |
+| Nose | part of the base, at x 477–540, y 484–526 |
+| Mouth | x 462–562, y 538–590 |
+| Companion | bottom-right box, x 800–1010, y 780–980 |
+
+Every outfit must cover the neckline and run off the bottom edge, because the bare base stops at y = 770.
 
 ## Head shapes
 
@@ -54,7 +57,6 @@ little/companion/neon-kitten-01.png
 
 ## First batch for this frame
 
-1. `little/base/round-tone3.png`, reviewed and approved before anything else
-2. `round` in tone1–tone6, recoloured from tone3 with identical outlines
+1. ✅ `little/base/round-tone1.png` … `round-tone6.png`, done: drawn by ChatGPT, fitted and recoloured with `tools/avatar/`
 3. 6 eyes, 4 brows and 4 mouths, sized for this frame's boxes
 4. Then hair, outfits, headwear and companions, in that order
