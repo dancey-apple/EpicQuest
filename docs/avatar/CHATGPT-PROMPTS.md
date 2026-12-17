@@ -50,33 +50,39 @@ Send Claude the PNG. Claude makes the six tones and the template fit, then tells
 
 ---
 
-## Prompt 3: eyes (attach the approved base and style-refs 07 and 08)
+## Prompt 3: faces (attach the approved base and style-refs 07 and 08)
 
-> Using the attached base as the face these eyes will sit on, draw a SHEET of 6 different pairs of eyes for the little-kid hero, arranged in a 3 × 2 grid with lots of empty space between them. Each pair: both eyes together, front view, the same size and spacing in every pair, big and friendly, in the same screen-print style (bold black ink, flat colour, halftone). Variety: bright and wide, happy squint, determined, sleepy, sparkly, a wink. Iris colours: teal, violet, amber, green, pink, brown. Only the eyes and lashes: no eyebrows, no skin, no face. Transparent background.
+Eyes, brows and mouths are drawn **on the approved base as a whole face**, one expression per image. Image models draw much better features in context; drawn on their own they turn into cartoon stickers. Claude lifts the eyes, brows and mouth off each face and turns them into mix-and-match parts.
 
-## Prompt 4: eyebrows (same attachments)
+> Take the attached base and keep it exactly as it is: same head, skin, nose, ears, lighting, framing, and a transparent background. Draw ONE face on it: eyes, eyebrows and a mouth, for this expression: **happy and curious, with a small smile**.
+>
+> Draw the features the way the faces in references 07 and 08 are drawn: part of the face, in bold black ink, not stickers. Eyes about the size of the base's nose-to-chin distance, slightly almond-shaped, with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Short, simple eyebrows as bold ink strokes. A small, simple mouth. No white outline around the eyes, no glow, no glossy anime shine or sparkles, no eyelash flicks. Keep the head bald. Transparent background, square image.
 
-> Draw a SHEET of 4 pairs of eyebrows in a 2 × 2 grid with lots of empty space between them, matching the attached base and the eye sheet: calm, curious (one raised), brave (angled in), playful (arched). Thick, soft brush-ink strokes in dark brown, front view, every pair the same width. Only the brows. Transparent background.
+Then, in the same chat, one at a time (attach the base again each time):
 
-## Prompt 5: mouths (same attachments)
+> Same again on a fresh copy of the base, for this expression: **big excited grin, eyes wide**. Iris colour: violet.
 
-> Draw a SHEET of 6 mouths in a 3 × 2 grid with lots of empty space between them, matching the attached base: big happy smile, toothy grin, little smile, surprised "o", tongue-out silly, determined. Small (this is a little kid), front view, every mouth about the same width, same ink and flat-colour style. Only the mouths. Transparent background.
+> Same again: **determined, brows angled in, mouth set**. Iris colour: amber.
 
-Send Claude all three sheets. Claude cuts them out and checks a few full faces.
+> Same again: **sleepy and calm, eyelids half closed, gentle smile**. Iris colour: green.
 
----
+> Same again: **surprised, eyes round, small "o" mouth, brows raised**. Iris colour: brown.
 
-## Prompt 6: hair (attach the approved base with a face on it, plus style-refs 07, 08 and 09)
+> Same again: **cheeky wink (left eye closed), lopsided grin**. Iris colour: teal.
+
+Send Claude each image as it comes. Each face gives one set of eyes, brows and a mouth, which kids can mix freely.
+
+## Prompt 4: hair (attach the approved base with a face on it, plus style-refs 07, 08 and 09)
 
 > Draw a SHEET of 4 different hairstyles for the attached little-kid hero, each shown on its own, as if worn by this exact head but with the head removed, in a 2 × 2 grid with space between them: messy spiky crop, curly puff, two pigtail buns, short bob with bangs. Same head size as the base in every one. Neon colours: pink, teal, violet, orange. Same screen-print style. Only the hair. Transparent background.
 
 Claude splits each hairstyle into front and back layers. If a style needs it, Claude will ask for a version with the back half only.
 
-## Prompt 7: outfits (attach the base and style-refs 01, 02, 07 and 08)
+## Prompt 5: outfits (attach the base and style-refs 01, 02, 07 and 08)
 
 > Draw a SHEET of 4 outfits for the attached little-kid hero, each shown as if worn on these exact shoulders, without the head, in a 2 × 2 grid with space between them: patchwork adventurer hoodie, rune-mage cloak with a high collar, techno-druid vest with glowing leaf patches, sky-pirate coat with goggles hanging at the neck. Shoulders and upper chest only, running off the bottom. Same screen-print style. Only the clothes. Transparent background.
 
-## Prompt 8: headwear and companions (attach the base and style-refs 01, 04 and 09)
+## Prompt 6: headwear and companions (attach the base and style-refs 01, 04 and 09)
 
 > Draw a SHEET of 6 items in a 3 × 2 grid with space between them, matching the attached little-kid hero's head size: a pointy wizard hat with goggles, a hood with cat ears, a sprout-leaf cap, aviator goggles worn on the forehead, a small glowing circlet, a beanie with a pom-pom. Same screen-print style. Only the items. Transparent background.
 
@@ -91,4 +97,5 @@ Claude splits each hairstyle into front and back layers. If a style needs it, Cl
 - **Background isn't transparent:** "Start over from scratch. The background must be transparent: no paper, no floor, no colour behind the art."
 - **The style has drifted** (soft painting, gradients, 3D look): "Start over from scratch in the screen-print style from my first message: bold ink, flat colours, halftone dots, no gradients."
 - **It drew a template, labels or a preview:** "Start over from scratch. Never draw guides, labels or previews; I only need the art."
+- **The eyes look like cartoon stickers** (glossy, outlined, glowing): "Start over from scratch. Draw the eyes into the face in bold ink like references 07 and 08: heavy upper lid line, flat colour, halftone, one small highlight, no outline, no glow, no lashes."
 - **It looks too old or too edgy:** "Start over from scratch. This is a little kid of about 5: rounder face, bigger eyes, friendlier."
