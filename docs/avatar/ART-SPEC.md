@@ -1,6 +1,17 @@
 # EpicQuest avatar art spec
 
-How to make avatar parts so they stack into one character in the app's builder. Give this file and [`template.png`](template.png) to whoever (or whatever) makes the art.
+How to make avatar parts so they stack into one character in the app's builder.
+
+## Frames
+
+Each age group has its own frame: its own proportions, template and measurements. Parts are drawn for one frame and only fit that frame.
+
+| Frame | For | Template | Measurements |
+|---|---|---|---|
+| `little` | Little players, 4–6 (being built first) | [`template-little.png`](template-little.png) | [LITTLE-KID-SPEC.md](LITTLE-KID-SPEC.md) |
+| `standard` | Older kids, teens and adults (to revisit later) | [`template.png`](template.png) | the numbers on this page |
+
+Everything else on this page (style, layers, transparency, naming, checks) applies to every frame. Files go in a folder per frame, for example `little/eyes/bright-01.png`.
 
 ## The style
 
