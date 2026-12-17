@@ -58,5 +58,5 @@ little/companion/neon-kitten-01.png
 ## First batch for this frame
 
 1. ✅ `little/base/round-tone1.png` … `round-tone6.png`, done: drawn by ChatGPT, fitted and recoloured with `tools/avatar/`
-2. 6 eyes, 4 brows and 4 mouths, sized for this frame's boxes
+2. ✅ 6 eyes, 6 brows and 6 mouths, done: six expressions drawn on the base by ChatGPT and lifted off with `tools/avatar/lift_features.py`
 3. Then hair, outfits, headwear and companions, in that order
