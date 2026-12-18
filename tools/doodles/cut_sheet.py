@@ -8,14 +8,20 @@ noise ChatGPT leaves in invisible areas. Each icon is trimmed, centred on a
 square canvas and saved as a 256 px WebP.
 
 Usage: python cut_sheet.py sheet.png outdir/ name1 name2 ... name12
+       python cut_sheet.py --grid 2x1 sheet.png outdir/ name1 name2   (other grid sizes)
 """
 import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-src, outdir, names = sys.argv[1], sys.argv[2], sys.argv[3:]
+args = sys.argv[1:]
 COLS, ROWS, SIZE, PAD = 4, 3, 256, 0.08
+SPECK = float(__import__("os").environ.get("SPECK", "0.03"))  # smallest piece kept, as a share of the biggest
+if args[0] == "--grid":
+    COLS, ROWS = map(int, args[1].lower().split("x"))
+    args = args[2:]
+src, outdir, names = args[0], args[1], args[2:]
 if len(names) != COLS * ROWS:
     sys.exit(f"Give {COLS * ROWS} names, in sheet order.")
 im = np.array(Image.open(src).convert("RGBA"))
@@ -60,7 +66,7 @@ for k, name in enumerate(names):
     pieces, m = ndimage.label(mask)
     if m > 1:
         sz = ndimage.sum(mask, pieces, range(1, m + 1))
-        mask = np.isin(pieces, 1 + np.where(sz >= 0.03 * sz.max())[0])
+        mask = np.isin(pieces, 1 + np.where(sz >= SPECK * sz.max())[0])
     # Small pieces lying on the cell's border are a neighbour's bits cut off by the grid.
     r, c = divmod(k, COLS)
     y0, y1, x0, x1 = r * H // ROWS, (r + 1) * H // ROWS, c * W // COLS, (c + 1) * W // COLS

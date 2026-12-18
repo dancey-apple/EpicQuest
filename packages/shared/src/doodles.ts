@@ -18,10 +18,10 @@ export const DOODLES: Record<string, string> = {
   // The app's own icons
   "🌅": "sunrise", "☀️": "sun", "⏳": "hourglass", "🗡️": "sword", "📜": "scroll", "🏰": "castle",
   "🎩": "tophat", "✨": "sparkles", "🛡️": "shield", "⚙️": "gear", "⚔️": "swords", "🪙": "coin",
-  "🔥": "flame", "⚡": "bolt", "🎯": "target", "🎲": "dice", "🔊": "speaker", "✅": "check",
+  "🔥": "flame", "⚡": "bolt", "🎯": "target2", "🎲": "dice", "🔊": "speaker", "✅": "check",
   "🎉": "party", "💬": "speech", "🗺️": "map", "🧙": "wizard", "👀": "eyes", "👄": "lips",
   "〰️": "brows", "💇": "comb", "🧥": "jacket", "👓": "glasses", "🥇": "cup", "❤️": "heart",
-  "🪄": "wand", "🚀": "rocket", "🌈": "rainbow", "💵": "coin",
+  "🪄": "wand", "🚀": "rocket", "🌈": "rainbow", "💵": "money",
 };
 
 export function doodleFor(icon: string): string | undefined {
