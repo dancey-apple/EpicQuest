@@ -226,6 +226,55 @@ Companions stand on their own, so a sheet works here.
 
 > Draw a SHEET of 8 doodle companions in a 4 × 2 grid with plenty of space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet, yellow), facing the viewer. Line art only, with a soft glow along the lines. No text or labels. Transparent background.
 
+## Teen avatars (start a fresh ChatGPT chat)
+
+The same steps as the little kid, with an older character. Start a **new** chat so the little-kid look doesn't carry over.
+
+**T1: style** (attach style-refs 01, 02, 04, 05, 08 and 09):
+
+> I'm making avatar art for EpicQuest, a chore and quest app for kids and teens. Users build their own hero from stacked parts. You'll draw the parts; I'll handle placement, layering and recolouring, so you never need to draw templates, guides, previews or labels.
+>
+> Attached are style references. Every part you draw must match their look:
+> - screen-print / risograph comic style: bold black ink outlines, flat colour shapes, halftone dot shading, no soft airbrushed gradients
+> - a limited neon palette: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents, used as flat spot colours
+> - light from the upper left; flat halftone shadows; a thin magenta rim light on the left edge and a thin cyan rim light on the right edge
+> - a fantasy-adventure world crossed with cyberpunk, where the magic is children's drawings come to life: glowing neon doodles of animals and dinosaurs
+>
+> This set of heroes are TEENS, about 14 years old: a head smaller in proportion than a child's, eyes around the middle of the head, a gently defined jaw and chin, a longer neck and broad shoulders. Cool, confident and friendly: adventurous, not edgy. No skulls, no weapons, no rude gestures, nothing revealing, no sneers.
+>
+> Technical rules for everything you make: transparent background (PNG) with nothing behind the art; front view, facing the viewer; never add text, labels, guide lines or frames.
+>
+> Reply with a short summary of the style in your own words. Don't draw anything yet.
+
+**T2: base** (attach style-refs 05 and 08, and the little-kid base `art/avatar/little/base/round-tone3.webp` for the exact skin, ink and lighting):
+
+> Draw the BASE for a teen hero: head, ears, nose, neck and shoulders as one piece, in medium-tan skin matching the attached little-kid base exactly (same skin colour, ink weight, halftone and rim lights), but with teen proportions. Front view, centred. Framing: the top of the head is a little below the top edge, the head takes up roughly the top 45% of the image, then a longer neck, then broad shoulders and the upper chest running off the bottom edge.
+>
+> Bald, and NO eyes, NO eyebrows, NO mouth: the face is smooth skin with just the nose, because eyes, brows and mouths are separate parts. The eyes will go around the middle of the head, so put the nose about two-thirds of the way down the head, leaving room for a mouth above the chin. Gently defined jaw and chin, soft cheeks, no harsh cheekbones, no collarbones drawn in strong lines.
+>
+> Transparent background. Square image.
+
+Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and redraws the template from it.
+
+**T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
+
+> Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Draw the features the way the faces in the references are drawn: bold black ink, part of the face, not stickers. Slightly almond-shaped eyes, sized for a teen (smaller than a little kid's), with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Eyebrows as bold ink strokes. A simple mouth. No outline around the eyes, no glow, no glossy anime shine, no eyelash flicks. Keep the head bald. Transparent background, square image.
+
+Then, one at a time on a fresh copy of the base: **big laugh** (violet irises), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal).
+
+**T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
+
+## Doodle icons (any chat; attach style-refs 01, 07 and 09)
+
+Icons stand on their own, so sheets work. These replace the emoji around the app.
+
+> Draw a SHEET of 12 small icons in a 4 × 3 grid with plenty of space between them, each one looking like a little kid drew it with a glowing neon marker: wobbly, simple lines, a little uneven, one bright neon colour each (pink, cyan, green, orange, violet, yellow), with a soft glow along the lines and no fill (or a very light flat fill). The icons: **a sword, a scroll, a shopping bag, a castle, a star, a gold coin, a flame, a lightning bolt, a trophy, a sun, a moon, a gift box**. No text or labels. Transparent background.
+
+More sheets, same wording:
+- **Chores, 1:** bed, toothbrush, broom, laundry basket, dish and sponge, trash can, watering can, dog bowl, book, backpack, pencil, shoes.
+- **Chores, 2:** bathtub, vacuum, plant, cat, fish, bike, apple, sandwich, piano, ball, paintbrush, toy box.
+- **Rewards:** game controller, ice cream, popcorn and movie, pizza, crown, balloon, cupcake, teddy bear, ticket, music note, treasure chest, magic wand.
+
 ## If something goes wrong
 
 - **A grey-and-white checkerboard behind the art:** that's fine. ChatGPT often paints a fake "transparent" checkerboard into the image. As long as the art has a solid black outline, Claude removes it.

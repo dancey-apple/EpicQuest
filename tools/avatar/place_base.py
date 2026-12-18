@@ -1,13 +1,17 @@
-"""Scale and place a little-kid base on the 1024 frame: face 380 px wide, top of head at y = 200.
+"""Scale and place a base on the 1024 frame.
 
-Usage: python place_base.py <cut-out.png> <out.png>
+little: face 380 px wide, top of head at y = 200 (the default)
+teen:   face 300 px wide, top of head at y = 175
+
+Usage: python place_base.py <cut-out.png> <out.png> [little|teen]
 """
 import sys
 import numpy as np
 from PIL import Image
 
-FACE_W, TOP = 380, 200
+FRAMES = {"little": (380, 200), "teen": (300, 175)}
 src, dst = sys.argv[1], sys.argv[2]
+FACE_W, TOP = FRAMES[sys.argv[3] if len(sys.argv) > 3 else "little"]
 im = Image.open(src).convert("RGBA")
 A = np.array(im)[..., 3] > 128
 H, W = A.shape
