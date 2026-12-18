@@ -1,0 +1,240 @@
+# ChatGPT prompt playbook: little-kid avatar parts
+
+How this works: ChatGPT only draws. Claude cuts the parts out, scales and lines them up with the template, makes the six skin tones, cleans the edges and checks everything. Don't ask ChatGPT for previews, templates, exact pixel positions or recolours.
+
+## Ground rules
+
+- **Start a fresh ChatGPT chat** and paste **Prompt 1** first.
+- **Attach only what each prompt lists.** No spec files or templates.
+- **Download every result as PNG** and send it to Claude as it is, including ones that look wrong.
+- **If a result is bad, say "Start over from scratch"** and paste the same prompt again. Don't ask ChatGPT to fix or edit an image: edits of edits drift and get muddy.
+- **If the chat drifts** (the style changes, it starts drawing templates, or the quality drops), start a fresh chat and paste Prompt 1 again.
+
+Style references are in [`style-refs/`](style-refs).
+
+---
+
+## Prompt 1: the style (send first, with style-refs 01, 02, 04, 05, 07, 08 and 09 attached)
+
+> I'm making avatar art for EpicQuest, a chore app for kids aged 4 and up. Kids build their own little hero from stacked parts. You'll draw the parts; I'll handle placement, layering and recolouring, so you never need to draw templates, guides, previews or labels.
+>
+> Attached are style references. Every part you draw must match their look:
+> - screen-print / risograph comic style: bold black ink outlines, flat colour shapes, halftone dot shading, no soft airbrushed gradients
+> - a limited neon palette: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents, used as flat spot colours
+> - light comes from the upper left; shadows are flat halftone shapes, not blurred
+> - a fantasy-adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots
+> - the magic is CHILDREN'S DRAWINGS COME TO LIFE: glowing neon line doodles that look drawn by a kid with crayon or marker (wobbly lines, simple shapes, big eyes), like the glowing cats in the references, but every kind of animal: cats, dinosaurs, puppies, bunnies, owls, dragons, fish, monkeys. Never runes or symbols.
+>
+> The heroes are LITTLE KIDS, about 5 years old, like references 07 and 08: a big round head, full cheeks, a small soft chin, big friendly eyes, a tiny button nose, short neck, narrow round shoulders. Brave, curious and a bit mischievous, never scary. No skulls, no weapons, no rude gestures, nothing revealing, no menacing faceless figures.
+>
+> Technical rules for everything you make:
+> - transparent background (PNG), nothing behind the art: no paper, no floor, no shadow on the ground, no glow spilling outside the parts
+> - front view, facing the viewer, unless I say otherwise
+> - never add text, labels, guide lines or frames
+>
+> Reply with a short summary of the style in your own words. Don't draw anything yet.
+
+---
+
+## Prompt 2: the base (attach style-refs 07, 08 and 05)
+
+> Draw the BASE for a little-kid hero: head, ears, button nose, neck and shoulders as one piece, in medium-tan skin. Front view, centred. Framing: the head takes up only the top 55–60% of the image, with a little space above it; below the chin show a short neck, then the shoulders and upper chest, running off the bottom edge.
+>
+> Bald (no hair), and NO eyes, NO eyebrows, NO mouth: the face is smooth skin with just the small nose, because eyes, brows and mouths are separate parts. Leave room for them: the eyes will go just below the halfway line of the head, so put the nose about two-thirds of the way down from the top of the head, with space for a mouth between the nose and the chin. Big round head, full cheeks, small soft chin, small ears, short slim neck, narrow rounded shoulders, no collarbones, no jawline.
+>
+> Shade it in the screen-print style: bold black outline, skin in two or three flat tones with halftone dots in the shadows, light from the upper left, and a thin flat cyan rim on the right edge and a thin flat magenta rim on the left edge (both thin and equal, no glow). Transparent background. Square image.
+
+Send Claude the PNG. Claude makes the six tones and the template fit, then tells you to go on.
+
+✅ **Done.** The approved base is [`art/avatar/little/base/round-tone3.webp`](../../art/avatar/little/base/round-tone3.webp). Attach it wherever a prompt below says "the approved base".
+
+---
+
+## Prompt 3: faces (attach the approved base and style-refs 07 and 08)
+
+Eyes, brows and mouths are drawn **on the approved base as a whole face**, one expression per image. Image models draw much better features in context; drawn on their own they turn into cartoon stickers. Claude lifts the eyes, brows and mouth off each face and turns them into mix-and-match parts.
+
+> Take the attached base and keep it exactly as it is: same head, skin, nose, ears, lighting, framing, and a transparent background. Draw ONE face on it: eyes, eyebrows and a mouth, for this expression: **happy and curious, with a small smile**.
+>
+> Draw the features the way the faces in references 07 and 08 are drawn: part of the face, in bold black ink, not stickers. Eyes medium-sized for a little kid (big and friendly, but not huge cartoon eyes), slightly almond-shaped, with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Short, simple eyebrows as bold ink strokes. A small, simple mouth. No white outline around the eyes, no glow, no glossy anime shine or sparkles, no eyelash flicks. Keep the head bald. Transparent background, square image.
+
+Then, in the same chat, one at a time (attach the base again each time):
+
+> Same again on a fresh copy of the base, for this expression: **big excited grin, eyes wide**. Iris colour: violet.
+
+> Same again: **determined, brows angled in, mouth set**. Iris colour: amber.
+
+> Same again: **sleepy and calm, eyelids half closed, gentle smile**. Iris colour: green.
+
+> Same again: **surprised, eyes round, small "o" mouth, brows raised**. Iris colour: brown.
+
+> Same again: **cheeky wink (left eye closed), lopsided grin**. Iris colour: teal.
+
+Send Claude each image as it comes. Each face gives one set of eyes, brows and a mouth, which kids can mix freely.
+
+## Prompt 4: hair (attach the curious face and style-refs 07, 08 and 09)
+
+Hair is drawn **on the curious face** (`art/avatar/source/little-face-curious-chatgpt.webp`, or the PNG you got from ChatGPT), one hairstyle per image, **always in the same periwinkle colour**. Claude then:
+- cuts the hair out and splits it into a front layer (over the forehead and face) and a back layer (behind the head and neck)
+- recolours every style into natural colours (black, dark brown, brown, blonde, ginger) and neon ones (pink, teal, violet, orange)
+
+So you only ask for each style once.
+
+**First message:**
+
+> Take the attached little-kid face and keep it EXACTLY as it is: same head, skin, ears, eyes, eyebrows, nose, mouth, neck, shoulders, lighting and framing, and a transparent background. Only add HAIR to it, in this style: **short, messy, spiky crop**.
+>
+> Rules for the hair:
+> - Colour: draw ALL of the hair in one flat colour, medium periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and strands, and the same thin magenta rim on the left and thin cyan rim on the right as the head. No other hair colours, no highlights in other colours.
+> - It must cover the whole top of the bald head: no skin showing through at the crown or the hairline.
+> - Keep the eyes and eyebrows fully visible: any bangs or fringe stop above the eyebrows.
+> - Ears can be partly covered by the hair, but don't move them.
+> - Hair only: no hats, headbands, clips, bows, beads or other accessories.
+> - Little-kid hair: soft, chunky shapes, in the screen-print style of the references (bold ink, flat colour, halftone), not realistic and not anime.
+> - Leave the space around the head transparent, and keep the whole hairstyle inside the image.
+
+**Then, one at a time** (attach the same curious face again each time, not the last result):
+
+> Same again on a fresh copy of the face, with this hairstyle: **short, round, curly puff (an afro)**. Same periwinkle colour and rules.
+
+> Same again: **two round space buns on top of the head, the rest pulled back neatly**. Same periwinkle colour and rules.
+
+> Same again: **chin-length bob with straight bangs above the eyebrows**. Same periwinkle colour and rules.
+
+> Same again: **short twists (mini locs), chunky and bouncy**. Same periwinkle colour and rules.
+
+> Same again: **two pigtails sticking out at the sides**. Same periwinkle colour and rules.
+
+> Same again: **long wavy hair falling over the shoulders, parted in the middle**. Same periwinkle colour and rules.
+
+> Same again: **side-swept short hair with a little cowlick at the crown**. Same periwinkle colour and rules.
+
+> Same again: **faux hawk: a short spiky ridge down the middle, shorter sides**. Same periwinkle colour and rules.
+
+> Same again: **spiky front: short hair with the front pushed up into spikes**. Same periwinkle colour and rules.
+
+> Same again: **high and tight: a short flat top with very short shaved sides**. Draw the shaved parts as periwinkle stubble (fine periwinkle halftone dots), NOT as skin. Same periwinkle colour and rules.
+
+> Same again: **buzz cut: very short all over**. Draw it as periwinkle stubble (fine periwinkle halftone dots) covering the whole top of the head, NOT as skin. Same periwinkle colour and rules.
+
+> Same again: **curly top with faded sides: a chunky curly top, sides fading short**. Draw the faded sides as periwinkle stubble, NOT as skin. Same periwinkle colour and rules.
+
+> Same again: **mop top: a rounded bowl-shaped cut with a fringe above the eyebrows**. Same periwinkle colour and rules.
+
+> Same again: **cornrows: neat rows braided straight back**. Same periwinkle colour and rules.
+
+> Same again: **shaggy surfer cut: medium length, messy, over the ears**. Same periwinkle colour and rules.
+
+Other cuts to consider later: crew cut, side part with short sides, mullet, top knot. Styles aren't labelled by gender in the app; any kid can pick any style.
+
+**Short cuts and fades:** shaved or faded areas must be drawn as periwinkle stubble, not skin. Anything skin-coloured is treated as head and won't recolour.
+
+Send Claude each image as it comes.
+
+## Prompt 5: outfits (attach the bald wink face and style-refs 01, 02, 07 and 08)
+
+Outfits are drawn **on the bald wink face** (the same face the hairstyles were drawn on), one outfit per image, so they line up exactly. Draw them on the bald face, not a hairstyle, so nothing is hidden under hair; long hair is layered over the outfit later. Claude lifts the clothes off.
+
+Two **starter** outfits are drawn in periwinkle so Claude can recolour them into lots of colours; the **themed** outfits are drawn in their finished colours.
+
+**First message:**
+
+> Take the attached little-kid face and keep it EXACTLY as it is: same head, face, ears, neck, lighting, framing and a transparent background, still bald. Only add CLOTHES to the shoulders and upper chest: **a plain crew-neck T-shirt**.
+>
+> Rules for the clothes:
+> - Colour: draw the whole T-shirt in one flat periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and folds, and the same thin magenta rim on the left and thin cyan rim on the right as the body.
+> - The collar sits at the base of the neck: the neck and face stay uncovered.
+> - Cover the shoulders and chest all the way to the bottom edge of the image and out to the sides of the shoulders. No bare skin below the collar.
+> - Shoulders and chest only: don't add arms, hands, a hood pulled up, hats, scarves over the mouth, or anything on the face or head.
+> - Little-kid clothes in the screen-print style of the references: bold ink, flat colour, halftone, soft chunky shapes.
+> - Leave the space around the figure transparent.
+
+**Then, one at a time** (attach the same bald wink face again each time, not the last result):
+
+> Same again on a fresh copy of the face, with this outfit: **a cosy zip-up hoodie, hood down behind the neck**. Same periwinkle colour and rules.
+
+For the themed outfits, use real colours instead of periwinkle:
+
+> Same again on a fresh copy of the face, with this outfit: **a patchwork adventurer coat, teal-green with colourful patches and a big collar**. Use finished colours instead of periwinkle: teal, green, violet, pink, blue, yellow, black and grey. Don't use orange, tan, beige, peach, brown or any skin-like colour on the clothes. Same other rules.
+
+> Same again, finished colours, same colour rules: **a doodle-mage cloak: deep violet with a high collar, covered in small glowing neon doodles of animals drawn like a child's drawing**.
+
+> Same again, finished colours, same colour rules: **a sky-pirate coat: navy blue with gold-yellow buttons and aviator goggles hanging around the neck**.
+
+> Same again, finished colours, same colour rules: **a techno-druid vest: green with glowing leaf patches, over a long-sleeved teal shirt**.
+
+> Same again, finished colours, same colour rules: **a dinosaur hoodie: bright green, hood down behind the neck with soft spikes along it**.
+
+> Same again, finished colours, same colour rules: **a space-explorer suit: white and pink with a chunky round collar and little patches**.
+
+> Same again, finished colours, same colour rules: **a unicorn hoodie: white with a rainbow mane of pink, violet, teal and yellow running down the hood, hood down behind the neck with a little gold-yellow horn on it, and a few small glowing stars**.
+
+Send Claude each image as it comes.
+
+## Prompt 6: hats, headbands and face gear (attach the bald wink face and style-refs 01, 04, 07 and 08)
+
+Drawn **on the bald wink face**, one item per image, like hair and outfits. Claude finds each item by comparing with the bald face, lines it up and, for hats, works out which hair to hide underneath (hair above the brim is hidden, hair below it shows). Headbands, circlets and forehead goggles don't hide any hair.
+
+- **Headwear** sits on the head: hats, headbands, goggles pushed up on the forehead.
+- **Face gear** sits over the eyes: glasses, goggles worn over the eyes, visors.
+
+**First message:**
+
+> Take the attached little-kid face and keep it EXACTLY as it is: same head, face, eyes, ears, neck, shoulders, lighting, framing and a transparent background, still bald and with no clothes. Only add ONE item on the head: **a knitted beanie with a pom-pom**.
+>
+> Rules for the item:
+> - Colour: draw the whole beanie, pom-pom included, in one flat periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and knit lines, and the same thin magenta rim on the left and thin cyan rim on the right as the head.
+> - Size it as if it's worn over medium-thick hair: slightly roomy and sitting a little above the bald scalp, not skin-tight.
+> - Keep the eyes and eyebrows fully visible: the brim stays above the eyebrows.
+> - Don't add hair, clothes or anything else.
+> - Little-kid style, in the screen-print look of the references: bold ink, flat colour, halftone, soft chunky shapes.
+> - Leave the space around the head transparent and keep the whole item inside the image.
+
+**Then, one at a time** (attach the same bald wink face each time, not the last result), in finished colours. Don't use orange, tan, beige, peach, brown or any skin-like colour on the item:
+
+> Same again on a fresh copy of the face, with this item: **a pointy wizard hat, violet with a band of little stars and goggles around it**. Use finished colours instead of periwinkle. Same other rules.
+
+> Same again, finished colours: **a unicorn-horn headband: a gold-yellow spiral horn with two little white ears and a few flowers**. It sits on top of the head like a headband.
+
+> Same again, finished colours: **aviator goggles pushed up on the forehead, with a dark grey strap and blue lenses**. They sit above the eyebrows, not over the eyes.
+
+> Same again, finished colours: **a glowing circlet: a thin gold-yellow band around the forehead with a small glowing teal gem**.
+
+> Same again, finished colours: **a baseball cap worn backwards, teal with a pink button on top**.
+
+> Same again, finished colours: **a pirate hat: navy tricorn with a gold-yellow trim and a small white star emblem**.
+
+> Same again, finished colours: **a flower crown of pink, violet, yellow and white flowers with green leaves**.
+
+> Same again, finished colours: **a dinosaur-spike headband: soft green spikes standing up along a green band**.
+
+> Same again, finished colours: **a sprout cap: a round green cap with a little leaf sprout growing out of the top**.
+
+**Face gear** (same rules, same bald wink face, these go OVER the eyes, and the eyes should still show through clear lenses):
+
+> Same again, finished colours, but this item is worn over the eyes: **round glasses with thick violet frames and clear lenses**. Draw the eyes underneath exactly as they are, visible through the lenses.
+
+> Same again, worn over the eyes: **star-shaped sunglasses with pink frames and tinted blue lenses** (the eyes faintly visible through them).
+
+> Same again, worn over the eyes: **adventure goggles with a dark grey strap and clear cyan-tinted lenses** (the eyes visible through them).
+
+Send Claude each image as it comes.
+
+## Prompt 7: doodle companions (attach style-refs 01, 04 and 09)
+
+Companions stand on their own, so a sheet works here.
+
+> Draw a SHEET of 8 doodle companions in a 4 × 2 grid with plenty of space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet, yellow), facing the viewer. Line art only, with a soft glow along the lines. No text or labels. Transparent background.
+
+## If something goes wrong
+
+- **A grey-and-white checkerboard behind the art:** that's fine. ChatGPT often paints a fake "transparent" checkerboard into the image. As long as the art has a solid black outline, Claude removes it.
+
+- **Background isn't transparent:** "Start over from scratch. The background must be transparent: no paper, no floor, no colour behind the art."
+- **The style has drifted** (soft painting, gradients, 3D look): "Start over from scratch in the screen-print style from my first message: bold ink, flat colours, halftone dots, no gradients."
+- **It drew a template, labels or a preview:** "Start over from scratch. Never draw guides, labels or previews; I only need the art."
+- **The eyes look like cartoon stickers** (glossy, outlined, glowing): "Start over from scratch. Draw the eyes into the face in bold ink like references 07 and 08: heavy upper lid line, flat colour, halftone, one small highlight, no outline, no glow, no lashes."
+- **The hair isn't periwinkle, or has streaks of other colours:** "Start over from scratch. All of the hair must be one flat periwinkle blue-violet (#7B7FE0) with darker periwinkle shading; I'll recolour it myself."
+- **The clothes are orange, tan or brown:** "Start over from scratch. No orange, tan, beige, peach, brown or skin-like colours on the clothes; I need to tell clothes from skin."
+- **The face changed** (different eyes, mouth or head): "Start over from scratch on the attached face. Keep the face exactly as it is and only add hair."
+- **It looks too old or too edgy:** "Start over from scratch. This is a little kid of about 5: rounder face, bigger eyes, friendlier."

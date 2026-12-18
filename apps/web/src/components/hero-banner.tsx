@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { cx } from "./ui";
+import { avatarSrc, cx } from "./ui";
 
 // Fixed star positions, so the sky doesn't change between renders.
 const STARS = [
@@ -129,10 +129,15 @@ export function HeroBanner({
         </div>
         <span
           aria-hidden
-          className="grid size-20 shrink-0 place-items-center self-start rounded-full bg-ink-950/50 text-5xl backdrop-blur-sm sm:mr-6 sm:size-32 sm:self-center sm:text-7xl motion-safe:animate-float"
+          className="grid size-20 shrink-0 place-items-center self-start overflow-hidden rounded-full bg-ink-950/50 text-5xl backdrop-blur-sm sm:mr-6 sm:size-32 sm:self-center sm:text-7xl motion-safe:animate-float"
           style={{ boxShadow: `0 0 0 3px ${color}, 0 0 30px ${color}88` }}
         >
-          {avatar}
+          {avatar.startsWith("r:") ? (
+            // eslint-disable-next-line @next/next/no-img-element -- generated per recipe
+            <img src={avatarSrc(avatar, 128)} alt="" className="size-full object-cover" />
+          ) : (
+            avatar
+          )}
         </span>
       </div>
     </section>

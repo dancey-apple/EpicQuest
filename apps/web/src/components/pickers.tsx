@@ -1,4 +1,4 @@
-import { cx } from "./ui";
+import { cx, Avatar } from "./ui";
 
 /** A grid of emoji radio buttons. Works without JavaScript. */
 export function EmojiPicker({
@@ -81,9 +81,7 @@ export function MemberPicker({
             defaultChecked={defaultValue.includes(m.id)}
             className="sr-only"
           />
-          <span className="grid size-8 place-items-center rounded-full bg-ink-900 text-lg" style={{ boxShadow: `0 0 0 2px ${m.color}` }} aria-hidden>
-            {m.avatar}
-          </span>
+          <Avatar avatar={m.avatar} color={m.color} size="sm" className="bg-ink-900" />
           {m.displayName}
         </label>
       ))}

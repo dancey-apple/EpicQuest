@@ -86,6 +86,13 @@ export function SectionTitle({ children, className }: { children: ReactNode; cla
   return <h2 className={cx("mb-3 text-lg font-extrabold text-ink-100", className)}>{children}</h2>;
 }
 
+/** The image URL for a built hero ("r:…" recipe). */
+export function avatarSrc(recipe: string, px: number, crop: "head" | "bust" = "head"): string {
+  // Round to a few sizes so the same picture is reused (and cached) everywhere.
+  const s = px <= 40 ? 96 : px <= 72 ? 160 : px <= 140 ? 288 : 512;
+  return `/api/avatar/${encodeURIComponent(recipe)}?s=${s}&c=${crop}`;
+}
+
 export function Avatar({
   avatar,
   color,
@@ -98,13 +105,20 @@ export function Avatar({
   className?: string;
 }) {
   const dims = { sm: "size-8 text-lg", md: "size-11 text-2xl", lg: "size-16 text-4xl", xl: "size-28 text-7xl" }[size];
+  const px = { sm: 32, md: 44, lg: 64, xl: 112 }[size];
+  const built = avatar.startsWith("r:");
   return (
     <span
       aria-hidden
-      className={cx("inline-grid shrink-0 place-items-center rounded-full bg-ink-800", dims, className)}
+      className={cx("inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-ink-800", dims, className)}
       style={{ boxShadow: `0 0 0 3px ${color}, 0 0 18px ${color}55` }}
     >
-      {avatar}
+      {built ? (
+        // eslint-disable-next-line @next/next/no-img-element -- generated per recipe, already sized
+        <img src={avatarSrc(avatar, px)} alt="" className="size-full object-cover" loading="lazy" decoding="async" />
+      ) : (
+        avatar
+      )}
     </span>
   );
 }

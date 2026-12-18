@@ -119,7 +119,8 @@ Hosted setup starts as a single database where every row carries a guild ID. One
 Chosen by the owner from Midjourney tests: an adventure-film fantasy world (lush, overgrown, hidden-civilisation wonder) crossed with cyberpunk tech and magic.
 
 - **Look:** hand-inked comic linework, halftone dot texture, deep shadows lit by saturated neon magic (magenta, cyan, violet, with warm orange and acid green accents).
-- **Worlds:** overgrown workshops, arcane libraries, neon streets where plants and machines grow together, glowing spirit-creatures.
+- **Worlds:** overgrown workshops, arcane libraries, neon streets where plants and machines grow together.
+- **Magic is children's drawings come to life:** glowing neon doodles of animals and dinosaurs, as if drawn by a kid in crayon. They also become companions kids can earn.
 - **Banners** (`apps/web/public/banners`, listed in `apps/web/src/lib/banners.ts`):
   - about 5:2, at least 1600×640
   - darker and calmer on the left third, where the greeting sits
@@ -158,5 +159,5 @@ Generated, not emoji, in two stages that share one data model.
 ### Open items
 - Drop the unused `quest_proofs` table and `quest_templates.require_photo` column (photo proof was removed) in a later migration, once no deployed version uses them.
 - License choice (open-core split).
-- Replace emoji avatars with generated ones (see "Avatars" under UI direction).
+- ✅ Hero builder for the little-kid frame (skin, eyes, brows, mouth, 14 hairstyles in 10 colours, 9 outfit styles, 11 headwear, 3 face gear). Still to do: doodle companions, the older-kid/teen/adult frame, and making new kids start with a built hero.
 - Original art for the avatar layers; verify commercial rights to the Norse font and the existing images before shipping them in anything sold.

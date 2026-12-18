@@ -13,6 +13,8 @@ const config: NextConfig = {
   // find the repo root at runtime.
   outputFileTracingIncludes: {
     "/**": ["../../packages/db/migrations/**/*", "../../pnpm-workspace.yaml"],
+    // Avatar art, stacked into pictures by /api/avatar.
+    "/api/avatar/**": ["../../art/avatar/little/**/*"],
   },
   // The service worker must never be cached by the browser, or updates stall.
   headers: async () => [
