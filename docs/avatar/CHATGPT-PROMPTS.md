@@ -268,13 +268,24 @@ Then, one at a time on a fresh copy of the base: **big laugh** (violet irises), 
 
 Every emoji in the app gets a kid-drawn neon doodle instead: 7 sheets of 12, in a fixed order so Claude can match each icon to the emoji it replaces. Send the **first message** with the first list, then the others one at a time.
 
-**First message:**
+**First message** (if you can, also attach a photo of a real drawing by your kid; nothing helps more):
 
-> Draw a SHEET of 12 small icons in a 4 × 3 grid: 4 across, 3 rows, in exactly the order listed (left to right, top row first). Each icon looks like a little kid drew it with a glowing neon marker: wobbly, simple, slightly uneven lines, thick enough to read when small, with a soft glow along the lines. Line art only, with at most a very light flat fill. Use one bright neon colour per icon, taking turns through pink, cyan, green, orange, violet and yellow. Keep every icon about the same size, centred in its own cell, with plenty of empty space around it; icons must not touch or overlap. No text, numbers or labels. Transparent background.
+> Draw a SHEET of 12 small drawings in a 4 × 3 grid: 4 across, 3 rows, in exactly the order listed (left to right, top row first).
+>
+> Each one must look like it was really drawn by a 5-year-old with a glowing neon marker or crayon, NOT like a designed icon:
+> - shaky, wobbly lines of uneven thickness, drawn in one go; lines overshoot, don't quite meet, and have small gaps
+> - lopsided and NOT symmetrical: one side bigger than the other, things tilted, a bit squashed or stretched
+> - wrong proportions and flat, childish perspective (a bed seen from the side and the top at once, a dog with a huge head)
+> - simple shapes, few details; any fill is a quick scribble that goes outside the lines
+> - no straight edges, no perfect circles, no neat curves, no clean geometry, no polished or vector look
+>
+> Then make the marker lines glow like neon: one bright neon colour per drawing, taking turns through pink, cyan, green, orange, violet and yellow, with a soft glow along the lines.
+>
+> Keep every drawing about the same size, centred in its own cell, with plenty of empty space around it; drawings must not touch or overlap. No text, numbers or labels. Transparent background.
 >
 > Sheet 1: **1** an unmade bed, **2** a broom, **3** a laundry basket, **4** a plate with a fork, **5** a trash can, **6** a puppy face, **7** a cat face, **8** a plant in a pot, **9** a smiling tooth, **10** a bathtub with bubbles, **11** a stack of books, **12** a pencil.
 
-**Then, one at a time** ("Same style and rules, next sheet:"):
+**Then, one at a time** ("Same style and rules, just as messy and lopsided, next sheet:"):
 
 > Sheet 2: **1** piano keys, **2** a soccer ball, **3** a bicycle, **4** a teddy bear, **5** a T-shirt, **6** a sandwich, **7** a car, **8** a little sprout, **9** a flexing arm, **10** a person sitting cross-legged meditating, **11** a laptop, **12** a phone.
 
@@ -289,6 +300,8 @@ Every emoji in the app gets a kid-drawn neon doodle instead: 7 sheets of 12, in 
 > Sheet 7: **1** a pair of eyes, **2** smiling lips, **3** a pair of eyebrows, **4** a comb and scissors, **5** a jacket, **6** a top hat, **7** a pair of glasses, **8** a trophy cup with a star, **9** a heart, **10** a magic wand, **11** a rocket, **12** a rainbow.
 
 Send Claude each sheet as it comes. Claude cuts the icons apart, cleans the edges and swaps them in for the emoji.
+
+If a sheet comes back too neat: "Start over from scratch. Much messier, like a real 5-year-old drew it: shaky uneven lines that don't meet, lopsided, not symmetrical, scribbled fill outside the lines."
 
 ## If something goes wrong
 
