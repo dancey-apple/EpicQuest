@@ -1,7 +1,8 @@
 """Cut a 4 x 3 sheet of doodle icons into separate files.
 
-Each icon is the set of visible shapes whose middle falls in that grid cell
-(so glow or sparkles spilling over a cell edge stay with their icon). Pixels
+Drawings are found by their bright core lines, so wide glows that run into
+each other are fine: every glowing pixel goes to the nearest drawing, and a
+drawing poking over a cell edge stays whole. Pixels
 that are almost transparent are cleared, which also removes the colour
 noise ChatGPT leaves in invisible areas. Each icon is trimmed, centred on a
 square canvas and saved as a 256 px WebP.
@@ -23,16 +24,38 @@ alpha[alpha < 24] = 0
 im[..., 3] = alpha
 im[alpha == 0, :3] = 0
 H, W = alpha.shape
-lab, n = ndimage.label(alpha > 0)
+# Find the drawings by their bright, solid core lines (glows can run into
+# each other), then give every visible pixel, glow included, to the nearest
+# drawing.
+core = alpha > 200
+lab, n = ndimage.label(core)
 idx = np.arange(1, n + 1)
-sizes = ndimage.sum(alpha > 0, lab, idx)
-centres = ndimage.center_of_mass(alpha > 0, lab, idx)
-cell = np.zeros(n + 1, int) - 1
+sizes = ndimage.sum(core, lab, idx)
+centres = ndimage.center_of_mass(core, lab, idx)
+cellmap = np.full((H, W), -1)
+yy, xx = np.mgrid[0:H, 0:W]
+gridcell = np.minimum(ROWS - 1, yy * ROWS // H) * COLS + np.minimum(COLS - 1, xx * COLS // W)
 for i, sz, (cy, cx) in zip(idx, sizes, centres):
-    if sz >= 30:
-        cell[i] = min(ROWS - 1, int(cy / H * ROWS)) * COLS + min(COLS - 1, int(cx / W * COLS))
+    if sz < 30:
+        continue
+    piece = lab == i
+    cells, counts = np.unique(gridcell[piece], return_counts=True)
+    share = np.sort(counts)[::-1] / counts.sum()
+    if len(cells) > 1 and share[1] > 0.25:
+        cellmap[piece] = gridcell[piece]  # two drawings joined: split on the grid
+    else:
+        cellmap[piece] = cells[counts.argmax()]  # a drawing poking over a cell edge
+_, (iy, ix) = ndimage.distance_transform_edt(cellmap < 0, return_indices=True)
+owner = cellmap[iy, ix]
+lab = np.where(alpha > 0, owner + 1, 0)
+cell = np.arange(-1, ROWS * COLS)  # lab value v belongs to cell v - 1
 for k, name in enumerate(names):
-    mask = np.isin(lab, np.where(cell == k)[0])
+    mask = lab == k + 1
+    # Drop bits of a neighbour's glow: keep only pieces that hold this
+    # drawing's own core lines.
+    pieces, m = ndimage.label(mask)
+    own = np.unique(pieces[mask & core & (cellmap == k)])
+    mask = np.isin(pieces, own[own > 0])
     ys, xs = np.where(mask)
     if len(ys) == 0:
         print(f"{name}: nothing found")
