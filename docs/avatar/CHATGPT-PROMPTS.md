@@ -264,16 +264,31 @@ Then, one at a time on a fresh copy of the base: **big laugh** (violet irises), 
 
 **T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
 
-## Doodle icons (any chat; attach style-refs 01, 07 and 09)
+## Doodle icons (one chat; attach style-refs 01, 07 and 09)
 
-Icons stand on their own, so sheets work. These replace the emoji around the app.
+Every emoji in the app gets a kid-drawn neon doodle instead: 7 sheets of 12, in a fixed order so Claude can match each icon to the emoji it replaces. Send the **first message** with the first list, then the others one at a time.
 
-> Draw a SHEET of 12 small icons in a 4 × 3 grid with plenty of space between them, each one looking like a little kid drew it with a glowing neon marker: wobbly, simple lines, a little uneven, one bright neon colour each (pink, cyan, green, orange, violet, yellow), with a soft glow along the lines and no fill (or a very light flat fill). The icons: **a sword, a scroll, a shopping bag, a castle, a star, a gold coin, a flame, a lightning bolt, a trophy, a sun, a moon, a gift box**. No text or labels. Transparent background.
+**First message:**
 
-More sheets, same wording:
-- **Chores, 1:** bed, toothbrush, broom, laundry basket, dish and sponge, trash can, watering can, dog bowl, book, backpack, pencil, shoes.
-- **Chores, 2:** bathtub, vacuum, plant, cat, fish, bike, apple, sandwich, piano, ball, paintbrush, toy box.
-- **Rewards:** game controller, ice cream, popcorn and movie, pizza, crown, balloon, cupcake, teddy bear, ticket, music note, treasure chest, magic wand.
+> Draw a SHEET of 12 small icons in a 4 × 3 grid: 4 across, 3 rows, in exactly the order listed (left to right, top row first). Each icon looks like a little kid drew it with a glowing neon marker: wobbly, simple, slightly uneven lines, thick enough to read when small, with a soft glow along the lines. Line art only, with at most a very light flat fill. Use one bright neon colour per icon, taking turns through pink, cyan, green, orange, violet and yellow. Keep every icon about the same size, centred in its own cell, with plenty of empty space around it; icons must not touch or overlap. No text, numbers or labels. Transparent background.
+>
+> Sheet 1: **1** an unmade bed, **2** a broom, **3** a laundry basket, **4** a plate with a fork, **5** a trash can, **6** a puppy face, **7** a cat face, **8** a plant in a pot, **9** a smiling tooth, **10** a bathtub with bubbles, **11** a stack of books, **12** a pencil.
+
+**Then, one at a time** ("Same style and rules, next sheet:"):
+
+> Sheet 2: **1** piano keys, **2** a soccer ball, **3** a bicycle, **4** a teddy bear, **5** a T-shirt, **6** a sandwich, **7** a car, **8** a little sprout, **9** a flexing arm, **10** a person sitting cross-legged meditating, **11** a laptop, **12** a phone.
+
+> Sheet 3: **1** a pill capsule, **2** a shopping cart, **3** a sponge with bubbles, **4** a toothbrush, **5** a backpack, **6** a star, **7** a gift box with a bow, **8** an ice cream cone, **9** a pizza slice, **10** a game controller, **11** a TV, **12** a movie clapperboard.
+
+> Sheet 4: **1** a cupcake, **2** a playground slide, **3** a crescent moon, **4** a paint palette with a brush, **5** an open book, **6** a swimmer in waves, **7** a ticket, **8** a puzzle piece, **9** a popcorn box, **10** a crown, **11** a unicorn head, **12** a friendly dragon.
+
+> Sheet 5: **1** a diamond gem, **2** a trophy, **3** a sun rising over a hill, **4** a sun, **5** an hourglass, **6** a sword, **7** a rolled scroll, **8** a castle, **9** a wizard hat, **10** sparkles, **11** a shield, **12** a gear.
+
+> Sheet 6: **1** two crossed swords, **2** a gold coin, **3** a flame, **4** a lightning bolt, **5** a target with an arrow in the middle, **6** a dice, **7** a speaker with sound waves, **8** a big check mark, **9** a party popper with confetti, **10** a speech bubble, **11** a treasure map, **12** a smiling wizard face.
+
+> Sheet 7: **1** a pair of eyes, **2** smiling lips, **3** a pair of eyebrows, **4** a comb and scissors, **5** a jacket, **6** a top hat, **7** a pair of glasses, **8** a trophy cup with a star, **9** a heart, **10** a magic wand, **11** a rocket, **12** a rainbow.
+
+Send Claude each sheet as it comes. Claude cuts the icons apart, cleans the edges and swaps them in for the emoji.
 
 ## If something goes wrong
 
