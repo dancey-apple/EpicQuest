@@ -5,7 +5,10 @@ partly hidden, so its width can't be measured. If the framing matches the
 reference (check it overlaps; ChatGPT usually keeps it), use the same scale
 and position the reference got from place_base.py.
 
-Usage: python place_like.py reference-cutout.png input-cutout.png out.png
+Usage: python place_like.py reference-cutout.png input-cutout.png out.png [min-overlap]
+
+min-overlap defaults to 0.97; lower it for items that cover part of the
+face (a wide hat brim), after checking the result by eye.
 """
 import sys
 import numpy as np
@@ -13,6 +16,7 @@ from PIL import Image
 
 FACE_W, TOP = 380, 200
 ref_src, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
+min_overlap = float(sys.argv[4]) if len(sys.argv) > 4 else 0.97
 
 ref = np.array(Image.open(ref_src).convert("RGBA"))[..., 3] > 128
 im = Image.open(src).convert("RGBA")
@@ -30,7 +34,7 @@ band = np.zeros_like(a)
 band[ref.shape[0] * 40 // 100: ref.shape[0] * 65 // 100] = True
 band &= ~hair
 iou = (ref & a & band).sum() / max(1, ((ref | a) & band).sum())
-if iou < 0.97:
+if iou < min_overlap:
     sys.exit(f"Framing differs from the reference (overlap {iou:.3f}); place it by hand.")
 
 H, W = ref.shape
