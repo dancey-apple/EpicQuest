@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cx } from "./ui";
+import { avatarSrc, cx } from "./ui";
+
+/** A nav icon: an emoji, or a built hero shown as a small round picture. */
+function Icon({ icon }: { icon: string }) {
+  if (!icon.startsWith("r:")) return <>{icon}</>;
+  // eslint-disable-next-line @next/next/no-img-element -- generated per recipe
+  return <img src={avatarSrc(icon, 32)} alt="" className="inline-block size-[1.15em] rounded-full bg-ink-800 object-cover align-middle" />;
+}
 
 export interface NavItem {
   href: string;
@@ -37,7 +44,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
                 )}
               >
                 <span aria-hidden className={cx("text-2xl transition", active && "scale-110 drop-shadow-[0_0_8px_rgb(200_139_255/0.8)]")}>
-                  {item.icon}
+                  <Icon icon={item.icon} />
                 </span>
                 {item.label}
                 {!!item.badge && <Count n={item.badge} className="absolute right-[calc(50%-1.6rem)] top-1" />}
@@ -68,7 +75,7 @@ export function SideNav({ items }: { items: NavItem[] }) {
                   active ? "bg-arcane-500/20 text-arcane-200 ring-1 ring-arcane-500/40" : "text-ink-300 hover:bg-ink-800 hover:text-ink-50",
                 )}
               >
-                <span aria-hidden className="text-2xl">{item.icon}</span>
+                <span aria-hidden className="text-2xl"><Icon icon={item.icon} /></span>
                 <span className="flex-1">{item.label}</span>
                 {!!item.badge && <Count n={item.badge} />}
               </Link>

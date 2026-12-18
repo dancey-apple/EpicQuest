@@ -1,0 +1,426 @@
+{
+ "tones": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "eyes": [
+  "curious-teal",
+  "fierce-amber",
+  "round-brown",
+  "sleepy-green",
+  "wide-violet",
+  "wink-teal"
+ ],
+ "brows": [
+  "curious",
+  "determined",
+  "excited",
+  "sleepy",
+  "surprised",
+  "wink"
+ ],
+ "mouths": [
+  "gentle-smile",
+  "little-o",
+  "lopsided-grin",
+  "open-grin",
+  "set",
+  "small-smile"
+ ],
+ "hair": [
+  {
+   "id": "afro-puff",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "bob",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "curly-top-fade",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "faux-hawk",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "long-wavy",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "mini-twists",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "mop-top",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "pigtails",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "ponytail",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "shaggy-surfer",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "side-swept",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "space-buns",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "spiky-crop",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  },
+  {
+   "id": "spiky-front",
+   "colours": [
+    "black",
+    "dark-brown",
+    "brown",
+    "blonde",
+    "ginger",
+    "pink",
+    "teal",
+    "violet",
+    "orange",
+    "periwinkle"
+   ]
+  }
+ ],
+ "outfits": [
+  {
+   "id": "dino-hoodie",
+   "colours": []
+  },
+  {
+   "id": "doodle-mage",
+   "colours": []
+  },
+  {
+   "id": "hoodie",
+   "colours": [
+    "red",
+    "pink",
+    "yellow",
+    "green",
+    "teal",
+    "blue",
+    "navy",
+    "violet",
+    "periwinkle",
+    "grey",
+    "white",
+    "black"
+   ]
+  },
+  {
+   "id": "patchwork-coat",
+   "colours": []
+  },
+  {
+   "id": "sky-pirate",
+   "colours": []
+  },
+  {
+   "id": "space-explorer",
+   "colours": []
+  },
+  {
+   "id": "techno-druid",
+   "colours": []
+  },
+  {
+   "id": "tee",
+   "colours": [
+    "red",
+    "pink",
+    "yellow",
+    "green",
+    "teal",
+    "blue",
+    "navy",
+    "violet",
+    "periwinkle",
+    "grey",
+    "white",
+    "black"
+   ]
+  },
+  {
+   "id": "unicorn-hoodie",
+   "colours": []
+  }
+ ],
+ "headwear": [
+  {
+   "id": "backwards-cap",
+   "colours": []
+  },
+  {
+   "id": "beanie",
+   "colours": [
+    "red",
+    "pink",
+    "yellow",
+    "green",
+    "teal",
+    "blue",
+    "navy",
+    "violet",
+    "periwinkle",
+    "grey",
+    "white",
+    "black"
+   ]
+  },
+  {
+   "id": "circlet",
+   "colours": []
+  },
+  {
+   "id": "cyber-hat",
+   "colours": []
+  },
+  {
+   "id": "dino-headband",
+   "colours": []
+  },
+  {
+   "id": "flower-crown",
+   "colours": []
+  },
+  {
+   "id": "forehead-goggles",
+   "colours": []
+  },
+  {
+   "id": "pirate-hat",
+   "colours": []
+  },
+  {
+   "id": "sprout-cap",
+   "colours": []
+  },
+  {
+   "id": "unicorn-headband",
+   "colours": []
+  },
+  {
+   "id": "wizard-hat",
+   "colours": []
+  }
+ ],
+ "faceGear": [
+  "adventure-goggles",
+  "round-glasses",
+  "star-sunglasses"
+ ],
+ "hairHide": [
+  "backwards-cap",
+  "beanie",
+  "cyber-hat",
+  "pirate-hat",
+  "sprout-cap",
+  "wizard-hat"
+ ],
+ "scalpCut": [
+  "afro-puff",
+  "bob",
+  "curly-top-fade",
+  "faux-hawk",
+  "long-wavy",
+  "mini-twists",
+  "mop-top",
+  "pigtails",
+  "ponytail",
+  "shaggy-surfer",
+  "side-swept",
+  "space-buns",
+  "spiky-crop",
+  "spiky-front"
+ ],
+ "palettes": {
+  "hair": {
+   "black": "#36323e",
+   "dark-brown": "#543625",
+   "brown": "#845532",
+   "blonde": "#eec676",
+   "ginger": "#d0662e",
+   "pink": "#fc5cac",
+   "teal": "#20c4ba",
+   "violet": "#9856e8",
+   "orange": "#ff982e",
+   "periwinkle": "#6765d5"
+  },
+  "clothes": {
+   "red": "#e23c46",
+   "pink": "#fa64b0",
+   "yellow": "#fad23c",
+   "green": "#48be5a",
+   "teal": "#20bab0",
+   "blue": "#3c82e6",
+   "navy": "#2c3878",
+   "violet": "#8c54dc",
+   "periwinkle": "#6765d5",
+   "grey": "#9696a2",
+   "white": "#ececf2",
+   "black": "#302e3a"
+  }
+ }
+}

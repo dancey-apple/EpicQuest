@@ -54,7 +54,10 @@ cols = filled.any(0)
 hair_top = np.where(cols, filled.argmax(0), 0)
 cut = base & (yy < hair_top[None, :]) & cols[None, :] & (yy < 380) & ~hair
 cut = ndimage.binary_dilation(cut, iterations=1) & base & ~hair
-Image.fromarray(np.where(cut, 255, 0).astype(np.uint8), "L").save(f"{outdir}/scalp-cut.png")
+# Black with the mask in alpha, so the app can erase it with a dest-out blend.
+mask = np.zeros((*cut.shape, 4), np.uint8)
+mask[..., 3] = np.where(cut, 255, 0)
+Image.fromarray(mask, "RGBA").save(f"{outdir}/scalp-cut.png")
 print(f"scalp-cut: {int(cut.sum())} px")
 
 out = {"front-hair": hair & base, "back-hair": hair & ~base}

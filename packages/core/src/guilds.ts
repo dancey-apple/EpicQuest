@@ -3,6 +3,7 @@ import { guilds, members, sessions, type Db, type Guild, type Member, type User 
 import {
   AVATARS,
   MEMBER_COLORS,
+  avatarSchema,
   createGuildSchema,
   guildSettingsSchema,
   joinGuildSchema,
@@ -185,13 +186,23 @@ export async function updateMemberProfile(
     .update(members)
     .set({
       displayName: input.displayName,
-      avatar: input.avatar,
+      ...(input.avatar ? { avatar: input.avatar } : {}),
       color: input.color,
       // Only admins set age bands, and only young members have one.
       ...(isAdmin(actor) && target.role === "young" && input.ageBand ? { ageBand: input.ageBand } : {}),
     })
     .where(eq(members.id, target.id))
     .returning();
+  return member!;
+}
+
+/** Sets a member's avatar (an emoji or a built hero). Same rules as profile edits. */
+export async function setMemberAvatar(db: Db, actor: Actor, memberId: string, avatar: string): Promise<Member> {
+  const target = await getMember(db, actor, memberId);
+  if (target.id !== actor.member.id && !isAdmin(actor)) throw forbidden();
+  const parsed = avatarSchema.safeParse(avatar);
+  if (!parsed.success) throw invalid("That hero couldn't be saved. Try building it again.");
+  const [member] = await db.update(members).set({ avatar: parsed.data }).where(eq(members.id, target.id)).returning();
   return member!;
 }
 

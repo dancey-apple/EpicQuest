@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getHeroStats, listLedger } from "@epicquest/core";
-import { AVATARS, MEMBER_COLORS, ROLE_LABELS, xpForLevel } from "@epicquest/shared";
+import { MEMBER_COLORS, ROLE_LABELS, xpForLevel } from "@epicquest/shared";
 import { ActionForm, Field, FormError, Input, SubmitButton } from "@/components/forms";
-import { ColorPicker, EmojiPicker } from "@/components/pickers";
+import { ColorPicker } from "@/components/pickers";
 import { ConfirmButton } from "@/components/confirm-button";
 import { Avatar, ButtonLink, buttonClass, Card, GoldChip, ProgressBar, SectionTitle, XpChip } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
 import { shortDateTime } from "@/lib/time";
 import { logoutAction } from "../../(auth)/actions";
-import { changePasswordAction, leaveGuildAction, setMyPinAction, updateMyProfileAction } from "../actions";
+import { changePasswordAction, leaveGuildAction, setMyAvatarAction, setMyPinAction, updateMyProfileAction } from "../actions";
+import { AvatarBuilder } from "@/components/avatar-builder";
 
 export const metadata: Metadata = { title: "Hero" };
 
@@ -60,15 +61,16 @@ export default async function HeroPage() {
       </Card>
 
       <Card>
-        <SectionTitle>Customize your hero</SectionTitle>
+        <SectionTitle>Build your hero</SectionTitle>
+        <AvatarBuilder initial={member.avatar} save={setMyAvatarAction} />
+      </Card>
+
+      <Card>
+        <SectionTitle>Name and color</SectionTitle>
         <ActionForm action={updateMyProfileAction} className="flex flex-col gap-5">
           <Field name="displayName" label="Name">
             <Input name="displayName" defaultValue={member.displayName} maxLength={30} required />
           </Field>
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-bold text-ink-200">Avatar</span>
-            <EmojiPicker name="avatar" options={AVATARS} defaultValue={member.avatar} label="Avatar" />
-          </div>
           <div className="flex flex-col gap-2">
             <span className="text-sm font-bold text-ink-200">Color</span>
             <ColorPicker name="color" options={MEMBER_COLORS} defaultValue={member.color} />

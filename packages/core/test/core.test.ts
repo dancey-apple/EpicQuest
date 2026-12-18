@@ -363,3 +363,17 @@ describe("weekly XP", () => {
     expect(stats.balance.xp).toBe(30);
   });
 });
+
+describe("built avatars", () => {
+  it("saves a valid hero and refuses others' or broken ones", async () => {
+    const { setMemberAvatar } = await import("../src");
+    const { DEFAULT_RECIPE, encodeRecipe } = await import("@epicquest/shared");
+    const fam = await makeGuild(db);
+    const hero = encodeRecipe(DEFAULT_RECIPE);
+    const kidA = fam.actorFor(fam.kidA);
+    expect((await setMemberAvatar(db, kidA, fam.kidA.id, hero)).avatar).toBe(hero);
+    expect((await setMemberAvatar(db, fam.parent, fam.kidB.id, hero)).avatar).toBe(hero);
+    await expect(setMemberAvatar(db, kidA, fam.kidB.id, hero)).rejects.toThrow(/permission/);
+    await expect(setMemberAvatar(db, kidA, fam.kidA.id, "r:broken")).rejects.toThrow(/couldn't be saved/);
+  });
+});

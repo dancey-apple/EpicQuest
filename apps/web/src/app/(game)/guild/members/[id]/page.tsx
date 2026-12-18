@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DomainError, getHeroStats } from "@epicquest/core";
-import { AGE_BAND_LABELS, AGE_BANDS, AVATARS, MEMBER_COLORS, ROLE_LABELS } from "@epicquest/shared";
+import { AGE_BAND_LABELS, AGE_BANDS, MEMBER_COLORS, ROLE_LABELS } from "@epicquest/shared";
 import { ConfirmButton } from "@/components/confirm-button";
 import { ActionForm, Field, FormError, Input, Select, SubmitButton } from "@/components/forms";
-import { ColorPicker, EmojiPicker } from "@/components/pickers";
+import { ColorPicker } from "@/components/pickers";
+import { AvatarBuilder } from "@/components/avatar-builder";
 import { Avatar, buttonClass, Card, GoldChip, PageHeader, SectionTitle, XpChip } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireAdminActor } from "@/server/session";
@@ -12,6 +13,7 @@ import { Flash } from "@/components/flash";
 import {
   adjustBalanceAction,
   removeMemberAction,
+  setMemberAvatarAction,
   setMemberPinAction,
   setRoleAction,
   transferOwnershipAction,
@@ -74,16 +76,17 @@ export default async function MemberPage({
             )}
           </div>
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-bold text-ink-200">Avatar</span>
-            <EmojiPicker name="avatar" options={AVATARS} defaultValue={member.avatar} label="Avatar" />
-          </div>
-          <div className="flex flex-col gap-2">
             <span className="text-sm font-bold text-ink-200">Color</span>
             <ColorPicker name="color" options={MEMBER_COLORS} defaultValue={member.color} />
           </div>
           <FormError />
           <SubmitButton className="self-start">Save profile</SubmitButton>
         </ActionForm>
+      </Card>
+
+      <Card>
+        <SectionTitle>{self ? "Your hero" : `${member.displayName}'s hero`}</SectionTitle>
+        <AvatarBuilder initial={member.avatar} save={setMemberAvatarAction.bind(null, member.id)} />
       </Card>
 
       {young && (

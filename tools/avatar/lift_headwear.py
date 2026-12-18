@@ -87,5 +87,8 @@ if kind == "hat":
     bottom[right + 1:] = right_y
     bottom = ndimage.uniform_filter1d(bottom, 9)
     hide = item | (yy < bottom[None, :] - 6)
-    Image.fromarray(np.where(hide, 255, 0).astype(np.uint8), "L").save(f"{outdir}/hair-hide.png")
+    # Black with the mask in alpha, so the app can erase it with a dest-out blend.
+    mask = np.zeros((*hide.shape, 4), np.uint8)
+    mask[..., 3] = np.where(hide, 255, 0)
+    Image.fromarray(mask, "RGBA").save(f"{outdir}/hair-hide.png")
     print(f"hair-hide: {int(hide.sum())} px")

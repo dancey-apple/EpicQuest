@@ -11,6 +11,7 @@ import {
   DomainError,
   leaveGuild,
   purchaseReward,
+  setMemberAvatar,
   resolveRedemption,
   setMemberPin,
   unclaimQuest,
@@ -86,7 +87,7 @@ export async function updateMyProfileAction(_: FormState, form: FormData): Promi
     () =>
       updateMemberProfile(getDb(), actor, actor.member.id, {
         displayName: str(form, "displayName"),
-        avatar: str(form, "avatar"),
+        avatar: str(form, "avatar") || undefined,
         color: str(form, "color"),
         ageBand: (actor.member.ageBand as AgeBand | null) ?? null,
       }),
@@ -129,4 +130,11 @@ export async function leaveGuildAction(): Promise<void> {
   await leaveGuild(getDb(), actor);
   refresh();
   redirect("/guilds?left=1");
+}
+
+export async function setMyAvatarAction(avatar: string): Promise<ActionResult<unknown>> {
+  const actor = await requireActor();
+  const result = await attempt(() => setMemberAvatar(getDb(), actor, actor.member.id, avatar));
+  refresh();
+  return result;
 }

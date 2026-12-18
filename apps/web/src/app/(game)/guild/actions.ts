@@ -14,6 +14,7 @@ import {
   regenerateInviteCode,
   resolveRedemption,
   reviewQuest,
+  setMemberAvatar,
   setMemberPin,
   setMemberRole,
   transferOwnership,
@@ -165,7 +166,7 @@ export async function updateMemberAction(id: string, _: FormState, form: FormDat
     () =>
       updateMemberProfile(getDb(), actor, id, {
         displayName: str(form, "displayName"),
-        avatar: str(form, "avatar"),
+        avatar: str(form, "avatar") || undefined,
         color: str(form, "color"),
         ageBand: (str(form, "ageBand") || null) as AgeBand | null,
       }),
@@ -247,4 +248,11 @@ export async function deleteGuildAction(_: FormState, form: FormData): Promise<F
   if (!result.ok) return result;
   refresh();
   redirect("/guilds?deleted=1");
+}
+
+export async function setMemberAvatarAction(id: string, avatar: string): Promise<ActionResult<unknown>> {
+  const actor = await requireActor();
+  const result = await attempt(() => setMemberAvatar(getDb(), actor, id, avatar));
+  refresh();
+  return result;
 }

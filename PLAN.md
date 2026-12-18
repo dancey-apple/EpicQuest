@@ -159,5 +159,5 @@ Generated, not emoji, in two stages that share one data model.
 ### Open items
 - Drop the unused `quest_proofs` table and `quest_templates.require_photo` column (photo proof was removed) in a later migration, once no deployed version uses them.
 - License choice (open-core split).
-- Replace emoji avatars with generated ones (see "Avatars" under UI direction).
+- ✅ Hero builder for the little-kid frame (skin, eyes, brows, mouth, 14 hairstyles in 10 colours, 9 outfit styles, 11 headwear, 3 face gear). Still to do: doodle companions, the older-kid/teen/adult frame, and making new kids start with a built hero.
 - Original art for the avatar layers; verify commercial rights to the Norse font and the existing images before shipping them in anything sold.

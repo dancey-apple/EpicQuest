@@ -8,6 +8,7 @@ import {
   TIMES_OF_DAY,
 } from "./constants";
 import { isDateString, isValidTimeZone } from "./dates";
+import { decodeRecipe, isAvatarRecipe } from "./avatar";
 
 const trimmed = (min: number, max: number, label: string) =>
   z
@@ -26,6 +27,13 @@ const optionalText = (max: number) =>
 
 const dateString = z.string().refine(isDateString, "Use a valid date");
 const timeZone = z.string().refine(isValidTimeZone, "Unknown time zone");
+
+/** An emoji, or a built hero recipe ("r:…") that matches the current parts. */
+export const avatarSchema = z
+  .string()
+  .min(1)
+  .max(200)
+  .refine((v) => (isAvatarRecipe(v) ? decodeRecipe(v) !== null : v.length <= 16), "That avatar isn't valid");
 
 export const pinSchema = z.string().regex(/^\d{4,6}$/, "PIN must be 4 to 6 digits");
 
@@ -80,7 +88,7 @@ export type GuildSettingsInput = z.infer<typeof guildSettingsSchema>;
 
 export const youngMemberSchema = z.object({
   displayName: trimmed(1, 30, "Name"),
-  avatar: z.string().min(1).max(16),
+  avatar: avatarSchema,
   color: z.string().regex(/^#[0-9a-f]{6}$/i),
   ageBand: z.enum(AGE_BANDS),
   pin: pinSchema.optional(),
@@ -89,7 +97,7 @@ export type YoungMemberInput = z.infer<typeof youngMemberSchema>;
 
 export const memberProfileSchema = z.object({
   displayName: trimmed(1, 30, "Name"),
-  avatar: z.string().min(1).max(16),
+  avatar: avatarSchema.optional(), // changed separately by the hero builder
   color: z.string().regex(/^#[0-9a-f]{6}$/i),
   ageBand: z.enum(AGE_BANDS).nullable(),
 });

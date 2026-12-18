@@ -13,6 +13,7 @@ Scripts that turn drawings from an image model into parts that stack in the buil
 | `lift_outfit.py placed.png master-base.png outdir/` | Lifts the clothes off a face (everything that isn't skin or the head, so collars and manes beside the head are kept) into `outfit.png`, extended a few rows so no skin shows under them. |
 | `recolour.py part.png outdir/ name [hair\|clothes]` | Recolours the periwinkle in one layer into a colour set (12 clothing colours, or the 10 hair colours). |
 | `lift_headwear.py placed.png bald-face-placed.png outdir/ [hat\|band\|eyes]` | Lifts a hat, headband or face gear by comparing with the bald face it was drawn on (any colour works). For hats it also writes `hair-hide.png`: the hair to hide while the hat is worn (everything above the brim). For face gear the painted lenses become an even see-through tint, so each kid's own eyes show through. |
+| `build_manifest.py` | Lists every part in `art/avatar/little` into `packages/shared/src/avatar-parts.json`, which the builder and the avatar picture route read. **Run it after adding art.** |
 | `make_skin_tones.py base.png outdir/` | Makes `round-tone1.png` … `round-tone6.png`. It recolours only the skin and keeps the ink, the rim lights and the halftone. |
 
 Approved art lives in `art/avatar/<frame>/<layer>/` as lossless WebP (the tools write PNG; convert when copying in). Image-model originals are kept in `art/avatar/source/` as high-quality WebP, for reference only.
@@ -54,3 +55,7 @@ python recolour.py out/outfit.png colours/ <name> clothes   # periwinkle starter
 ```
 
 Convert to lossless WebP in `art/avatar/little/outfit/`.
+
+## How the app uses the art
+
+A built hero is stored in the member's `avatar` field as a recipe string (`r:` plus the chosen parts), defined in `packages/shared/src/avatar.ts`. `/api/avatar/<recipe>` stacks the layers with sharp (erasing the `scalp-cut` and `hair-hide` masks, which are black with the mask in alpha) and returns one WebP; the URL never changes for a recipe, so it's cached forever. The builder is `apps/web/src/components/avatar-builder.tsx`, on the Hero page and on each member's page.
