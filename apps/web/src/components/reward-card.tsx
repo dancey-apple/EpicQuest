@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { purchaseAction } from "@/app/(game)/actions";
 import { celebrate } from "./celebrate";
 import { Button, cx } from "./ui";
+import { Glyph } from "./glyph";
 
 export interface RewardCardData {
   id: string;
@@ -38,7 +39,7 @@ export function RewardCard({ reward, gold }: { reward: RewardCardData; gold: num
     <article className={cx("flex flex-col rounded-2xl bg-ink-900/85 p-4 ring-1 ring-ink-700", soldOut && "opacity-60")}>
       <div className="flex items-start gap-3">
         <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-arcane-600/30 to-glow/20 text-4xl ring-1 ring-arcane-500/30">
-          {reward.icon}
+          <Glyph icon={reward.icon} className="size-[88%]! align-middle" />
         </span>
         <div className="min-w-0">
           <h3 className="text-lg font-extrabold leading-tight">{reward.title}</h3>

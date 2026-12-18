@@ -4,6 +4,7 @@ import type { QuestView } from "@epicquest/core";
 import { SpeakButton } from "./speak-button";
 import { useQuestActions } from "./use-quest-actions";
 import { Avatar, Badge, cx } from "./ui";
+import { Glyph } from "./glyph";
 
 /**
  * A compact quest line: picture, name, reward and a big check button. Many
@@ -44,7 +45,7 @@ export function QuestRow({
             done && "opacity-60 grayscale-[50%]",
           )}
         >
-          {quest.icon}
+          <Glyph icon={quest.icon} className="size-[88%]! align-middle" />
         </span>
         {readAloud && (
           <SpeakButton

@@ -10,6 +10,7 @@ import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
 import { bannerForDay } from "@/lib/banners";
 import { greeting, longDate } from "@/lib/time";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Today" };
 
@@ -130,7 +131,7 @@ export default async function TodayPage() {
               return (
                 <div key={time}>
                   <h3 className="flex items-center gap-2 bg-ink-950/50 px-4 py-1.5 text-sm font-extrabold text-ink-300">
-                    <span aria-hidden>{TIME_OF_DAY_ICONS[time]}</span> {TIME_OF_DAY_LABELS[time]}
+                    <span aria-hidden><Glyph icon={TIME_OF_DAY_ICONS[time]} /></span> {TIME_OF_DAY_LABELS[time]}
                   </h3>
                   {big ? (
                     <div className="flex flex-col gap-3 p-2 sm:p-3">
@@ -180,7 +181,7 @@ function Stat({ icon, value, label }: { icon: string; value: number; label: stri
     // The label comes first for screen readers (dt before dd); the number shows on top.
     <div className="flex flex-col-reverse items-center rounded-2xl bg-ink-900/85 px-2 py-3 text-center ring-1 ring-ink-700">
       <dt className="mt-0.5 text-xs font-bold text-ink-300 sm:text-sm">
-        <span aria-hidden>{icon}</span> {label}
+        <span aria-hidden><Glyph icon={icon} /></span> {label}
       </dt>
       <dd className="text-2xl font-black tabular-nums sm:text-3xl">{value}</dd>
     </div>

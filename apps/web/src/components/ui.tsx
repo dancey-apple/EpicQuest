@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { Glyph } from "./glyph";
 
 export function cx(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
@@ -185,7 +186,7 @@ export function ProgressBar({
 export function EmptyState({ icon, title, children }: { icon: string; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-ink-700 px-6 py-10 text-center">
-      <span aria-hidden className="animate-float text-5xl">{icon}</span>
+      <span aria-hidden className="animate-float text-5xl"><Glyph icon={icon} /></span>
       <p className="text-lg font-extrabold text-ink-100">{title}</p>
       {children && <div className="max-w-md text-ink-300">{children}</div>}
     </div>

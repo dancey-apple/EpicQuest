@@ -15,6 +15,7 @@ import type { QuestPreset } from "@/lib/presets";
 import { ActionForm, Field, FieldSet, FormError, Input, Select, SubmitButton, Textarea } from "./forms";
 import { EmojiPicker, MemberPicker, type PickableMember } from "./pickers";
 import { Card } from "./ui";
+import { Glyph } from "./glyph";
 
 const SCHEDULE_OPTIONS = [
   { value: "daily", label: "Every day" },
@@ -113,7 +114,7 @@ export function QuestForm({
             {TIMES_OF_DAY.map((time) => (
               <label key={time} className={chip}>
                 <input type="radio" name="timeOfDay" value={time} defaultChecked={(t?.timeOfDay ?? preset?.timeOfDay ?? "anytime") === time} className="sr-only" />
-                <span aria-hidden>{TIME_OF_DAY_ICONS[time]}</span> {TIME_OF_DAY_LABELS[time]}
+                <span aria-hidden><Glyph icon={TIME_OF_DAY_ICONS[time]} /></span> {TIME_OF_DAY_LABELS[time]}
               </label>
             ))}
           </div>

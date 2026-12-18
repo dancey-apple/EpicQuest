@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Glyph } from "./glyph";
 import { avatarSrc, cx } from "./ui";
 
 /** A nav icon: an emoji, or a built hero shown as a small round picture. */
 function Icon({ icon }: { icon: string }) {
-  if (!icon.startsWith("r:")) return <>{icon}</>;
+  if (!icon.startsWith("r:")) return <Glyph icon={icon} />;
   // eslint-disable-next-line @next/next/no-img-element -- generated per recipe
   return <img src={avatarSrc(icon, 32)} alt="" className="inline-block size-[1.15em] rounded-full bg-ink-800 object-cover align-middle" />;
 }
