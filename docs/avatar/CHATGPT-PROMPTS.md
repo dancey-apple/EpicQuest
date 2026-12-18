@@ -226,6 +226,83 @@ Companions stand on their own, so a sheet works here.
 
 > Draw a SHEET of 8 doodle companions in a 4 × 2 grid with plenty of space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet, yellow), facing the viewer. Line art only, with a soft glow along the lines. No text or labels. Transparent background.
 
+## Teen avatars (start a fresh ChatGPT chat)
+
+The same steps as the little kid, with an older character. Start a **new** chat so the little-kid look doesn't carry over.
+
+**T1: style** (attach style-refs 01, 02, 04, 05, 08 and 09):
+
+> I'm making avatar art for EpicQuest, a chore and quest app for kids and teens. Users build their own hero from stacked parts. You'll draw the parts; I'll handle placement, layering and recolouring, so you never need to draw templates, guides, previews or labels.
+>
+> Attached are style references. Every part you draw must match their look:
+> - screen-print / risograph comic style: bold black ink outlines, flat colour shapes, halftone dot shading, no soft airbrushed gradients
+> - a limited neon palette: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents, used as flat spot colours
+> - light from the upper left; flat halftone shadows; a thin magenta rim light on the left edge and a thin cyan rim light on the right edge
+> - a fantasy-adventure world crossed with cyberpunk, where the magic is children's drawings come to life: glowing neon doodles of animals and dinosaurs
+>
+> This set of heroes are TEENS, about 14 years old: a head smaller in proportion than a child's, eyes around the middle of the head, a gently defined jaw and chin, a longer neck and broad shoulders. Cool, confident and friendly: adventurous, not edgy. No skulls, no weapons, no rude gestures, nothing revealing, no sneers.
+>
+> Technical rules for everything you make: transparent background (PNG) with nothing behind the art; front view, facing the viewer; never add text, labels, guide lines or frames.
+>
+> Reply with a short summary of the style in your own words. Don't draw anything yet.
+
+**T2: base** (attach style-refs 05 and 08, and the little-kid base `art/avatar/little/base/round-tone3.webp` for the exact skin, ink and lighting):
+
+> Draw the BASE for a teen hero: head, ears, nose, neck and shoulders as one piece, in medium-tan skin matching the attached little-kid base exactly (same skin colour, ink weight, halftone and rim lights), but with teen proportions. Front view, centred. Framing: the top of the head is a little below the top edge, the head takes up roughly the top 45% of the image, then a longer neck, then broad shoulders and the upper chest running off the bottom edge.
+>
+> Bald, and NO eyes, NO eyebrows, NO mouth: the face is smooth skin with just the nose, because eyes, brows and mouths are separate parts. The eyes will go around the middle of the head, so put the nose about two-thirds of the way down the head, leaving room for a mouth above the chin. Gently defined jaw and chin, soft cheeks, no harsh cheekbones, no collarbones drawn in strong lines.
+>
+> Transparent background. Square image.
+
+Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and redraws the template from it.
+
+**T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
+
+> Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Draw the features the way the faces in the references are drawn: bold black ink, part of the face, not stickers. Slightly almond-shaped eyes, sized for a teen (smaller than a little kid's), with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Eyebrows as bold ink strokes. A simple mouth. No outline around the eyes, no glow, no glossy anime shine, no eyelash flicks. Keep the head bald. Transparent background, square image.
+
+Then, one at a time on a fresh copy of the base: **big laugh** (violet irises), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal).
+
+**T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
+
+## Doodle icons (one chat; attach style-refs 01, 07 and 09)
+
+Every emoji in the app gets a kid-drawn neon doodle instead: 7 sheets of 12, in a fixed order so Claude can match each icon to the emoji it replaces. Send the **first message** with the first list, then the others one at a time.
+
+**First message** (if you can, also attach a photo of a real drawing by your kid; nothing helps more):
+
+> Draw a SHEET of 12 small drawings in a 4 × 3 grid: 4 across, 3 rows, in exactly the order listed (left to right, top row first).
+>
+> Each one must look like it was really drawn by a 5-year-old with a glowing neon marker or crayon, NOT like a designed icon:
+> - shaky, wobbly lines of uneven thickness, drawn in one go; lines overshoot, don't quite meet, and have small gaps
+> - lopsided and NOT symmetrical: one side bigger than the other, things tilted, a bit squashed or stretched
+> - wrong proportions and flat, childish perspective (a bed seen from the side and the top at once, a dog with a huge head)
+> - simple shapes, few details; any fill is a quick scribble that goes outside the lines
+> - no straight edges, no perfect circles, no neat curves, no clean geometry, no polished or vector look
+>
+> Then make the marker lines glow like neon: one bright neon colour per drawing, taking turns through pink, cyan, green, orange, violet and yellow, with a soft glow along the lines.
+>
+> Keep every drawing about the same size, centred in its own cell, with plenty of empty space around it; drawings must not touch or overlap. No text, numbers or labels. Transparent background.
+>
+> Sheet 1: **1** an unmade bed, **2** a broom, **3** a laundry basket, **4** a plate with a fork, **5** a trash can, **6** a puppy face, **7** a cat face, **8** a plant in a pot, **9** a smiling tooth, **10** a bathtub with bubbles, **11** a stack of books, **12** a pencil.
+
+**Then, one at a time** ("Same style and rules, just as messy and lopsided, next sheet:"):
+
+> Sheet 2: **1** piano keys, **2** a soccer ball, **3** a bicycle, **4** a teddy bear, **5** a T-shirt, **6** a sandwich, **7** a car, **8** a little sprout, **9** a flexing arm, **10** a person sitting cross-legged meditating, **11** a laptop, **12** a phone.
+
+> Sheet 3: **1** a pill capsule, **2** a shopping cart, **3** a sponge with bubbles, **4** a toothbrush, **5** a backpack, **6** a star, **7** a gift box with a bow, **8** an ice cream cone, **9** a pizza slice, **10** a game controller, **11** a TV, **12** a movie clapperboard.
+
+> Sheet 4: **1** a cupcake, **2** a playground slide, **3** a crescent moon, **4** a paint palette with a brush, **5** an open book, **6** a swimmer in waves, **7** a ticket, **8** a puzzle piece, **9** a popcorn box, **10** a crown, **11** a unicorn head, **12** a friendly dragon.
+
+> Sheet 5: **1** a diamond gem, **2** a trophy, **3** a sun rising over a hill, **4** a sun, **5** an hourglass, **6** a sword, **7** a rolled scroll, **8** a castle, **9** a wizard hat, **10** sparkles, **11** a shield, **12** a gear.
+
+> Sheet 6: **1** two crossed swords, **2** a gold coin, **3** a flame, **4** a lightning bolt, **5** a target with an arrow in the middle, **6** a dice, **7** a speaker with sound waves, **8** a big check mark, **9** a party popper with confetti, **10** a speech bubble, **11** a treasure map, **12** a smiling wizard face.
+
+> Sheet 7: **1** a pair of eyes, **2** smiling lips, **3** a pair of eyebrows, **4** a comb and scissors, **5** a jacket, **6** a top hat, **7** a pair of glasses, **8** a trophy cup with a star, **9** a heart, **10** a magic wand, **11** a rocket, **12** a rainbow.
+
+Send Claude each sheet as it comes. Claude cuts the icons apart, cleans the edges and swaps them in for the emoji.
+
+If a sheet comes back too neat: "Start over from scratch. Much messier, like a real 5-year-old drew it: shaky uneven lines that don't meet, lopsided, not symmetrical, scribbled fill outside the lines."
+
 ## If something goes wrong
 
 - **A grey-and-white checkerboard behind the art:** that's fine. ChatGPT often paints a fake "transparent" checkerboard into the image. As long as the art has a solid black outline, Claude removes it.

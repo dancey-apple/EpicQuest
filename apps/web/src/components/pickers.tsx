@@ -1,4 +1,5 @@
 import { cx, Avatar } from "./ui";
+import { Glyph } from "./glyph";
 
 /** A grid of emoji radio buttons. Works without JavaScript. */
 export function EmojiPicker({
@@ -21,7 +22,7 @@ export function EmojiPicker({
           className="grid size-12 cursor-pointer place-items-center rounded-xl bg-ink-800 text-2xl ring-1 ring-ink-700 transition hover:bg-ink-700 has-checked:bg-arcane-500/30 has-checked:ring-2 has-checked:ring-arcane-400 has-focus-visible:outline-3 has-focus-visible:outline-arcane-400"
         >
           <input type="radio" name={name} value={emoji} defaultChecked={emoji === selected} className="sr-only" />
-          {emoji}
+          <Glyph icon={emoji} className="size-[88%]! align-middle" />
         </label>
       ))}
     </div>

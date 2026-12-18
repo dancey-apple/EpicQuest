@@ -9,7 +9,8 @@ Each age group has its own frame: its own proportions, template and measurements
 | Frame | For | Template | Measurements |
 |---|---|---|---|
 | `little` | Little players, 4–6 (being built first) | [`template-little.png`](template-little.png) | [LITTLE-KID-SPEC.md](LITTLE-KID-SPEC.md) |
-| `standard` | Older kids, teens and adults (to revisit later) | [`template.png`](template.png) | the numbers on this page |
+| `teen` | Teens (12+), and grown-ups for now (being built next) | [`template-teen.png`](template-teen.png) | [TEEN-SPEC.md](TEEN-SPEC.md) |
+| `standard` | The first experiments; superseded by `teen` | [`template.png`](template.png) | the numbers on this page |
 
 Everything else on this page (style, layers, transparency, naming, checks) applies to every frame. Files go in a folder per frame, for example `little/eyes/bright-01.png`.
 

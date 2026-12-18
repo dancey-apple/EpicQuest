@@ -5,6 +5,7 @@ import { Flash } from "@/components/flash";
 import { Badge, ButtonLink, EmptyState, GoldChip, PageHeader } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireAdminActor } from "@/server/session";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Reward shop" };
 
@@ -28,7 +29,7 @@ export default async function RewardsAdminPage({ searchParams }: { searchParams:
           {rewards.map((r) => (
             <li key={r.id}>
               <Link href={`/guild/rewards/${r.id}`} className="flex items-center gap-4 rounded-2xl bg-ink-900/85 p-4 ring-1 ring-ink-700 transition hover:ring-2 hover:ring-arcane-400">
-                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink-800 text-3xl">{r.icon}</span>
+                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink-800 text-3xl"><Glyph icon={r.icon} className="size-[88%]! align-middle" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="truncate text-lg font-extrabold">{r.title}</h3>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">

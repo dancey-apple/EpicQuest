@@ -6,6 +6,7 @@ import { GUILD_TYPE_LABELS } from "@epicquest/shared";
 import { PageHeader } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Guild" };
 
@@ -55,7 +56,7 @@ export default async function GuildHubPage() {
               href={t.href}
               className={`flex items-center gap-4 rounded-2xl bg-ink-900/80 p-5 ring-1 transition hover:ring-2 hover:ring-arcane-400 ${t.highlight ? "ring-gold-400/60" : "ring-ink-700"}`}
             >
-              <span aria-hidden className="text-4xl">{t.icon}</span>
+              <span aria-hidden className="text-4xl"><Glyph icon={t.icon} /></span>
               <span>
                 <span className="block text-lg font-extrabold">{t.title}</span>
                 <span className={t.highlight ? "font-bold text-gold-300" : "text-ink-300"}>{t.body}</span>

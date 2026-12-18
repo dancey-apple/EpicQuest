@@ -156,6 +156,12 @@ Generated, not emoji, in two stages that share one data model.
 - Leaving a guild, handing it to another grown-up, deleting a guild, and deleting an account with its data.
 - CI on GitHub Actions: tests, typecheck, lint and build.
 
+### Avatar roadmap
+- ✅ Little-kid frame (4–11) and the hero builder.
+- **Teen frame (12+, and grown-ups for now):** in progress. See `docs/avatar/TEEN-SPEC.md`. The builder needs to know each member's frame: recipes gain a frame field, and the age band picks the frame.
+- **Bodies and poses, for the banner and companions.** Full-body heroes in a few poses (standing, hero pose, waving, casting a doodle spell), with the companion beside them. Each pose needs its own body and outfit layers; the head layers can be reused by placing the bust at a fixed point on each pose. Start with one pose per frame, and only the outfits most kids pick, to keep the art count manageable. The bust stays for small icons.
+- **Doodle icons:** replace the emoji around the app (nav, stats, quest and reward pictures) with kid-drawn neon line icons, drawn as sheets (prompts in `docs/avatar/CHATGPT-PROMPTS.md`). The 30 quest and 20 reward icons need a sheet each, plus one for the app's own icons.
+
 ### Open items
 - Drop the unused `quest_proofs` table and `quest_templates.require_photo` column (photo proof was removed) in a later migration, once no deployed version uses them.
 - License choice (open-core split).

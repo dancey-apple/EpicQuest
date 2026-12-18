@@ -7,6 +7,7 @@ import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
 import { shortDateTime } from "@/lib/time";
 import { RequestControls, ReviewControls } from "./review-controls";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Approvals" };
 
@@ -35,7 +36,7 @@ export default async function ApprovalsPage() {
               <ul className="flex flex-col gap-3">
                 {queue.map((q) => (
                   <li key={q.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-ink-900/85 p-4 ring-1 ring-gold-400/40">
-                    <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-ink-800 text-3xl">{q.icon}</span>
+                    <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-ink-800 text-3xl"><Glyph icon={q.icon} className="size-[88%]! align-middle" /></span>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-lg font-extrabold">{q.title}</h3>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-300">
@@ -66,7 +67,7 @@ export default async function ApprovalsPage() {
               <ul className="flex flex-col gap-3">
                 {requests.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-ink-900/85 p-4 ring-1 ring-ink-700">
-                    <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-ink-800 text-3xl">{r.icon}</span>
+                    <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-ink-800 text-3xl"><Glyph icon={r.icon} className="size-[88%]! align-middle" /></span>
                     <div className="min-w-0 flex-1">
                       <h3 className="text-lg font-extrabold">{r.title}</h3>
                       <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-ink-300">

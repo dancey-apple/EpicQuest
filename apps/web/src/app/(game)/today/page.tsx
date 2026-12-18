@@ -10,6 +10,7 @@ import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
 import { bannerForDay } from "@/lib/banners";
 import { greeting, longDate } from "@/lib/time";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Today" };
 
@@ -50,17 +51,17 @@ export default async function TodayPage() {
         chip={
           <>
             <BannerChip>
-              <span aria-hidden>⭐</span> Level {progress.level} {stats.title}
+              <span aria-hidden><Glyph icon="⭐" /></span> Level {progress.level} {stats.title}
             </BannerChip>
             {mine.length > 0 && (
               <BannerChip>
                 {allDone ? (
                   <>
-                    <span aria-hidden>🏆</span> Day complete
+                    <span aria-hidden><Glyph icon="🏆" /></span> Day complete
                   </>
                 ) : (
                   <>
-                    <span aria-hidden>🗡️</span> {left} {left === 1 ? "quest" : "quests"} left
+                    <span aria-hidden><Glyph icon="🗡️" /></span> {left} {left === 1 ? "quest" : "quests"} left
                   </>
                 )}
               </BannerChip>
@@ -102,7 +103,7 @@ export default async function TodayPage() {
           href="/guild/approvals"
           className="flex items-center gap-3 rounded-2xl bg-gold-400/10 p-4 font-bold text-gold-300 ring-1 ring-gold-400/40 transition hover:bg-gold-400/20"
         >
-          <span aria-hidden className="text-2xl">⏳</span>
+          <span aria-hidden className="text-2xl"><Glyph icon="⏳" /></span>
           {reviews} {reviews === 1 ? "quest is" : "quests are"} waiting for your approval
           <span aria-hidden className="ml-auto">→</span>
         </Link>
@@ -130,7 +131,7 @@ export default async function TodayPage() {
               return (
                 <div key={time}>
                   <h3 className="flex items-center gap-2 bg-ink-950/50 px-4 py-1.5 text-sm font-extrabold text-ink-300">
-                    <span aria-hidden>{TIME_OF_DAY_ICONS[time]}</span> {TIME_OF_DAY_LABELS[time]}
+                    <span aria-hidden><Glyph icon={TIME_OF_DAY_ICONS[time]} /></span> {TIME_OF_DAY_LABELS[time]}
                   </h3>
                   {big ? (
                     <div className="flex flex-col gap-3 p-2 sm:p-3">
@@ -180,7 +181,7 @@ function Stat({ icon, value, label }: { icon: string; value: number; label: stri
     // The label comes first for screen readers (dt before dd); the number shows on top.
     <div className="flex flex-col-reverse items-center rounded-2xl bg-ink-900/85 px-2 py-3 text-center ring-1 ring-ink-700">
       <dt className="mt-0.5 text-xs font-bold text-ink-300 sm:text-sm">
-        <span aria-hidden>{icon}</span> {label}
+        <span aria-hidden><Glyph icon={icon} /></span> {label}
       </dt>
       <dd className="text-2xl font-black tabular-nums sm:text-3xl">{value}</dd>
     </div>
@@ -231,7 +232,7 @@ function DayCard({ finished, total }: { finished: number; total: number }) {
         done ? "animate-pop bg-success-500/10 ring-success-500/50" : "bg-arcane-500/10 ring-arcane-400/40",
       )}
     >
-      <span aria-hidden className="text-4xl">{done ? "🏆" : "🎯"}</span>
+      <span aria-hidden className="text-4xl"><Glyph icon={done ? "🏆" : "🎯"} /></span>
       <div className="min-w-0 flex-1">
         <p className={cx("font-extrabold", done ? "text-success-400" : "text-arcane-200")}>
           {done ? "Day complete!" : "Finish the day"}

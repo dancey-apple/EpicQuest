@@ -4,6 +4,7 @@ import type { QuestView } from "@epicquest/core";
 import { SpeakButton } from "./speak-button";
 import { useQuestActions } from "./use-quest-actions";
 import { Avatar, Badge, Button, cx, GoldChip, XpChip } from "./ui";
+import { Glyph } from "./glyph";
 
 export interface QuestCardProps {
   quest: QuestView;
@@ -43,7 +44,7 @@ export function QuestCard({ quest, viewerId, viewerIsAdmin, big = false, readAlo
             done && "grayscale-[40%]",
           )}
         >
-          {done ? "✅" : quest.icon}
+          <Glyph icon={done ? "✅" : quest.icon} className="size-[88%]! align-middle" />
         </span>
         {readAloud && (
           <SpeakButton

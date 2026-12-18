@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui";
 import { requireAdminActor } from "@/server/session";
 import { REWARD_PRESETS } from "@/lib/presets";
 import { createRewardAction } from "../../actions";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "New reward" };
 
@@ -26,7 +27,7 @@ export default async function NewRewardPage({ searchParams }: { searchParams: Pr
               p.key === key ? "bg-arcane-500/25 ring-arcane-400" : "bg-ink-800 ring-ink-700 hover:bg-ink-700"
             }`}
           >
-            <span aria-hidden>{p.icon}</span>
+            <span aria-hidden><Glyph icon={p.icon} /></span>
             {p.title}
           </Link>
         ))}

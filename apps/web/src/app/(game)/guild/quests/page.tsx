@@ -6,6 +6,7 @@ import { Avatar, ButtonLink, EmptyState, GoldChip, PageHeader, XpChip } from "@/
 import { getDb } from "@/server/db";
 import { requireAdminActor } from "@/server/session";
 import { Flash } from "@/components/flash";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Quests" };
 
@@ -32,11 +33,11 @@ export default async function QuestsPage({ searchParams }: { searchParams: Promi
           {templates.map((t) => (
             <li key={t.id}>
               <Link href={`/guild/quests/${t.id}`} className="flex items-center gap-4 rounded-2xl bg-ink-900/85 p-4 ring-1 ring-ink-700 transition hover:ring-2 hover:ring-arcane-400">
-                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink-800 text-3xl">{t.icon}</span>
+                <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink-800 text-3xl"><Glyph icon={t.icon} className="size-[88%]! align-middle" /></span>
                 <div className="min-w-0 flex-1">
                   <h3 className="truncate text-lg font-extrabold">{t.title}</h3>
                   <p className="text-sm text-ink-300">
-                    {TIME_OF_DAY_ICONS[t.timeOfDay]} {describeSchedule(templateSchedule(t))} · {ASSIGNMENT_MODE_LABELS[t.assignmentMode]}
+                    <Glyph icon={TIME_OF_DAY_ICONS[t.timeOfDay]} /> {describeSchedule(templateSchedule(t))} · {ASSIGNMENT_MODE_LABELS[t.assignmentMode]}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                     <XpChip value={t.xp} />

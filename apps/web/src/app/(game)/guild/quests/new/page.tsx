@@ -7,6 +7,7 @@ import { getDb } from "@/server/db";
 import { requireAdminActor } from "@/server/session";
 import { QUEST_PRESETS } from "@/lib/presets";
 import { createQuestAction } from "../../actions";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "New quest" };
 
@@ -35,7 +36,7 @@ export default async function NewQuestPage({ searchParams }: { searchParams: Pro
                 p.key === presetKey ? "bg-arcane-500/25 ring-arcane-400" : "bg-ink-800 ring-ink-700 hover:bg-ink-700"
               }`}
             >
-              <span aria-hidden>{p.icon}</span>
+              <span aria-hidden><Glyph icon={p.icon} /></span>
               {p.title}
             </Link>
           ))}

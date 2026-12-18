@@ -8,6 +8,7 @@ import { getDb } from "@/server/db";
 import { requireActor } from "@/server/session";
 import { shortDateTime } from "@/lib/time";
 import { cashOutAction } from "../actions";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Shop" };
 
@@ -88,7 +89,7 @@ export default async function ShopPage() {
           <ul className="flex flex-col divide-y divide-ink-800 rounded-2xl bg-ink-900/70 ring-1 ring-ink-700">
             {requests.map((r) => (
               <li key={r.id} className="flex items-center gap-3 px-4 py-3">
-                <span aria-hidden className="text-2xl">{r.icon}</span>
+                <span aria-hidden className="text-2xl"><Glyph icon={r.icon} /></span>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-bold">{r.title}</div>
                   <div className="text-xs text-ink-400">

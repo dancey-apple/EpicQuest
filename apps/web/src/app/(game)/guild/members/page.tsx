@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getGuildBalances, listMembers } from "@epicquest/core";
-import { AGE_BAND_LABELS, AGE_BANDS, AVATARS, levelProgress, MEMBER_COLORS, ROLE_LABELS } from "@epicquest/shared";
+import { AGE_BAND_LABELS, AGE_BANDS, levelProgress, MEMBER_COLORS, ROLE_LABELS } from "@epicquest/shared";
 import { Flash } from "@/components/flash";
 import { ActionForm, Field, FormError, Input, Select, SubmitButton } from "@/components/forms";
-import { ColorPicker, EmojiPicker } from "@/components/pickers";
+import { ColorPicker } from "@/components/pickers";
+import { RandomHeroPicker } from "@/components/random-hero";
 import { Avatar, buttonClass, ButtonLink, Card, GoldChip, PageHeader, SectionTitle } from "@/components/ui";
 import { getDb } from "@/server/db";
 import { requireAdminActor } from "@/server/session";
@@ -80,8 +81,8 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
                 </Field>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-ink-200">Avatar</span>
-                <EmojiPicker name="avatar" options={AVATARS} defaultValue={AVATARS[4]} label="Avatar" />
+                <span className="text-sm font-bold text-ink-200">Starting hero</span>
+                <RandomHeroPicker />
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-bold text-ink-200">Color</span>
