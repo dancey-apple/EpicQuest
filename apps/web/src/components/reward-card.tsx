@@ -49,7 +49,7 @@ export function RewardCard({ reward, gold }: { reward: RewardCardData; gold: num
       </div>
       <div className="mt-4 flex items-center justify-between gap-2">
         <span className="text-xl font-extrabold text-gold-300">
-          <span aria-hidden>🪙</span> {reward.cost}
+          <span aria-hidden><Glyph icon="🪙" /></span> {reward.cost}
           <span className="sr-only"> gold</span>
         </span>
         {soldOut ? (

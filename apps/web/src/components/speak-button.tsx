@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cx } from "./ui";
+import { Glyph } from "./glyph";
 
 /** Picks a voice in the page's language, preferring ones that sound natural. */
 function pickVoice(): SpeechSynthesisVoice | undefined {
@@ -50,7 +51,7 @@ export function SpeakButton({ text, className, size = "md" }: { text: string; cl
         className,
       )}
     >
-      <span aria-hidden>🔊</span>
+      <span aria-hidden><Glyph icon="🔊" /></span>
     </button>
   );
 }

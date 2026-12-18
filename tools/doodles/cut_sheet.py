@@ -56,6 +56,22 @@ for k, name in enumerate(names):
     pieces, m = ndimage.label(mask)
     own = np.unique(pieces[mask & core & (cellmap == k)])
     mask = np.isin(pieces, own[own > 0])
+    # Tiny far-off specks (a neighbour's spark) go too.
+    pieces, m = ndimage.label(mask)
+    if m > 1:
+        sz = ndimage.sum(mask, pieces, range(1, m + 1))
+        mask = np.isin(pieces, 1 + np.where(sz >= 0.03 * sz.max())[0])
+    # Small pieces lying on the cell's border are a neighbour's bits cut off by the grid.
+    r, c = divmod(k, COLS)
+    y0, y1, x0, x1 = r * H // ROWS, (r + 1) * H // ROWS, c * W // COLS, (c + 1) * W // COLS
+    pieces, m = ndimage.label(mask)
+    if m > 1:
+        sz = ndimage.sum(mask, pieces, range(1, m + 1))
+        for i in range(1, m + 1):
+            ys, xs = np.where(pieces == i)
+            on_border = ys.min() <= y0 + 2 or ys.max() >= y1 - 3 or xs.min() <= x0 + 2 or xs.max() >= x1 - 3
+            if on_border and sz[i - 1] < 0.15 * sz.max():
+                mask[pieces == i] = False
     ys, xs = np.where(mask)
     if len(ys) == 0:
         print(f"{name}: nothing found")

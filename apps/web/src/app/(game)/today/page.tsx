@@ -51,17 +51,17 @@ export default async function TodayPage() {
         chip={
           <>
             <BannerChip>
-              <span aria-hidden>⭐</span> Level {progress.level} {stats.title}
+              <span aria-hidden><Glyph icon="⭐" /></span> Level {progress.level} {stats.title}
             </BannerChip>
             {mine.length > 0 && (
               <BannerChip>
                 {allDone ? (
                   <>
-                    <span aria-hidden>🏆</span> Day complete
+                    <span aria-hidden><Glyph icon="🏆" /></span> Day complete
                   </>
                 ) : (
                   <>
-                    <span aria-hidden>🗡️</span> {left} {left === 1 ? "quest" : "quests"} left
+                    <span aria-hidden><Glyph icon="🗡️" /></span> {left} {left === 1 ? "quest" : "quests"} left
                   </>
                 )}
               </BannerChip>
@@ -103,7 +103,7 @@ export default async function TodayPage() {
           href="/guild/approvals"
           className="flex items-center gap-3 rounded-2xl bg-gold-400/10 p-4 font-bold text-gold-300 ring-1 ring-gold-400/40 transition hover:bg-gold-400/20"
         >
-          <span aria-hidden className="text-2xl">⏳</span>
+          <span aria-hidden className="text-2xl"><Glyph icon="⏳" /></span>
           {reviews} {reviews === 1 ? "quest is" : "quests are"} waiting for your approval
           <span aria-hidden className="ml-auto">→</span>
         </Link>
@@ -232,7 +232,7 @@ function DayCard({ finished, total }: { finished: number; total: number }) {
         done ? "animate-pop bg-success-500/10 ring-success-500/50" : "bg-arcane-500/10 ring-arcane-400/40",
       )}
     >
-      <span aria-hidden className="text-4xl">{done ? "🏆" : "🎯"}</span>
+      <span aria-hidden className="text-4xl"><Glyph icon={done ? "🏆" : "🎯"} /></span>
       <div className="min-w-0 flex-1">
         <p className={cx("font-extrabold", done ? "text-success-400" : "text-arcane-200")}>
           {done ? "Day complete!" : "Finish the day"}

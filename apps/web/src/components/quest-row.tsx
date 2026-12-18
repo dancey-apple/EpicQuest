@@ -99,7 +99,7 @@ export function QuestRow({
 
       <div className={cx("flex shrink-0 flex-col items-end text-sm font-extrabold leading-tight", done && "opacity-60")}>
         <span className="text-xp-300">+{quest.xp} XP</span>
-        {quest.gold > 0 && <span className="text-gold-300">+{quest.gold} 🪙</span>}
+        {quest.gold > 0 && <span className="text-gold-300">+{quest.gold} <Glyph icon="🪙" /></span>}
       </div>
 
       {canComplete ? (

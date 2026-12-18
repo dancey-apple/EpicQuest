@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Flash } from "@/components/flash";
 import { ButtonLink, Card } from "@/components/ui";
 import { getSession } from "@/server/session";
+import { Glyph } from "@/components/glyph";
 
 const MODES = [
   {
@@ -73,7 +74,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
       <section className="mt-12 grid gap-4 sm:grid-cols-3">
         {MODES.map((m) => (
           <Card key={m.title}>
-            <div aria-hidden className="mb-2 text-4xl">{m.icon}</div>
+            <div aria-hidden className="mb-2 text-4xl"><Glyph icon={m.icon} /></div>
             <h2 className="text-xl font-extrabold">{m.title}</h2>
             <p className="mt-1 text-ink-300">{m.body}</p>
           </Card>
@@ -85,7 +86,7 @@ export default async function LandingPage({ searchParams }: { searchParams: Prom
         <ol className="grid gap-3 sm:grid-cols-2">
           {STEPS.map((s, i) => (
             <li key={i} className="flex items-start gap-3 rounded-2xl bg-ink-900/70 p-4 ring-1 ring-ink-700">
-              <span aria-hidden className="text-3xl">{s.icon}</span>
+              <span aria-hidden className="text-3xl"><Glyph icon={s.icon} /></span>
               <span className="pt-1 text-ink-100">{s.text}</span>
             </li>
           ))}

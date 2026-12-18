@@ -15,6 +15,7 @@ import {
 import type { ActionResult } from "@/server/actions";
 import { celebrate } from "./celebrate";
 import { avatarSrc, Button, cx } from "./ui";
+import { Glyph } from "./glyph";
 
 type Tab = "skin" | "eyes" | "brows" | "mouth" | "hair" | "outfit" | "hat" | "glasses";
 
@@ -180,7 +181,7 @@ export function AvatarBuilder({
                 tab === t.id ? "bg-arcane-500 text-white" : "bg-ink-800 text-ink-300 hover:text-ink-50",
               )}
             >
-              <span aria-hidden className="text-xl">{t.icon}</span>
+              <span aria-hidden className="text-xl"><Glyph icon={t.icon} /></span>
               {t.label}
             </button>
           ))}

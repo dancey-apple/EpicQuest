@@ -5,6 +5,7 @@ import { TimeZoneInput } from "@/components/timezone-input";
 import { Card, PageHeader } from "@/components/ui";
 import { requireSession } from "@/server/session";
 import { createGuildAction, joinGuildAction } from "../actions";
+import { Glyph } from "@/components/glyph";
 
 export const metadata: Metadata = { title: "Start your guild" };
 
@@ -32,7 +33,7 @@ export default async function OnboardingPage() {
                     className="flex cursor-pointer items-start gap-3 rounded-xl p-3 ring-1 ring-ink-700 transition has-checked:bg-arcane-500/15 has-checked:ring-2 has-checked:ring-arcane-400"
                   >
                     <input type="radio" name="type" value={type} defaultChecked={i === 0} className="sr-only" />
-                    <span aria-hidden className="text-3xl">{TYPE_INFO[type].icon}</span>
+                    <span aria-hidden className="text-3xl"><Glyph icon={TYPE_INFO[type].icon} /></span>
                     <span>
                       <span className="block font-extrabold">{TYPE_INFO[type].title}</span>
                       <span className="text-sm text-ink-300">{TYPE_INFO[type].body}</span>

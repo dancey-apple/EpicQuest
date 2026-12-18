@@ -127,7 +127,7 @@ export function Avatar({
 export function XpChip({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cx("inline-flex items-center gap-1 rounded-full bg-xp-400/15 px-2 py-0.5 text-sm font-bold text-xp-300", className)}>
-      <span aria-hidden>⭐</span>
+      <span aria-hidden><Glyph icon="⭐" /></span>
       {value} <span className="sr-only">XP</span>
       <span aria-hidden className="text-xs opacity-80">XP</span>
     </span>
@@ -137,7 +137,7 @@ export function XpChip({ value, className }: { value: number; className?: string
 export function GoldChip({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cx("inline-flex items-center gap-1 rounded-full bg-gold-400/15 px-2 py-0.5 text-sm font-bold text-gold-300", className)}>
-      <span aria-hidden>🪙</span>
+      <span aria-hidden><Glyph icon="🪙" /></span>
       {value} <span className="sr-only">gold</span>
     </span>
   );
