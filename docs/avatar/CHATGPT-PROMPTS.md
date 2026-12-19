@@ -226,7 +226,29 @@ Companions stand on their own, so a sheet works here.
 
 > Draw a SHEET of 8 doodle companions in a 4 × 2 grid with plenty of space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet, yellow), facing the viewer. Line art only, with a soft glow along the lines. No text or labels. Transparent background.
 
-## Teen avatars (start a fresh ChatGPT chat)
+## Teen avatars, style v2 (start a fresh ChatGPT chat)
+
+The first teen set (below, under "Teen avatars, style v1") drifted towards anime. Style v2 replaces it: see "The style" in [ART-SPEC.md](ART-SPEC.md) and style refs 10–16. The frame stays the same (head size, eye line and shoulders from `template-teen.png`), so the builder and tools don't change; only the drawing style does. Then jaws, noses, faces, hair and outfits are redone in v2 with the same select-tool steps as v1.
+
+**V2-1: base** (attach style refs 10, 12, 13 and 16, plus `art/avatar/source/teen-base-for-chatgpt.webp` for the size and pose, and `template-teen.png`):
+
+> Draw a new teen base for an avatar builder in the exact style of the attached style references (refs 10, 12, 13 and 16): 1990s American animated adventure series crossed with modern comic books.
+>
+> Pose and size: copy the attached teen base exactly: the same head size and position, the same ear positions, neck and shoulders, straight front-facing, looking at the viewer, head level, the figure filling the image the same way, shoulders running off the bottom edge. Use the template's lines for the eye line, chin and shoulders.
+>
+> The character: a bald teenager, gender-neutral, no hair, no eyebrows, no eyes and no mouth (the face is blank: those are added later as separate layers), but WITH the nose and ears. No clothes: bare neck and shoulders.
+>
+> Style rules:
+> - Bold black ink outline with varied line weight, few interior lines, slightly angular planes: a gently squared jaw and chin, not round and soft.
+> - Medium warm brown skin in two flat tones: light, and a flat shadow tone filled with halftone dots. The right half of the face, the underside of the jaw and the neck under the chin are in shadow. The deepest shadows (inside the ears, under the chin) are solid black shapes.
+> - A strong magenta rim light on the left edge of the head, ear, neck and shoulder, and a cyan rim light on the right edge, as flat hard-edged colour shapes, not glows.
+> - The nose: a few angular ink lines, with a shadow plane on its right side.
+> - No gradients, no airbrush, no painterly texture, not anime, not realistic.
+> - Transparent background, square image.
+
+Send it to Claude before going further. Claude checks it against the frame and makes the six skin tones; then V2-2 (jaws), V2-3 (noses) and V2-4 (faces) follow T2b, T2c and T3 below, using the v2 base and refs 10–16 instead.
+
+## Teen avatars, style v1 (superseded) (start a fresh ChatGPT chat)
 
 The same steps as the little kid, with an older character. Start a **new** chat so the little-kid look doesn't carry over.
 

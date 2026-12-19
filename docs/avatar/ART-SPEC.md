@@ -16,14 +16,23 @@ Everything else on this page (style, layers, transparency, naming, checks) appli
 
 ## The style
 
-Screen-print (risograph) comics, as in [`style-refs/`](style-refs) and the Today banners:
-- bold black ink outlines and flat colour shapes
-- halftone dot shading, with no soft airbrushed gradients
-- a limited neon palette used as flat spot colours: fluorescent pink, teal-green, violet and cyan, with warm orange and acid-green accents
+**Style v2 (teens and grown-ups, from December 2026):** 1990s American animated adventure series crossed with modern comic books, as in style refs 10–16 ([`style-refs/`](style-refs), made in Midjourney). The rules, so any image tool can follow them:
+
+- **Line:** bold black ink outlines with varied weight (thick on the outside, thinner inside), few interior lines. Angular, simplified shapes: squared jaws and chins, planes rather than curves.
+- **Shadow:** big solid shapes with hard edges, never gradients. One half of the face sits in a flat shadow tone; the deepest shadows (under the brows, under the chin, inside the ears) are solid black. Halftone dots fill the shadow tone, like printed comics.
+- **Colour:** flat cel colour, two tones per material (light and shadow). Muted earthy clothes (olive, brown, khaki, rust) against neon lighting.
+- **Neon split lighting:** a strong magenta rim on the left side of the face and hair, a cyan rim on the right, drawn as flat hard-edged colour shapes along the edge, not glows. A slight print misregistration (pink and cyan edges peeking out) is welcome.
+- **Eyes:** almond shapes with clearly white whites and **small dark irises** (often just a dark dot with a tiny highlight), a heavy black upper lid, a thin lower lid. Never large, glossy or anime eyes.
+- **Brows:** bold, blocky black shapes, the strongest feature of the face.
+- **Nose and mouth:** a few angular lines; the nose has a shadow plane on one side. No lip colour.
+- **Hair:** chunky spiky clumps with solid black shadow shapes and a few ink strands.
+- **Clothes:** patched, stitched fantasy-tech gear: hoods, jackets with straps, pins and gadgets. **No skull patches or pins** (Midjourney adds them; ask for stars, doodles or gear icons instead).
+
+**Style v1 (little kids, 4–6):** screen-print (risograph) comics, as in style refs 01–09 and the Today banners. It's softer and rounder on purpose; little kids keep it unless we decide otherwise. Shared with v2: bold black ink, flat colour, halftone, the neon magenta and cyan rims, and the world:
 - a fantasy adventure world crossed with cyberpunk: patchwork coats and hoods, goggles, chunky boots
 - the magic is **children's drawings come to life**: glowing neon doodles that look drawn by a kid in crayon or marker (cats, dinosaurs, puppies, bunnies, owls, dragons and more), never runes or symbols
 
-**Lighting is the same on every part:** a soft key light from the upper left, and a neon rim light from the right.
+**Lighting is the same on every part:** magenta rim on the left, cyan rim on the right; in v1 a soft key light from the upper left, in v2 the split itself does the lighting, with one side of the face in shadow.
 
 **Every part is drawn by the image model in this style.** Don't build parts from code-drawn vector shapes (SVG, canvas or Python drawing): they come out flat and clip-art-like and won't match the painted parts. One character, one style, one line weight.
 
