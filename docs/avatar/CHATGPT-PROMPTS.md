@@ -258,6 +258,17 @@ Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and r
 
 ✅ **Done.** The approved teen base is [`art/avatar/teen/base/oval-tone3.webp`](../../art/avatar/teen/base/oval-tone3.webp). Attach it wherever a teen prompt says "the approved teen base".
 
+**T2b: face shapes** ✅ Done: oval (the master), square, round and heart, in `art/avatar/teen/base/`. Use ChatGPT's **select tool** for any new shape: open the oval base in the editor, brush over the lower face only (below the ears down to the chin, plus the top of the neck), and describe the new jaw. Asking it to "keep the skull identical" without the select tool moves the ears and temples.
+
+**T2c: noses** (select tool on the oval base, one per image). Brush a generous patch around the nose only, from the bottom of the eye line to just above the mouth, nowhere near the cheek edges. The current nose counts as **button**. Then, each on a fresh copy of the oval base:
+
+> Redraw only the selected area with a **straight** nose: a slightly longer, narrow bridge with a small rounded tip and small nostrils. Same ink line weight as the current nose, same skin colour and halftone shading, lit from the upper left. Nothing else changes. Transparent background.
+
+Then the same message with the nose swapped for:
+- **wide**: a broad, soft nose with a wide rounded tip and fuller nostrils
+- **pointed**: a narrow nose with a gently pointed tip
+- **upturned**: a short nose with a small tip that tilts up
+
 **T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
 
 > Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Draw the features the way the faces in the references are drawn: bold black ink, part of the face, not stickers. Slightly almond-shaped eyes, sized for a teen (smaller than a little kid's), with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Eyebrows as bold ink strokes. A simple mouth. No outline around the eyes, no glow, no glossy anime shine, no eyelash flicks. Keep the head bald. Transparent background, square image.
