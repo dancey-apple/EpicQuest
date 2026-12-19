@@ -246,7 +246,7 @@ The first teen set (below, under "Teen avatars, style v1") drifted towards anime
 > - No gradients, no airbrush, no painterly texture, not anime, not realistic.
 > - Transparent background, square image.
 
-**V2-4 faces:** ✅ confident (teal). The rest on a fresh upload of `teen-v2-base-for-chatgpt.webp` each time, select tool over brows, eyes and mouth, refs 10, 12 and 13, the confident prompt with only the expression and iris colour changed.
+**V2-4 faces:** ✅ confident (teal). The rest on a fresh upload of `teen-v2-base-for-chatgpt.webp` each time, select tool over brows, eyes and mouth, refs 10, 12 and 13, the confident prompt with only the expression and iris colour changed. Also attach `art/avatar/source/teen-v2-face-confident-chatgpt.webp` ("draw the eyes and brows exactly like this face") and one Midjourney image showing the same expression in style v2 (refs 10–16 are all neutral or scowling, so for other expressions ChatGPT falls back to anime). Describe irises as a tiny solid dark dot with a thin coloured ring.
 
 Send it to Claude before going further. Claude checks it against the frame and makes the six skin tones; then V2-2 (jaws), V2-3 (noses) and V2-4 (faces) follow T2b, T2c and T3 below, using `teen-v2-base-for-chatgpt.webp` and refs 10–16 instead.
 
