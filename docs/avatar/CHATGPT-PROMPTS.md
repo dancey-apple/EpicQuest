@@ -284,7 +284,46 @@ Then the same message with the nose swapped for:
 
 Then, one at a time on a fresh copy of the base, the same message with: **big laugh** (violet), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal). If the eyes drift back towards anime, reply: "Eyes too anime: make the whites clearly white, drop the winged liner, rounder almond shape." If it reads too feminine or masculine: "Make it more neutral: straighter brows, even lid line with no flick, plain mouth line."
 
-**T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
+**T4: hair** (attach `art/avatar/source/teen-face-confident-chatgpt.webp`, the confident face on our head, plus style refs 01, 02 and 05). Don't use the select tool for hair: it has to reach past the head outline. Every style is drawn in **periwinkle** on that same face, one per image, and Claude splits it into front and back layers and recolours it into all ten colours. Attach the confident face fresh each time, never the last result.
+
+**First message:**
+
+> Take the attached teen face and keep it EXACTLY as it is: same head size and position, skin, ears, eyes, eyebrows, nose, mouth, neck, shoulders, lighting and framing, and a transparent background. Only add HAIR to it, in this style: **textured crop: short, choppy layers on top with a slightly messy fringe**.
+>
+> Rules for the hair:
+> - Colour: ALL of the hair in one flat colour, medium periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and strands, and the same thin magenta rim on the left and thin cyan rim on the right as the head. No other hair colours or highlights.
+> - It covers the whole top of the bald head: no skin showing at the crown or hairline.
+> - Eyes and eyebrows stay fully visible: any fringe stops above the eyebrows.
+> - Ears can be partly covered, but don't move them.
+> - Hair only: no hats, headbands, clips, bows, beads or other accessories.
+> - Teen hair in the screen-print comic style of the references (bold ink, flat colour, halftone): not realistic, not anime, no glossy shine streaks.
+> - Shaved, faded or very short areas are periwinkle stubble (fine periwinkle halftone dots), never skin.
+> - Keep the whole hairstyle inside the image, with transparent space around it.
+
+**Then, one at a time** (the same confident face attached again each time):
+
+> Same again on a fresh copy of the face, with this hairstyle: **curtains: a middle part with longer bangs swept to each side, ear length**. Same periwinkle colour and rules.
+
+Then the same message with each of these:
+- **undercut: a longer top swept over to one side, very short sides** (sides as stubble)
+- **high top fade: a tall, flat-topped block of tight curls, faded sides** (sides as stubble)
+- **buzz cut: very short all over** (stubble over the whole top)
+- **wolf cut: shaggy layers, messy fringe, longer at the back of the neck**
+- **long straight hair with a middle part, falling over the shoulders**
+- **high ponytail, the rest pulled back smoothly**
+- **messy bun on top of the head, with a few loose strands**
+- **box braids, long, falling over the shoulders**
+- **locs, shoulder length, chunky**
+- **big rounded afro**
+- **pixie cut: short and soft, with a side-swept fringe**
+- **curly mid-length hair, shoulder length, loose curls**
+- **two Dutch braids running back from the hairline**
+
+Styles aren't labelled by gender in the app; anyone picks any style.
+
+**Check before sending each one to Claude:** the face underneath shouldn't have moved or changed size. If ChatGPT redraws the face, say: "Keep the face exactly as attached, only add the hair."
+
+**T5 and T6: outfits and hats.** Use Prompts 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
 
 ## Doodle icons (one chat; attach style-refs 01, 07 and 09)
 
