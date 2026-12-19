@@ -15,7 +15,7 @@ Kid profiles (7–11) keep using the little-kid frame for now.
 
 ## Measurements (1024 × 1024, centre x = 512)
 
-Measured from the approved master, [`art/avatar/teen/base/round-tone3.webp`](../../art/avatar/teen/base/round-tone3.webp). The template is traced from it.
+Measured from the approved master, [`art/avatar/teen/base/oval-tone3.webp`](../../art/avatar/teen/base/oval-tone3.webp). The template is traced from it.
 
 | Part | Where |
 |---|---|
@@ -33,7 +33,7 @@ Measured from the approved master, [`art/avatar/teen/base/round-tone3.webp`](../
 Every teen part goes under `teen/`, using the same layer folders and names as `little/`:
 
 ```
-teen/base/round-tone1.webp … round-tone6.webp
+teen/base/oval-tone1.webp … round-tone6.webp
 teen/eyes/…  teen/brows/…  teen/mouth/…
 teen/front-hair/<style>-<colour>.webp  teen/back-hair/…  teen/scalp-cut/…
 teen/outfit/…  teen/headwear/…  teen/hair-hide/…  teen/face-gear/…

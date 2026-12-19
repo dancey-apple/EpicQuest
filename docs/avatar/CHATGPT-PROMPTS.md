@@ -256,7 +256,7 @@ The same steps as the little kid, with an older character. Start a **new** chat 
 
 Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and redraws the template from it.
 
-✅ **Done.** The approved teen base is [`art/avatar/teen/base/round-tone3.webp`](../../art/avatar/teen/base/round-tone3.webp). Attach it wherever a teen prompt says "the approved teen base".
+✅ **Done.** The approved teen base is [`art/avatar/teen/base/oval-tone3.webp`](../../art/avatar/teen/base/oval-tone3.webp). Attach it wherever a teen prompt says "the approved teen base".
 
 **T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
 

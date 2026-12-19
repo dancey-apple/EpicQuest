@@ -7,6 +7,7 @@ TONES = {1: (243, 200, 162), 2: (224, 168, 124), 3: (198, 134, 94), 4: (164, 106
 REF = np.array([208, 114, 81], float)  # the little-kid base's flat forehead skin
 if len(sys.argv) > 3:  # the base's own flat forehead colour, "r,g,b"
     REF = np.array([float(v) for v in sys.argv[3].split(",")])
+NAME = sys.argv[4] if len(sys.argv) > 4 else "round"  # file name prefix, e.g. "square"
 im = np.array(Image.open(src).convert("RGBA")).astype(float)
 rgb, a = im[..., :3], im[..., 3]
 mx, mn = rgb.max(-1), rgb.min(-1)
@@ -28,5 +29,5 @@ for n, t in TONES.items():
     new = unlin(0.8 * by_light + 0.2 * by_ratio)
     out = rgb.copy()
     out[skin] = new[skin]
-    Image.fromarray(np.dstack([out, a]).astype(np.uint8), "RGBA").save(f"{outdir}/round-tone{n}.png")
+    Image.fromarray(np.dstack([out, a]).astype(np.uint8), "RGBA").save(f"{outdir}/{NAME}-tone{n}.png")
 print("skin pixels:", int(skin.sum()))
