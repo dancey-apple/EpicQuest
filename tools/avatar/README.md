@@ -74,3 +74,13 @@ The layer is a soft patch of skin with the nose on it, colour-matched to the mas
 ## Teen faces
 
 Place with `place_base.py in.png placed.png teen`, then check the head against `teen/base/oval-tone3.webp`. If the ears and jaw are off (ChatGPT drew its own head, ears ~0.72 overlap), its face is ~15% smaller: run `rescale_face.py placed.png scaled.png 1.15` first. Then `lift_features.py scaled.png parts/ teen`. Wide open mouths can sit above the mouth box; cut those by hand. Strip skin-coloured pixels from the eye layers (skin left between a squinting lid and its crease shows as a light patch on dark tones).
+
+## Teen v2 faces
+
+```
+python place_like.py teen-v2-base-in.png face-in.png placed.png 0.8 teen
+python lift_features.py placed.png parts/ teen2
+python strip_skin.py placed.png parts/brows.png parts/eyes.png parts/mouth.png
+```
+
+`strip_skin.py` removes lit and shadow skin (with halftone dots) that came along with the features, so the base's own skin shows through on every tone.

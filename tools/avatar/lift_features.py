@@ -5,7 +5,7 @@ shading and halftone dots are removed; ink lines, eye whites, irises, teeth
 and tongues are kept. Each kept shape goes to brows, eyes or mouth by where
 its middle sits. Writes <outdir>/eyes.png, brows.png and mouth.png.
 
-Usage: python lift_features.py placed-face.png outdir/ [little|teen]
+Usage: python lift_features.py placed-face.png outdir/ [little|teen|teen2]
 """
 import sys
 import numpy as np
@@ -18,6 +18,9 @@ FRAMES = {
                    WHITE_TOP=430, MOUTH_BOX=(518, 612, 430, 594), NOSE_BOX=(478, 524, 470, 554), MOUTH_W=180),
     "teen": dict(BROW_MAX_Y=374, EYE_MAX_Y=432, FACE_X=(384, 640), CX=(396, 628), FACE_TOP=300,
                  WHITE_TOP=376, MOUTH_BOX=(470, 538, 440, 584), NOSE_BOX=(426, 470, 468, 556), MOUTH_W=150),
+    # style v2 teen base (longer face, chin shadow from about y 585)
+    "teen2": dict(BROW_MAX_Y=376, EYE_MAX_Y=414, FACE_X=(362, 652), CX=(390, 632), FACE_TOP=318,
+                  WHITE_TOP=378, MOUTH_BOX=(486, 545, 450, 595), NOSE_BOX=(412, 482, 462, 552), MOUTH_W=160),
 }
 F = FRAMES[sys.argv[3] if len(sys.argv) > 3 else "little"]
 BROW_MAX_Y, EYE_MAX_Y, FACE_X = F["BROW_MAX_Y"], F["EYE_MAX_Y"], F["FACE_X"]
