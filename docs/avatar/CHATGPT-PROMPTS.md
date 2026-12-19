@@ -246,6 +246,20 @@ The first teen set (below, under "Teen avatars, style v1") drifted towards anime
 > - No gradients, no airbrush, no painterly texture, not anime, not realistic.
 > - Transparent background, square image.
 
+**V2-5 hair, in Midjourney's editor.** One hairstyle per edit, always in **periwinkle**, so Claude can recolour it into all ten colours and split it into front and back layers.
+
+1. Upload `art/avatar/source/teen-v2-face-for-midjourney-hair.png` (the v2 base with the confident face, in the in-app frame, with room above the head for tall styles).
+2. Erase where the hair goes, never the eyes, brows, nose or mouth:
+   - **short and medium styles:** from just above the eyebrows, over the whole top of the head, plus a margin around it about a third of the head's width; leave the ears;
+   - **long styles** (long straight, box braids, locs, curly mid-length, wolf cut): the same, plus down both sides of the head and neck to the shoulders, ears included.
+3. Prompt (keep your v2 style references):
+
+> bald teen with a **[hairstyle]** hairstyle, the hair all in one flat colour: light periwinkle blue-violet, with darker periwinkle hard-edged shadow shapes, halftone dots in the shadows and bold black ink strands, magenta rim light on the left of the hair and cyan rim light on the right, front-facing, head perfectly straight and level, symmetrical, same face, no hat, no headband, no accessories, plain dark background, 1990s American animated adventure series crossed with comic books
+
+4. Pick results where all the hair is periwinkle (no black or brown strands), the face is unchanged, and the hairline sits above the eyebrows. If periwinkle won't stick, any single bright colour that isn't black, brown, skin, pink or cyan works (teal-blue, lime): say which when you send it.
+
+Styles, one per edit: textured crop · curtains (middle part, ear length) · undercut swept to one side (very short sides as periwinkle stubble) · high top fade (sides as stubble) · buzz cut (stubble all over) · wolf cut · long straight with a middle part · high ponytail · messy bun · box braids · locs · big rounded afro · pixie cut · curly shoulder length · two Dutch braids.
+
 **V2-4 faces, in Midjourney (replaces ChatGPT for faces):** ✅ All six: confident, big laugh, focused, relaxed, surprised, wink. Midjourney's editor: upload `art/avatar/source/teen-v2-base-for-midjourney.png`, erase the brows, eyes and mouth area, use the working v2 style prompt with the expression swapped in plus "bald, front-facing, looking straight at the viewer, head perfectly straight and level, facing the camera, symmetrical face, both eyes the same size", keep the style references. Pick results with evenly lit eye whites. Claude fits them with `mj_face.py`, `mj_clean.py` and `symmetrise_face.py`.
 
 **V2-4 faces:** ✅ confident (teal). The rest on a fresh upload of `teen-v2-base-for-chatgpt.webp` each time, select tool over brows, eyes and mouth, refs 10, 12 and 13, the confident prompt with only the expression and iris colour changed. Also attach `art/avatar/source/teen-v2-face-confident-chatgpt.webp` ("draw the eyes and brows exactly like this face") and one Midjourney image showing the same expression in style v2 (refs 10–16 are all neutral or scowling, so for other expressions ChatGPT falls back to anime). Describe irises as a tiny solid dark dot with a thin coloured ring.
