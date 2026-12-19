@@ -269,9 +269,9 @@ Then the same message with the nose swapped for:
 - **pointed**: a narrow nose with a gently pointed tip
 - **upturned**: a short nose with a small tip that tilts up
 
-**T3: faces** (on the approved teen base, one per image; attach style refs 05 and 08 as the look to match). The first round came back anime-styled with skin-coloured eye whites, so the eye rules are now spelled out:
+**T3: faces** (on the approved teen base, one per image). Use the **select tool**: open the oval base in ChatGPT's editor and brush over the brows, eyes and mouth area only (from just above where the brows go down to just below the mouth, cheek to cheek, not the ears, jaw or outline). Without the select tool ChatGPT redraws the whole head at a different size. Attach `art/avatar/source/teen-face-eyes-style-ref.webp` as the look for the eyes. The first round came back anime-styled with skin-coloured eye whites, so the eye rules are spelled out:
 
-> Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Iris colour: teal.
+> Draw a face in the selected area only, for this expression: **confident half-smile**. Iris colour: teal. Draw the eyes and brows the way the attached eye reference does.
 >
 > Style: Western comic-book inking like the attached references, NOT anime or manga.
 > - Eyes: medium size, a soft almond shape, about as wide as they are tall times two. The whites of the eyes must be clearly WHITE (a clean off-white like #F4F1EA), never skin-coloured or tan.
