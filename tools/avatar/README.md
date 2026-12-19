@@ -5,7 +5,7 @@ Scripts that turn drawings from an image model into parts that stack in the buil
 | Script | What it does |
 |---|---|
 | `remove_painted_background.py in.png out.png` | Removes a painted white or checkerboard "transparent" background that touches the image edges, stopping at the art's black outline. |
-| `place_base.py cutout.png out.png` | Scales a little-kid base so the face is 380 px wide and places it on the 1024 frame with the top of the head at y = 200. |
+| `place_base.py cutout.png out.png [little\|teen]` | Scales a base onto the 1024 frame: little (face 380 px wide, head top y = 200) or teen (face 300 px, head top y = 175), measuring the face above the ears. |
 | `lift_features.py placed-face.png outdir/` | Lifts the eyes, brows and mouth off a face drawn on the base (already placed with `place_base.py`). It removes skin, blush and halftone; keeps ink, eye whites, irises, teeth and tongues; sorts each shape into brows, eyes or mouth (eyelid creases stay with the eyes, brows that touch the lids are split off); and drops the drawn face's own outline and chin. Writes `eyes.png`, `brows.png` and `mouth.png`. |
 | `place_like.py reference-cutout.png cutout.png out.png [min-overlap]` | Places an image using a reference face's alignment, for images drawn on top of an earlier face (hair, outfits), where the head can't be measured. It checks the face matches first. |
 | `lift_hair.py placed.png master-base.png outdir/` | Lifts periwinkle hair (with its ink and rim lights) off a face and splits it into `front-hair.png` (over the head) and `back-hair.png` (around and behind it). |
