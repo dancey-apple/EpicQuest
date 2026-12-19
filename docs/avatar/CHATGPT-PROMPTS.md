@@ -269,11 +269,20 @@ Then the same message with the nose swapped for:
 - **pointed**: a narrow nose with a gently pointed tip
 - **upturned**: a short nose with a small tip that tilts up
 
-**T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
+**T3: faces** (on the approved teen base, one per image; attach style refs 05 and 08 as the look to match). The first round came back anime-styled with skin-coloured eye whites, so the eye rules are now spelled out:
 
-> Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Draw the features the way the faces in the references are drawn: bold black ink, part of the face, not stickers. Slightly almond-shaped eyes, sized for a teen (smaller than a little kid's), with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Eyebrows as bold ink strokes. A simple mouth. No outline around the eyes, no glow, no glossy anime shine, no eyelash flicks. Keep the head bald. Transparent background, square image.
+> Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Iris colour: teal.
+>
+> Style: Western comic-book inking like the attached references, NOT anime or manga.
+> - Eyes: medium size, a soft almond shape, about as wide as they are tall times two. The whites of the eyes must be clearly WHITE (a clean off-white like #F4F1EA), never skin-coloured or tan.
+> - Iris: a solid flat colour circle with a black pupil and ONE small white highlight dot, flat halftone dots for shading, no gradient, no sparkle, no second shine. The iris touches the upper lid.
+> - Upper lid: one bold black ink line. No winged eyeliner, no flick past the outer corner, no individual lashes. Lower lid: a thin short line or nothing.
+> - Eyebrows: bold ink strokes of natural thickness, not sharp blades.
+> - Mouth: simple ink lines; teeth white, tongue pink if the mouth is open.
+>
+> Keep the head bald. Nothing else on the image changes. Transparent background, square image.
 
-Then, one at a time on a fresh copy of the base: **big laugh** (violet irises), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal).
+Then, one at a time on a fresh copy of the base, the same message with: **big laugh** (violet), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal). If the eyes drift back towards anime, reply: "Eyes too anime: make the whites clearly white, drop the winged liner, rounder almond shape."
 
 **T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
 
