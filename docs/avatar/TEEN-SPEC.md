@@ -4,6 +4,9 @@ The avatar frame for teens, and for grown-ups until they get their own. Everythi
 
 Kid profiles (7–11) keep using the little-kid frame for now.
 
+
+> **Style v2 (December 2026):** the teen art was redone in style v2 (see ART-SPEC.md). The v1 files are kept in `art/avatar/teen-v1/`. The v2 base keeps the v1 head size, head top (y 175) and skull, but its ears are bigger and lower (to about y 495), the face is longer (chin shadow from about y 585) and the neck and shoulders sit lower. The feature boxes below are re-measured once the first v2 face is in.
+
 ## What makes it read as a teen
 
 - **A smaller head compared with the body:** the face is 300 px wide, against broad shoulders.

@@ -230,7 +230,7 @@ Companions stand on their own, so a sheet works here.
 
 The first teen set (below, under "Teen avatars, style v1") drifted towards anime. Style v2 replaces it: see "The style" in [ART-SPEC.md](ART-SPEC.md) and style refs 10–16. The frame stays the same (head size, eye line and shoulders from `template-teen.png`), so the builder and tools don't change; only the drawing style does. Then jaws, noses, faces, hair and outfits are redone in v2 with the same select-tool steps as v1.
 
-**V2-1: base** (attach style refs 10, 12, 13 and 16, plus `art/avatar/source/teen-base-for-chatgpt.webp` for the size and pose, and `template-teen.png`):
+**V2-1: base** ✅ Done: `art/avatar/teen/base/oval-tone1…6.webp`; for select-tool edits upload `art/avatar/source/teen-v2-base-for-chatgpt.webp`. (Attach style refs 10, 12, 13 and 16, plus `art/avatar/source/teen-base-for-chatgpt.webp` for the size and pose, and `template-teen.png`):
 
 > Draw a new teen base for an avatar builder in the exact style of the attached style references (refs 10, 12, 13 and 16): 1990s American animated adventure series crossed with modern comic books.
 >
@@ -246,7 +246,7 @@ The first teen set (below, under "Teen avatars, style v1") drifted towards anime
 > - No gradients, no airbrush, no painterly texture, not anime, not realistic.
 > - Transparent background, square image.
 
-Send it to Claude before going further. Claude checks it against the frame and makes the six skin tones; then V2-2 (jaws), V2-3 (noses) and V2-4 (faces) follow T2b, T2c and T3 below, using the v2 base and refs 10–16 instead.
+Send it to Claude before going further. Claude checks it against the frame and makes the six skin tones; then V2-2 (jaws), V2-3 (noses) and V2-4 (faces) follow T2b, T2c and T3 below, using `teen-v2-base-for-chatgpt.webp` and refs 10–16 instead.
 
 ## Teen avatars, style v1 (superseded) (start a fresh ChatGPT chat)
 
