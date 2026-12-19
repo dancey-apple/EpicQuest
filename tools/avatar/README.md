@@ -27,7 +27,7 @@ For each face ChatGPT draws on the base:
 ```
 python remove_painted_background.py face.png cut.png   # only if it has a painted checkerboard
 python place_base.py cut.png placed.png
-python lift_features.py placed.png out/
+python lift_features.py placed.png out/ [little|teen]
 ```
 
 Then convert `out/eyes.png`, `out/brows.png` and `out/mouth.png` to lossless WebP in `art/avatar/little/<layer>/<name>.webp`.
