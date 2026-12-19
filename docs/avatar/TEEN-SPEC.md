@@ -33,7 +33,9 @@ Measured from the approved master, [`art/avatar/teen/base/oval-tone3.webp`](../.
 Every teen part goes under `teen/`, using the same layer folders and names as `little/`:
 
 ```
-teen/base/oval-tone1.webp … round-tone6.webp
+teen/base/oval-tone1.webp … oval-tone6.webp   (soft oval, the master)
+teen/base/square-tone1.webp … square-tone6.webp
+teen/base/heart-tone1…6, round-tone1…6   (to come)
 teen/eyes/…  teen/brows/…  teen/mouth/…
 teen/front-hair/<style>-<colour>.webp  teen/back-hair/…  teen/scalp-cut/…
 teen/outfit/…  teen/headwear/…  teen/hair-hide/…  teen/face-gear/…
