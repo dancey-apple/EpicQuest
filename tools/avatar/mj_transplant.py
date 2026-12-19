@@ -7,6 +7,7 @@ cheek samples), rim-light colour and outline slivers are dropped.
 
 Usage: python mj_transplant.py in.png outdir LIT_BOX SHADE_BOX "{part: (box, fill, scale, src_anchor, dst_anchor)}"
 (boxes are y0,y1,x0,x1 in the Midjourney image)
+"""
 import sys
 import numpy as np
 from PIL import Image
