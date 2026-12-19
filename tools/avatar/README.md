@@ -59,3 +59,14 @@ Convert to lossless WebP in `art/avatar/little/outfit/`.
 ## How the app uses the art
 
 A built hero is stored in the member's `avatar` field as a recipe string (`r:` plus the chosen parts), defined in `packages/shared/src/avatar.ts`. `/api/avatar/<recipe>` stacks the layers with sharp (erasing the `scalp-cut` and `hair-hide` masks, which are black with the mask in alpha) and returns one WebP; the URL never changes for a recipe, so it's cached forever. The builder is `apps/web/src/components/avatar-builder.tsx`, on the Hero page and on each member's page.
+
+## Teen noses
+
+ChatGPT redraws the nose on the oval base with the select tool. Place it with `place_like.py ... 0.8 teen`, then:
+
+```
+python lift_nose.py master-placed.png nose-placed.png layer.png
+python make_skin_tones.py layer.png outdir 205,131,92 <name>
+```
+
+The layer is a soft patch of skin with the nose on it, colour-matched to the master, so it covers the base's own nose on every face shape.

@@ -260,7 +260,7 @@ Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and r
 
 **T2b: face shapes** ✅ Done: oval (the master), square, round and heart, in `art/avatar/teen/base/`. Use ChatGPT's **select tool** for any new shape: open the oval base in the editor, brush over the lower face only (below the ears down to the chin, plus the top of the neck), and describe the new jaw. Asking it to "keep the skull identical" without the select tool moves the ears and temples.
 
-**T2c: noses** (select tool on the oval base, one per image). Brush a generous patch around the nose only, from the bottom of the eye line to just above the mouth, nowhere near the cheek edges. The current nose counts as **button**. Then, each on a fresh copy of the oval base:
+**T2c: noses** ✅ Done: button (the base's own), straight, wide, pointed, upturned and long, in `art/avatar/teen/nose/`, cut out with `tools/avatar/lift_nose.py`. For more (select tool on the oval base, one per image). Brush a generous patch around the nose only, from the bottom of the eye line to just above the mouth, nowhere near the cheek edges. The current nose counts as **button**. Then, each on a fresh copy of the oval base:
 
 > Redraw only the selected area with a **straight** nose: a slightly longer, narrow bridge with a small rounded tip and small nostrils. Same ink line weight as the current nose, same skin colour and halftone shading, lit from the upper left. Nothing else changes. Transparent background.
 
