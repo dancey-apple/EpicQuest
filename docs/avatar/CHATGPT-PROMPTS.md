@@ -256,6 +256,8 @@ The same steps as the little kid, with an older character. Start a **new** chat 
 
 Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and redraws the template from it.
 
+✅ **Done.** The approved teen base is [`art/avatar/teen/base/round-tone3.webp`](../../art/avatar/teen/base/round-tone3.webp). Attach it wherever a teen prompt says "the approved teen base".
+
 **T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
 
 > Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Draw the features the way the faces in the references are drawn: bold black ink, part of the face, not stickers. Slightly almond-shaped eyes, sized for a teen (smaller than a little kid's), with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Eyebrows as bold ink strokes. A simple mouth. No outline around the eyes, no glow, no glossy anime shine, no eyelash flicks. Keep the head bald. Transparent background, square image.

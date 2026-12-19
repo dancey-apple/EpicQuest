@@ -4,7 +4,9 @@ import numpy as np
 from PIL import Image
 src, outdir = sys.argv[1], sys.argv[2]
 TONES = {1: (243, 200, 162), 2: (224, 168, 124), 3: (198, 134, 94), 4: (164, 106, 72), 5: (122, 78, 52), 6: (88, 57, 39)}
-REF = np.array([208, 114, 81], float)  # the base's flat forehead skin
+REF = np.array([208, 114, 81], float)  # the little-kid base's flat forehead skin
+if len(sys.argv) > 3:  # the base's own flat forehead colour, "r,g,b"
+    REF = np.array([float(v) for v in sys.argv[3].split(",")])
 im = np.array(Image.open(src).convert("RGBA")).astype(float)
 rgb, a = im[..., :3], im[..., 3]
 mx, mn = rgb.max(-1), rgb.min(-1)

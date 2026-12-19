@@ -14,7 +14,7 @@ Scripts that turn drawings from an image model into parts that stack in the buil
 | `recolour.py part.png outdir/ name [hair\|clothes]` | Recolours the periwinkle in one layer into a colour set (12 clothing colours, or the 10 hair colours). |
 | `lift_headwear.py placed.png bald-face-placed.png outdir/ [hat\|band\|eyes]` | Lifts a hat, headband or face gear by comparing with the bald face it was drawn on (any colour works). For hats it also writes `hair-hide.png`: the hair to hide while the hat is worn (everything above the brim). For face gear the painted lenses become an even see-through tint, so each kid's own eyes show through. |
 | `build_manifest.py` | Lists every part in `art/avatar/little` into `packages/shared/src/avatar-parts.json`, which the builder and the avatar picture route read. **Run it after adding art.** |
-| `make_skin_tones.py base.png outdir/` | Makes `round-tone1.png` … `round-tone6.png`. It recolours only the skin and keeps the ink, the rim lights and the halftone. |
+| `make_skin_tones.py base.png outdir/ [r,g,b]` | Makes `round-tone1.png` … `round-tone6.png`. It recolours only the skin and keeps the ink, the rim lights and the halftone. |
 
 Approved art lives in `art/avatar/<frame>/<layer>/` as lossless WebP (the tools write PNG; convert when copying in). Image-model originals are kept in `art/avatar/source/` as high-quality WebP, for reference only.
 
