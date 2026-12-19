@@ -271,18 +271,18 @@ Then the same message with the nose swapped for:
 
 **T3: faces** (on the approved teen base, one per image). Use the **select tool**: open the oval base in ChatGPT's editor and brush over the brows, eyes and mouth area only (from just above where the brows go down to just below the mouth, cheek to cheek, not the ears, jaw or outline). Without the select tool ChatGPT redraws the whole head at a different size. Attach `art/avatar/source/teen-face-eyes-style-ref.webp` as the look for the eyes. The first round came back anime-styled with skin-coloured eye whites, so the eye rules are spelled out:
 
-> Draw a face in the selected area only, for this expression: **confident half-smile**. Iris colour: teal. Draw the eyes and brows the way the attached eye reference does.
+> Draw a face in the selected area only, for this expression: **confident half-smile**. Iris colour: teal. Draw the eyes the way the attached eye reference does, but keep the face **gender-neutral**, so it works with any hairstyle and outfit.
 >
 > Style: Western comic-book inking like the attached references, NOT anime or manga.
-> - Eyes: medium size, a soft almond shape, about as wide as they are tall times two. The whites of the eyes must be clearly WHITE (a clean off-white like #F4F1EA), never skin-coloured or tan.
-> - Iris: a solid flat colour circle with a black pupil and ONE small white highlight dot, flat halftone dots for shading, no gradient, no sparkle, no second shine. The iris touches the upper lid.
-> - Upper lid: one bold black ink line. No winged eyeliner, no flick past the outer corner, no individual lashes. Lower lid: a thin short line or nothing.
-> - Eyebrows: bold ink strokes of natural thickness, not sharp blades.
-> - Mouth: simple ink lines; teeth white, tongue pink if the mouth is open.
+> - Eyes: medium size, a soft almond shape. The whites clearly WHITE (a clean off-white like #F4F1EA), never skin-coloured.
+> - Iris: a solid flat colour with a black pupil and ONE small white highlight dot, flat halftone shading, no gradient or sparkle. The iris touches the upper lid.
+> - Upper lid: one bold ink line of even weight that stops at the corner. No winged liner, no flick, no lashes, no thick lash line. Lower lid: a thin short line or nothing.
+> - Eyebrows: fairly straight, medium-thick ink strokes with only a slight arch. Not thin, not sharply arched, not plucked-looking.
+> - Mouth: simple ink lines, no lip colour, no lip shading, no defined lower lip. Teeth white, tongue pink if open.
 >
-> Keep the head bald. Nothing else on the image changes. Transparent background, square image.
+> Keep the head bald. Nothing outside the selection changes. Transparent background.
 
-Then, one at a time on a fresh copy of the base, the same message with: **big laugh** (violet), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal). If the eyes drift back towards anime, reply: "Eyes too anime: make the whites clearly white, drop the winged liner, rounder almond shape."
+Then, one at a time on a fresh copy of the base, the same message with: **big laugh** (violet), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal). If the eyes drift back towards anime, reply: "Eyes too anime: make the whites clearly white, drop the winged liner, rounder almond shape." If it reads too feminine or masculine: "Make it more neutral: straighter brows, even lid line with no flick, plain mouth line."
 
 **T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
 
