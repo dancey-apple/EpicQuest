@@ -246,7 +246,7 @@ The first teen set (below, under "Teen avatars, style v1") drifted towards anime
 > - No gradients, no airbrush, no painterly texture, not anime, not realistic.
 > - Transparent background, square image.
 
-**V2-5 hair, in Midjourney's editor.** One hairstyle per edit, always in **periwinkle**, so Claude can recolour it into all ten colours and split it into front and back layers.
+**V2-5 hair, in Midjourney's editor.** ✅ 11 done: Dutch braids, curly mid-length, textured crop, locs, box braids, high ponytail, long straight, wolf cut, undercut, curtains, curly top. Still to do: messy bun and big afro (they get cut off at the top: see the tall-styles note), plus buzz cut, high top fade and pixie cut. Claude cuts them with `mj_hair.py` and recolours with `hair_colours.py ... auto`. One hairstyle per edit, always in **periwinkle**, so Claude can recolour it into all ten colours and split it into front and back layers.
 
 1. Upload `art/avatar/source/teen-v2-face-for-midjourney-hair.png` (the v2 base with the confident face, in the in-app frame, with room above the head for tall styles).
 2. Erase where the hair goes, never the eyes, brows, nose or mouth:
@@ -257,6 +257,8 @@ The first teen set (below, under "Teen avatars, style v1") drifted towards anime
 > bald teen with a **[hairstyle]** hairstyle, the hair all in one flat colour: light periwinkle blue-violet, with darker periwinkle hard-edged shadow shapes, halftone dots in the shadows and bold black ink strands, magenta rim light on the left of the hair and cyan rim light on the right, front-facing, head perfectly straight and level, symmetrical, same face, no hat, no headband, no accessories, plain dark background, 1990s American animated adventure series crossed with comic books
 
 4. Pick results where all the hair is periwinkle (no black or brown strands), the face is unchanged, and the hairline sits above the eyebrows. If periwinkle won't stick, any single bright colour that isn't black, brown, skin, pink or cyan works (teal-blue, lime): say which when you send it.
+
+**Tall styles (bun, afro, high top):** Midjourney zooms in on the head, so the top gets cut off. Before submitting, use the editor's zoom-out or canvas resize to add empty space above the head, and add "the whole hairstyle visible, room above the head" to the prompt.
 
 Styles, one per edit: textured crop · curtains (middle part, ear length) · undercut swept to one side (very short sides as periwinkle stubble) · high top fade (sides as stubble) · buzz cut (stubble all over) · wolf cut · long straight with a middle part · high ponytail · messy bun · box braids · locs · big rounded afro · pixie cut · curly shoulder length · two Dutch braids.
 

@@ -106,6 +106,10 @@ cols = np.where(opening_top >= 0)[0]
 for x in range(L.shape[1]):
     if opening_top[x] < 0 and len(cols):
         opening_top[x] = opening_top[cols[np.abs(cols - x).argmin()]]
+# the lid line is smooth: lift each column's opening to the highest one nearby,
+# so a pupil touching the lid (light only below it) stays with the eye
+ot = opening_top.astype(float); ot[ot < 0] = 1e9
+opening_top = ndimage.minimum_filter1d(ot, size=41).astype(int)
 LID = 14
 yy = np.arange(L.shape[0])[:, None]
 above = yy < (opening_top[None, :] - LID)
