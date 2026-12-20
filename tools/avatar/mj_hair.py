@@ -92,6 +92,18 @@ lab, n = ndimage.label(hair)
 if n:
     sz = ndimage.sum(hair, lab, range(1, n + 1)); hair = np.isin(lab, 1 + np.where(sz >= 60)[0])
 
+# Midjourney's face is a little wider at the jaw than our base, which leaves
+# gaps between the hair and the face. Fill them, behind the face, with the
+# hair's own deep shadow colour (the inside of the hair).
+deep = F[..., :3][peri & (v < 0.35)]
+shadow_col = np.median(deep, 0) if len(deep) > 50 else np.array([40, 40, 70])
+solid = hair | base_a
+gap = ndimage.binary_closing(solid, structure=np.ones((3, 3)), iterations=18) & ~solid
+gap |= ndimage.binary_fill_holes(solid) & ~solid
+gap &= (yy > 330) & (yy < 640) & ndimage.binary_dilation(hair, iterations=20) & ndimage.binary_dilation(base_a, iterations=40)
+F[gap, :3] = shadow_col
+hair = hair | gap
+
 head = base_a
 front = hair & (head | (yy < 380) | (yy > 590))
 back = hair & ~front
