@@ -67,6 +67,21 @@
       radial-gradient(1100px 520px at 50% -180px, rgb(116 36 196 / 0.45), transparent 70%),
       var(--color-ink-950);
     background-attachment: fixed;
+    /* Full screen on phones: the page runs under the status bar and notch,
+       so keep content clear of them. */
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  /* A solid strip behind the status bar, so scrolled content never shows under it. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: env(safe-area-inset-top);
+    background: var(--color-ink-950);
+    z-index: 40;
+    pointer-events: none;
   }
   :focus-visible {
     outline: 3px solid var(--color-arcane-400);

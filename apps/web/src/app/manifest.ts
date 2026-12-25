@@ -8,7 +8,9 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Turn chores and to-dos into quests. Earn XP, level up and spend your gold.",
     start_url: "/today",
     scope: "/",
-    display: "standalone",
+    // Full screen when installed (no status bar on Android); browsers without it fall back to standalone.
+    display: "fullscreen",
+    display_override: ["fullscreen", "standalone"],
     orientation: "portrait",
     background_color: "#110b26",
     theme_color: "#110b26",

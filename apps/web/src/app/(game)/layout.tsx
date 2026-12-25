@@ -28,7 +28,7 @@ export default async function GameLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="md:pl-64">
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col gap-6 border-r border-ink-800 bg-ink-950/80 p-4 backdrop-blur md:flex">
+      <aside className="fixed bottom-0 left-0 top-[env(safe-area-inset-top)] z-20 hidden w-64 flex-col gap-6 border-r border-ink-800 bg-ink-950/80 p-4 backdrop-blur md:flex">
         <Link href="/today" className="px-3 font-display text-4xl text-arcane-200 drop-shadow-[0_0_14px_rgb(168_85_247/0.5)]">
           EpicQuest
         </Link>
@@ -43,7 +43,7 @@ export default async function GameLayout({ children }: { children: React.ReactNo
         </Link>
       </aside>
 
-      <header className="sticky top-0 z-20 border-b border-ink-800/80 bg-ink-950/85 backdrop-blur">
+      <header className="sticky top-[env(safe-area-inset-top)] z-20 border-b border-ink-800/80 bg-ink-950/85 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-2.5">
           <span className="font-display text-2xl text-arcane-200 md:hidden">EpicQuest</span>
           <span className="hidden truncate text-sm font-bold text-ink-300 md:block">{actor.guild.name}</span>
