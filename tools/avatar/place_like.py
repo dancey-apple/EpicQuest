@@ -5,7 +5,7 @@ partly hidden, so its width can't be measured. If the framing matches the
 reference (check it overlaps; ChatGPT usually keeps it), use the same scale
 and position the reference got from place_base.py.
 
-Usage: python place_like.py reference-cutout.png input-cutout.png out.png [min-overlap]
+Usage: python place_like.py reference-cutout.png input-cutout.png out.png [min-overlap] [little|teen]
 
 min-overlap defaults to 0.97; lower it for items that cover part of the
 face (a wide hat brim), after checking the result by eye.
@@ -14,9 +14,10 @@ import sys
 import numpy as np
 from PIL import Image
 
-FACE_W, TOP = 380, 200
+FRAMES = {"little": (380, 200, 0.35), "teen": (300, 175, 0.28)}
 ref_src, src, dst = sys.argv[1], sys.argv[2], sys.argv[3]
 min_overlap = float(sys.argv[4]) if len(sys.argv) > 4 else 0.97
+FACE_W, TOP, SHARE = FRAMES[sys.argv[5] if len(sys.argv) > 5 else "little"]
 
 ref = np.array(Image.open(ref_src).convert("RGBA"))[..., 3] > 128
 im = Image.open(src).convert("RGBA")
@@ -39,7 +40,7 @@ if iou < min_overlap:
 
 H, W = ref.shape
 top = next(y for y in range(H) if ref[y].any())
-upper = [np.where(ref[y])[0] for y in range(top, top + int((H - top) * 0.35))]
+upper = [np.where(ref[y])[0] for y in range(top, top + int((H - top) * SHARE))]
 face_w = max(xs.max() - xs.min() for xs in upper if len(xs))
 s = FACE_W / face_w
 sm = im.resize((round(W * s), round(H * s)), Image.LANCZOS)

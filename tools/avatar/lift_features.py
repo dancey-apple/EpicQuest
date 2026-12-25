@@ -5,19 +5,26 @@ shading and halftone dots are removed; ink lines, eye whites, irises, teeth
 and tongues are kept. Each kept shape goes to brows, eyes or mouth by where
 its middle sits. Writes <outdir>/eyes.png, brows.png and mouth.png.
 
-Usage: python lift_features.py placed-face.png outdir/
+Usage: python lift_features.py placed-face.png outdir/ [little|teen|teen2]
 """
 import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-# Where each feature's shapes are centred on the little-kid frame (y ranges).
-BROW_MAX_Y = 426      # a shape centred above this is a brow
-EYE_MAX_Y = 500       # ...above this (and below the brows) is an eye
-FACE_X = (356, 668)   # eyes and brows stay inside the face, clear of its outline
-MOUTH_BOX = (518, 612, 430, 594)  # y0, y1, x0, x1
-NOSE_BOX = (478, 524, 470, 554)   # the nose belongs to the base: never lifted
+# Where each frame's features sit (see LITTLE-KID-SPEC.md and TEEN-SPEC.md).
+FRAMES = {
+    "little": dict(BROW_MAX_Y=426, EYE_MAX_Y=500, FACE_X=(356, 668), CX=(374, 650), FACE_TOP=330,
+                   WHITE_TOP=430, MOUTH_BOX=(518, 612, 430, 594), NOSE_BOX=(478, 524, 470, 554), MOUTH_W=180),
+    "teen": dict(BROW_MAX_Y=374, EYE_MAX_Y=432, FACE_X=(384, 640), CX=(396, 628), FACE_TOP=300,
+                 WHITE_TOP=376, MOUTH_BOX=(470, 538, 440, 584), NOSE_BOX=(426, 470, 468, 556), MOUTH_W=150),
+    # style v2 teen base (longer face, chin shadow from about y 585)
+    "teen2": dict(BROW_MAX_Y=376, EYE_MAX_Y=414, FACE_X=(362, 652), CX=(390, 632), FACE_TOP=318,
+                  WHITE_TOP=378, MOUTH_BOX=(486, 545, 450, 595), NOSE_BOX=(412, 482, 462, 552), MOUTH_W=160),
+}
+F = FRAMES[sys.argv[3] if len(sys.argv) > 3 else "little"]
+BROW_MAX_Y, EYE_MAX_Y, FACE_X = F["BROW_MAX_Y"], F["EYE_MAX_Y"], F["FACE_X"]
+MOUTH_BOX, NOSE_BOX = F["MOUTH_BOX"], F["NOSE_BOX"]
 
 src, outdir = sys.argv[1], sys.argv[2]
 im = np.array(Image.open(src).convert("RGBA")).astype(float)
@@ -30,7 +37,7 @@ white = (v > 0.80) & (s < 0.35)                          # eye whites, teeth, hi
 skin = (s > 0.22) & (v >= 0.30) & (h >= 6) & (h < 45) & ~white  # skin, shading, blush
 keep = (a > 0) & ~skin
 
-in_face = (yy >= 330) & (yy <= EYE_MAX_Y + 10) & (xx >= FACE_X[0]) & (xx <= FACE_X[1])
+in_face = (yy >= F["FACE_TOP"]) & (yy <= EYE_MAX_Y + 10) & (xx >= FACE_X[0]) & (xx <= FACE_X[1])
 y0, y1, x0, x1 = MOUTH_BOX
 in_mouth = (yy >= y0) & (yy <= y1) & (xx >= x0) & (xx <= x1)
 n0, n1, m0, m1 = NOSE_BOX
@@ -49,7 +56,7 @@ eye_open = keep & in_face & (v >= 0.35) & ~((h >= 6) & (h < 45) & (s > 0.22) & ~
 white_top = {}
 for side, cols in (("left", xx < 512), ("right", xx >= 512)):
     ys = np.where((whites & cols).any(1))[0]
-    white_top[side] = ys.min() if len(ys) else 430
+    white_top[side] = ys.min() if len(ys) else F["WHITE_TOP"]
 
 parts = {name: np.zeros_like(keep) for name in ("brows", "eyes", "mouth")}
 brow_candidates = {"left": [], "right": []}
@@ -62,11 +69,11 @@ for i, size, (cy, cx), box in zip(idx, sizes, centres, boxes):
     shape = lab == i
     if cy >= y0 - 4:
         # The drawn face's own chin line sits at the bottom of the mouth box.
-        if bottom >= y1 - 12 or right - left > 180:
+        if bottom >= y1 - 12 or right - left > F["MOUTH_W"]:
             continue
         parts["mouth"] |= shape
         continue
-    if left <= FACE_X[0] + 2 or right >= FACE_X[1] - 2 or cx < 374 or cx > 650:
+    if left <= FACE_X[0] + 2 or right >= FACE_X[1] - 2 or cx < F["CX"][0] or cx > F["CX"][1]:
         continue  # a sliver of the face outline, not a feature
     side = "left" if cx < 512 else "right"
     if not (whites & shape).any() and bottom <= white_top[side] + 6:
@@ -99,6 +106,12 @@ for x in range(FACE_X[0], FACE_X[1] + 1):
 # Everything inside an eye's outline is eye, even irises close to skin colour.
 closed = ndimage.binary_closing(parts["eyes"], iterations=3)
 parts["eyes"] = (ndimage.binary_fill_holes(closed) | parts["eyes"]) & (a > 0) & in_face
+# Thin, tall slivers are the face's own outline or rim light, not an eye.
+lab_e, n_e = ndimage.label(parts["eyes"])
+for i, box in enumerate(ndimage.find_objects(lab_e), 1):
+    h_, w_ = box[0].stop - box[0].start, box[1].stop - box[1].start
+    if w_ < 16 and h_ > 2 * w_:
+        parts["eyes"][lab_e == i] = False
 # Same for open mouths (tongues, the inside of an "o").
 closed = ndimage.binary_closing(parts["mouth"], iterations=2)
 parts["mouth"] = (ndimage.binary_fill_holes(closed) | parts["mouth"]) & (a > 0) & in_mouth

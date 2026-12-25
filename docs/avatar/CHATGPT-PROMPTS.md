@@ -226,7 +226,49 @@ Companions stand on their own, so a sheet works here.
 
 > Draw a SHEET of 8 doodle companions in a 4 × 2 grid with plenty of space between them: a kitten, a T-rex, a stegosaurus, a puppy, a unicorn, a bunny, a baby dragon and an octopus. Each one looks like a little kid's drawing come to life: glowing neon marker or crayon lines, wobbly and simple, big round eyes, cute and friendly, one bright neon colour each (pink, cyan, green, orange, violet, yellow), facing the viewer. Line art only, with a soft glow along the lines. No text or labels. Transparent background.
 
-## Teen avatars (start a fresh ChatGPT chat)
+## Teen avatars, style v2 (start a fresh ChatGPT chat)
+
+The first teen set (below, under "Teen avatars, style v1") drifted towards anime. Style v2 replaces it: see "The style" in [ART-SPEC.md](ART-SPEC.md) and style refs 10–16. The frame stays the same (head size, eye line and shoulders from `template-teen.png`), so the builder and tools don't change; only the drawing style does. Then jaws, noses, faces, hair and outfits are redone in v2 with the same select-tool steps as v1.
+
+**V2-1: base** ✅ Done: `art/avatar/teen/base/oval-tone1…6.webp`; for select-tool edits upload `art/avatar/source/teen-v2-base-for-chatgpt.webp`. (Attach style refs 10, 12, 13 and 16, plus `art/avatar/source/teen-base-for-chatgpt.webp` for the size and pose, and `template-teen.png`):
+
+> Draw a new teen base for an avatar builder in the exact style of the attached style references (refs 10, 12, 13 and 16): 1990s American animated adventure series crossed with modern comic books.
+>
+> Pose and size: copy the attached teen base exactly: the same head size and position, the same ear positions, neck and shoulders, straight front-facing, looking at the viewer, head level, the figure filling the image the same way, shoulders running off the bottom edge. Use the template's lines for the eye line, chin and shoulders.
+>
+> The character: a bald teenager, gender-neutral, no hair, no eyebrows, no eyes and no mouth (the face is blank: those are added later as separate layers), but WITH the nose and ears. No clothes: bare neck and shoulders.
+>
+> Style rules:
+> - Bold black ink outline with varied line weight, few interior lines, slightly angular planes: a gently squared jaw and chin, not round and soft.
+> - Medium warm brown skin in two flat tones: light, and a flat shadow tone filled with halftone dots. The right half of the face, the underside of the jaw and the neck under the chin are in shadow. The deepest shadows (inside the ears, under the chin) are solid black shapes.
+> - A strong magenta rim light on the left edge of the head, ear, neck and shoulder, and a cyan rim light on the right edge, as flat hard-edged colour shapes, not glows.
+> - The nose: a few angular ink lines, with a shadow plane on its right side.
+> - No gradients, no airbrush, no painterly texture, not anime, not realistic.
+> - Transparent background, square image.
+
+**V2-5 hair, in Midjourney's editor.** ✅ 11 done: Dutch braids, curly mid-length, textured crop, locs, box braids, high ponytail, long straight, wolf cut, undercut, curtains, curly top. Still to do: messy bun and big afro (they get cut off at the top: see the tall-styles note), plus buzz cut, high top fade and pixie cut. Claude cuts them with `mj_hair.py` and recolours with `hair_colours.py ... auto`. One hairstyle per edit, always in **periwinkle**, so Claude can recolour it into all ten colours and split it into front and back layers.
+
+1. Upload `art/avatar/source/teen-v2-face-for-midjourney-hair.png` (the v2 base with the confident face, in the in-app frame, with room above the head for tall styles).
+2. Erase where the hair goes, never the eyes, brows, nose or mouth:
+   - **short and medium styles:** from just above the eyebrows, over the whole top of the head, plus a margin around it about a third of the head's width; leave the ears;
+   - **long styles** (long straight, box braids, locs, curly mid-length, wolf cut): the same, plus down both sides of the head and neck to the shoulders, ears included.
+3. Prompt (keep your v2 style references):
+
+> bald teen with a **[hairstyle]** hairstyle, the hair all in one flat colour: light periwinkle blue-violet, with darker periwinkle hard-edged shadow shapes, halftone dots in the shadows and bold black ink strands, magenta rim light on the left of the hair and cyan rim light on the right, front-facing, head perfectly straight and level, symmetrical, same face, no hat, no headband, no accessories, plain dark background, 1990s American animated adventure series crossed with comic books
+
+4. Pick results where all the hair is periwinkle (no black or brown strands), the face is unchanged, and the hairline sits above the eyebrows. If periwinkle won't stick, any single bright colour that isn't black, brown, skin, pink or cyan works (teal-blue, lime): say which when you send it.
+
+**Tall styles (bun, afro, high top):** Midjourney zooms in on the head, so the top gets cut off. Before submitting, use the editor's zoom-out or canvas resize to add empty space above the head, and add "the whole hairstyle visible, room above the head" to the prompt.
+
+Styles, one per edit: textured crop · curtains (middle part, ear length) · undercut swept to one side (very short sides as periwinkle stubble) · high top fade (sides as stubble) · buzz cut (stubble all over) · wolf cut · long straight with a middle part · high ponytail · messy bun · box braids · locs · big rounded afro · pixie cut · curly shoulder length · two Dutch braids.
+
+**V2-4 faces, in Midjourney (replaces ChatGPT for faces):** ✅ All six: confident, big laugh, focused, relaxed, surprised, wink. Midjourney's editor: upload `art/avatar/source/teen-v2-base-for-midjourney.png`, erase the brows, eyes and mouth area, use the working v2 style prompt with the expression swapped in plus "bald, front-facing, looking straight at the viewer, head perfectly straight and level, facing the camera, symmetrical face, both eyes the same size", keep the style references. Pick results with evenly lit eye whites. Claude fits them with `mj_face.py`, `mj_clean.py` and `symmetrise_face.py`.
+
+**V2-4 faces:** ✅ confident (teal). The rest on a fresh upload of `teen-v2-base-for-chatgpt.webp` each time, select tool over brows, eyes and mouth, refs 10, 12 and 13, the confident prompt with only the expression and iris colour changed. Also attach `art/avatar/source/teen-v2-face-confident-chatgpt.webp` ("draw the eyes and brows exactly like this face") and one Midjourney image showing the same expression in style v2 (refs 10–16 are all neutral or scowling, so for other expressions ChatGPT falls back to anime). Describe irises as a tiny solid dark dot with a thin coloured ring.
+
+Send it to Claude before going further. Claude checks it against the frame and makes the six skin tones; then V2-2 (jaws), V2-3 (noses) and V2-4 (faces) follow T2b, T2c and T3 below, using `teen-v2-base-for-chatgpt.webp` and refs 10–16 instead.
+
+## Teen avatars, style v1 (superseded) (start a fresh ChatGPT chat)
 
 The same steps as the little kid, with an older character. Start a **new** chat so the little-kid look doesn't carry over.
 
@@ -256,13 +298,74 @@ The same steps as the little kid, with an older character. Start a **new** chat 
 
 Send Claude the PNG. Claude fits it to the teen frame, makes the six tones and redraws the template from it.
 
-**T3: faces** (on the approved teen base, one per image, same as Prompt 3 but for a teen):
+✅ **Done.** The approved teen base is [`art/avatar/teen/base/oval-tone3.webp`](../../art/avatar/teen/base/oval-tone3.webp). Attach it wherever a teen prompt says "the approved teen base".
 
-> Take the attached teen base and keep it exactly as it is (same head, skin, nose, ears, lighting, framing, transparent background). Draw ONE face on it, for this expression: **confident half-smile**. Draw the features the way the faces in the references are drawn: bold black ink, part of the face, not stickers. Slightly almond-shaped eyes, sized for a teen (smaller than a little kid's), with a heavy black upper eyelid line, flat iris colour with halftone shading and one small white highlight dot. Eyebrows as bold ink strokes. A simple mouth. No outline around the eyes, no glow, no glossy anime shine, no eyelash flicks. Keep the head bald. Transparent background, square image.
+**T2b: face shapes** ✅ Done: oval (the master), square, round and heart, in `art/avatar/teen/base/`. Use ChatGPT's **select tool** for any new shape: open the oval base in the editor, brush over the lower face only (below the ears down to the chin, plus the top of the neck), and describe the new jaw. Asking it to "keep the skull identical" without the select tool moves the ears and temples.
 
-Then, one at a time on a fresh copy of the base: **big laugh** (violet irises), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal).
+**T2c: noses** ✅ Done: button (the base's own), straight, wide, pointed, upturned and long, in `art/avatar/teen/nose/`, cut out with `tools/avatar/lift_nose.py`. For more (select tool on the oval base, one per image). Brush a generous patch around the nose only, from the bottom of the eye line to just above the mouth, nowhere near the cheek edges. The current nose counts as **button**. Then, each on a fresh copy of the oval base:
 
-**T4 to T6: hair, outfits and hats.** Use Prompts 4, 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
+> Redraw only the selected area with a **straight** nose: a slightly longer, narrow bridge with a small rounded tip and small nostrils. Same ink line weight as the current nose, same skin colour and halftone shading, lit from the upper left. Nothing else changes. Transparent background.
+
+Then the same message with the nose swapped for:
+- **wide**: a broad, soft nose with a wide rounded tip and fuller nostrils
+- **pointed**: a narrow nose with a gently pointed tip
+- **upturned**: a short nose with a small tip that tilts up
+
+**T3: faces** (on the approved teen base, one per image). ✅ Done: confident (teal), big laugh (violet), focused (amber), relaxed (green), surprised (brown), wink (violet), plus a cheeky-grin mouth. Use the **select tool**: upload `art/avatar/source/teen-base-for-chatgpt.webp` (ChatGPT's own framing, where the figure fills the picture; never the small in-app `teen/base/` files, which make ChatGPT redraw the head smaller) and open it in ChatGPT's editor and brush over the brows, eyes and mouth area only (from just above where the brows go down to just below the mouth, cheek to cheek, not the ears, jaw or outline). Without the select tool ChatGPT redraws the whole head at a different size. Attach `art/avatar/source/teen-face-eyes-style-ref.webp` as the look for the eyes. The first round came back anime-styled with skin-coloured eye whites, so the eye rules are spelled out:
+
+> Draw a face in the selected area only, for this expression: **confident half-smile**. Iris colour: teal. Draw the eyes the way the attached eye reference does, but keep the face **gender-neutral**, so it works with any hairstyle and outfit.
+>
+> Style: Western comic-book inking like the attached references, NOT anime or manga.
+> - Eyes: medium size, a soft almond shape. The whites clearly WHITE (a clean off-white like #F4F1EA), never skin-coloured.
+> - Iris: a solid flat colour with a black pupil and ONE small white highlight dot, flat halftone shading, no gradient or sparkle. The iris touches the upper lid.
+> - Upper lid: one bold ink line of even weight that stops at the corner. No winged liner, no flick, no lashes, no thick lash line. Lower lid: a thin short line or nothing.
+> - Eyebrows: fairly straight, medium-thick ink strokes with only a slight arch. Not thin, not sharply arched, not plucked-looking.
+> - Mouth: simple ink lines, no lip colour, no lip shading, no defined lower lip. Teeth white, tongue pink if open.
+>
+> Keep the head bald. Nothing outside the selection changes. Transparent background.
+
+Then, one at a time on a fresh copy of the base, the same message with: **big laugh** (violet), **focused and determined** (amber), **relaxed and calm** (green), **surprised** (brown), **cheeky wink** (teal). If the eyes drift back towards anime, reply: "Eyes too anime: make the whites clearly white, drop the winged liner, rounder almond shape." If it reads too feminine or masculine: "Make it more neutral: straighter brows, even lid line with no flick, plain mouth line."
+
+**T4: hair** (attach `art/avatar/source/teen-face-confident-chatgpt.webp`, the confident face on our head, plus style refs 01, 02 and 05). Don't use the select tool for hair: it has to reach past the head outline. Every style is drawn in **periwinkle** on that same face, one per image, and Claude splits it into front and back layers and recolours it into all ten colours. Attach the confident face fresh each time, never the last result.
+
+**First message:**
+
+> Take the attached teen face and keep it EXACTLY as it is: same head size and position, skin, ears, eyes, eyebrows, nose, mouth, neck, shoulders, lighting and framing, and a transparent background. Only add HAIR to it, in this style: **textured crop: short, choppy layers on top with a slightly messy fringe**.
+>
+> Rules for the hair:
+> - Colour: ALL of the hair in one flat colour, medium periwinkle blue-violet (about #7B7FE0), with darker periwinkle halftone shading, bold black ink outlines and strands, and the same thin magenta rim on the left and thin cyan rim on the right as the head. No other hair colours or highlights.
+> - It covers the whole top of the bald head: no skin showing at the crown or hairline.
+> - Eyes and eyebrows stay fully visible: any fringe stops above the eyebrows.
+> - Ears can be partly covered, but don't move them.
+> - Hair only: no hats, headbands, clips, bows, beads or other accessories.
+> - Teen hair in the screen-print comic style of the references (bold ink, flat colour, halftone): not realistic, not anime, no glossy shine streaks.
+> - Shaved, faded or very short areas are periwinkle stubble (fine periwinkle halftone dots), never skin.
+> - Keep the whole hairstyle inside the image, with transparent space around it.
+
+**Then, one at a time** (the same confident face attached again each time):
+
+> Same again on a fresh copy of the face, with this hairstyle: **curtains: a middle part with longer bangs swept to each side, ear length**. Same periwinkle colour and rules.
+
+Then the same message with each of these:
+- **undercut: a longer top swept over to one side, very short sides** (sides as stubble)
+- **high top fade: a tall, flat-topped block of tight curls, faded sides** (sides as stubble)
+- **buzz cut: very short all over** (stubble over the whole top)
+- **wolf cut: shaggy layers, messy fringe, longer at the back of the neck**
+- **long straight hair with a middle part, falling over the shoulders**
+- **high ponytail, the rest pulled back smoothly**
+- **messy bun on top of the head, with a few loose strands**
+- **box braids, long, falling over the shoulders**
+- **locs, shoulder length, chunky**
+- **big rounded afro**
+- **pixie cut: short and soft, with a side-swept fringe**
+- **curly mid-length hair, shoulder length, loose curls**
+- **two Dutch braids running back from the hairline**
+
+Styles aren't labelled by gender in the app; anyone picks any style.
+
+**Check before sending each one to Claude:** the face underneath shouldn't have moved or changed size. If ChatGPT redraws the face, say: "Keep the face exactly as attached, only add the hair."
+
+**T5 and T6: outfits and hats.** Use Prompts 5 and 6 above, attaching the teen faces instead of the little-kid ones and replacing "little-kid" with "teen" in the first message of each. Teen extras worth adding: bomber jacket, oversized hoodie with a doodle print, varsity jacket, utility vest, headphones around the neck, bucket hat, beanie with doodle patches.
 
 ## Doodle icons (one chat; attach style-refs 01, 07 and 09)
 
